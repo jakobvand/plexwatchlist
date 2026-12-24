@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download tracker</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#17181b);--bar:light-dark(#f1f2f4,#202226);--ink:light-dark(#1b1d21,#eceef1);
+  --dim:light-dark(#5d636e,#a0a6b1);--line:light-dark(#dcdfe4,#33363c);--field:light-dark(#fff,#17181b);
+  --hover:light-dark(#f7f8f9,#1d1f23);--on:light-dark(#b5e6bf,#1c5a30);--on-line:light-dark(#93d3a1,#2c7544);
+  --on-dim:light-dark(#35573d,#bfdcc7);--tick:light-dark(#17803a,#4cc774)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  font:16px/1.4 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 20px;background:var(--bar)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#pages{display:flex;gap:4px;padding:4px;border-radius:9px;background:var(--line)}
+#pages button{min-height:40px;padding:0 18px;border:0;border-radius:6px;background:none;font-size:19px;font-weight:600;color:var(--dim);cursor:pointer}
+#pages button:hover{color:var(--ink)}
+#pages button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.hl,.hr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hl{flex:1 1 auto}.hr{gap:8px;margin-left:auto}
+#prog{flex:1 1 300px;font-size:15px;font-variant-numeric:tabular-nums}
+#prog p{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px;font-weight:600}
+#prog .track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+#prog .track div{height:100%;width:0;background:var(--tick)}
+#prog small{display:block;margin-top:4px;color:var(--dim);font-size:13px}#prog small:empty{display:none}
+@media(min-width:1080px){header.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px) minmax(0,1fr)}.mid .hr{justify-content:flex-end}}
+#wbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 20px 12px;background:var(--bar)}
+#wlists{display:contents}
+#wlists button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:19px;background:var(--field);cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wlists button:hover{border-color:var(--dim)}
+#wlists button[aria-pressed=true]{border-color:var(--tick);box-shadow:inset 0 0 0 1px var(--tick);font-weight:600}
+#wlists span{color:var(--dim);font-weight:400;margin-left:6px}
+#wmanage{display:flex;gap:8px;margin-left:auto}
+#wmanage .btn,#wnew,#wspin{min-height:38px;font-size:15px}
+.nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.nm span{min-width:0}
+.match{flex:none;min-height:34px;padding:0 10px;border:1px solid var(--dim);border-radius:6px;background:var(--field);color:var(--ink);font-size:14px;font-style:normal;cursor:pointer}
+.match:hover{border-color:var(--ink)}
+table[data-page=watch] .c-del{width:166px}
+.nodl td:nth-child(3),.nodl td:nth-child(4){font-style:italic}
+#res{flex:1;overflow:auto}
+#res h3{margin:16px 20px 0;font-size:16px}
+#lib,#found{list-style:none;margin:0;padding:4px 20px 12px}
+#sdlg{width:min(1000px,calc(100vw - 24px));height:min(740px,calc(100dvh - 24px))}
+#sbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px}
+#sleft{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 20px;min-height:0;overflow:auto}
+#wheel{flex:0 1 auto;width:min(100%,460px,calc(100dvh - 290px));min-width:220px;aspect-ratio:1;display:block}
+#wheel text{font-weight:600;fill:#15171b}
+#disc path,#disc circle{stroke:var(--bg);stroke-width:.6}
+#disc.won g:not(.win){opacity:.3}
+#spin{min-height:52px;min-width:180px;font-size:19px;font-weight:600}
+#spin:disabled{opacity:.45;cursor:default}
+#won{display:flex;align-items:center;gap:14px;min-height:80px;max-width:100%}
+#won .names{min-width:0;overflow-wrap:anywhere}#won b{font-size:20px;line-height:1.25}#won .pic{flex:none}
+#won .btn{flex:none;font-size:15px}
+#sright{display:flex;flex-direction:column;min-height:0;margin:16px 20px 16px 0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stop{display:grid;gap:10px;padding:14px;background:var(--bar)}
+.stop h3{margin:0;font-size:17px}.stop h3 span{font-weight:400;color:var(--dim)}
+.stop input{width:100%;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+.stop div{display:flex;flex-wrap:wrap;gap:8px}.stop .btn{min-height:36px;font-size:15px}
+#spick{flex:1;min-height:0;overflow:auto;list-style:none;margin:0;padding:0 14px}
+#spick li{border-bottom:1px solid var(--line)}
+#spick label{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer}
+#spick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--tick)}
+#spick span.names{min-width:0;overflow-wrap:anywhere}#spick p{color:var(--dim)}
+@media(max-width:760px){#sbody{display:block;overflow:auto}#sleft{overflow:visible}#wheel{width:min(100%,340px)}#sright{margin:0 16px 16px;max-height:420px}}
+#ndlg{height:auto;width:min(420px,calc(100vw - 24px))}
+#nform{display:grid;gap:14px;padding:20px}
+#nform h2{margin:0;font-size:20px}
+#nform input{height:42px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+#nform p{margin:0;color:light-dark(#a3231b,#ff9c92);font-size:15px}#nform p:empty{display:none}
+#nform div{display:flex;justify-content:flex-end;gap:8px}
+#count{color:var(--dim);flex:1 1 160px;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--field);cursor:pointer}
+.btn:hover{border-color:var(--dim)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--tick);outline-offset:1px}
+#note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 20px;border-bottom:1px solid var(--line);font-size:15px}
+.wrap{flex:1;min-height:0;overflow:auto}
+table{width:100%;min-width:1180px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+thead{position:sticky;top:0;z-index:1}
+th{background:var(--bar);text-align:left;padding:0 8px;font-weight:600;font-size:15px}
+tr.filters th{padding:0 8px 10px;border-bottom:1px solid var(--line)}
+.c-dl{width:132px}.c-img{width:92px}.c-d0{width:128px}.c-d1{width:172px}.c-sn{width:98px}.c-ep{width:108px}.c-rt{width:108px}.c-g{width:160px}.c-st{width:160px}.c-del{width:128px}
+td.date{overflow-wrap:normal}
+th button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:40px;cursor:pointer}
+th button:focus-visible{outline:3px solid var(--tick)}
+th button::after{content:"↕";color:var(--dim);opacity:.6}
+th[aria-sort=ascending] button::after{content:"↑";color:var(--ink);opacity:1}
+th[aria-sort=descending] button::after{content:"↓";color:var(--ink);opacity:1}
+.filters input,.filters select{width:100%;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);font-weight:400;font-size:15px}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+tbody tr:hover td{background:var(--hover)}
+tbody tr.on td{background:var(--on);border-color:var(--on-line)}
+td.dl{padding:0}
+td.dl label{display:flex;align-items:center;height:92px;padding-left:18px;cursor:pointer}
+td.dl input{width:26px;height:26px;margin:0;accent-color:var(--tick);cursor:pointer}
+.pic{display:block;width:56px;height:80px;border-radius:4px;object-fit:cover;background:var(--line)}
+.sub{display:block;color:var(--dim);font-size:15px}
+tr.on .sub{color:var(--on-dim)}
+#none{padding:40px 20px;text-align:center;color:var(--dim)}
+#empty{flex:1;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;margin:20px;border:2px dashed var(--line);border-radius:10px}
+#empty h2{margin:0;font-size:24px}#empty p{margin:0;max-width:52ch;color:var(--dim)}
+.own{display:grid;gap:4px}
+.own select{width:100%;height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+.del{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:light-dark(#a3231b,#ff9c92);font-size:15px;white-space:nowrap;cursor:pointer}
+.del:hover{border-color:currentColor}
+table[data-tab=show]{min-width:1500px}table[data-tab=movie]{min-width:1290px}table[data-tab=tv]{min-width:1360px}table[data-tab=film]{min-width:1110px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:0 4px 16px #0005}
+#toast button{min-height:40px;padding:0 14px;border:1px solid currentColor;border-radius:6px;background:none;cursor:pointer}
+dialog{width:min(680px,calc(100vw - 24px));height:min(720px,calc(100dvh - 24px));padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#0008}
+.dtop{padding:16px 20px;background:var(--bar)}
+.dtop div{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dtop h2{margin:0;font-size:20px}
+#sform{display:flex;flex-wrap:wrap;gap:8px}
+#q{flex:1 1 200px;min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+#sform label{display:flex;align-items:center;gap:8px;font-size:15px}
+.dtop .opts{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 20px;margin:0}
+#credit{margin:0;padding:8px 20px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+#sform select{height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+#smsg{margin:0;padding:12px 20px 0;color:var(--dim)}#smsg:empty{display:none}
+#res li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#res .pic{flex:none}#res .names{flex:1;min-width:0;overflow-wrap:anywhere}
+#res .have{color:var(--dim);font-size:15px;text-align:right}
+#tabs{overflow-x:auto;display:flex;gap:4px;padding:0 20px;background:var(--bar)}
+#tabs button{flex:none;white-space:nowrap;min-height:42px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--dim);cursor:pointer}
+#tabs button:hover{color:var(--ink)}
+#tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--tick)}
+#tabs span{font-weight:400;color:var(--dim);margin-left:4px;font-variant-numeric:tabular-nums}
+#pbody{flex:1;overflow:auto;padding:4px 20px 16px}
+#pbody h3{margin:16px 0 2px;font-size:17px}#pbody p{margin:0 0 6px;color:var(--dim);font-size:15px}
+#pbody summary{cursor:pointer;padding:12px 0;font-weight:600}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-bottom:8px;font-size:15px}
+.grp select{height:36px;margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+.grp .btn{min-height:36px}
+#pbody ul{list-style:none;margin:0;padding:0}
+#pbody li{border-bottom:1px solid var(--line)}
+#pbody li label{display:flex;align-items:center;gap:14px;padding:8px 0;cursor:pointer}
+#pbody li.plain{padding:7px 0}
+#pbody li input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--tick)}
+#pbody .pic{flex:none;width:42px;height:60px}#pbody .names{min-width:0;overflow-wrap:anywhere}
+#pbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--bar)}
+body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-6px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="h1">Downloads</h1>
+  <div class="hl"><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button></nav>
+  <span id="count" aria-live="polite"></span></div>
+  <div id="prog" hidden>
+    <p><span id="ptext"></span><span id="ppct"></span></p>
+    <div class="track" id="pbarw" role="progressbar" aria-label="Watchlist runtime watched" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+    <small id="pnote"></small>
+  </div>
+  <div class="hr">
+  <div class="actions"><button class="btn main" id="add">Add title</button></div>
+  <div class="actions" id="actions" hidden>
+    <button class="btn" id="clear" hidden>Clear filters</button>
+    <button class="btn" id="backup">Save backup</button>
+    <button class="btn" id="load">Load file</button>
+    <button class="btn" id="plex">Load Plex list</button>
+  </div></div>
+</header>
+<div id="wbar" hidden>
+  <div id="wlists" role="group" aria-label="Watchlists"></div>
+  <button class="btn" id="wnew">New watchlist</button>
+  <button class="btn" id="wspin">Spin a wheel</button>
+  <div id="wmanage"><button class="btn" id="wren">Rename</button><button class="btn" id="wdel">Delete watchlist</button></div>
+</div>
+<nav id="tabs" aria-label="Type" hidden>
+  <button data-t="">All<span></span></button>
+  <button data-t="show">Anime shows<span></span></button>
+  <button data-t="movie">Anime movies<span></span></button>
+  <button data-t="tv">TV shows<span></span></button>
+  <button data-t="film">Movies<span></span></button>
+</nav>
+<input type="file" id="file" accept=".xml,.gz,.json" hidden>
+<input type="file" id="pfile" accept=".xml" multiple hidden>
+<div id="note" role="status" hidden><span id="msg"></span><button class="btn" id="retry" hidden>Try again</button></div>
+
+<dialog id="dlg" aria-labelledby="dh">
+  <div class="dtop">
+    <div><h2 id="dh">Add title</h2><button class="btn" id="dclose">Close</button></div>
+    <form id="sform">
+      <input id="q" type="search" placeholder="Name" aria-label="Name" autocomplete="off">
+      <button class="btn main">Search</button>
+      <div class="opts"><label>Look for <select id="kind"><option value="anime">Anime</option><option value="show">TV shows</option><option value="movie">Movies</option></select></label>
+      <label id="addas">Add as <select id="addst"></select></label></div>
+    </form>
+  </div>
+  <p id="smsg" role="status"></p>
+  <div id="res">
+    <h3 id="libh" hidden>In your downloads</h3>
+    <ul id="lib" hidden></ul>
+    <h3 id="foundh" hidden>Search results</h3>
+    <ul id="found"></ul>
+  </div>
+  <p id="credit">Anime from AniList, TV shows from TVmaze, movies from Wikipedia and Wikidata.</p>
+</dialog>
+
+<dialog id="pdlg" aria-labelledby="ph">
+  <div class="dtop" style="padding-bottom:4px"><div><h2 id="ph">Plex matches</h2><button class="btn" id="pclose">Cancel</button></div></div>
+  <div id="pbody"></div>
+  <div id="pbar"><button class="btn" id="pall">Select all to check</button><button class="btn main" id="papply"></button></div>
+</dialog>
+
+<dialog id="sdlg" aria-labelledby="sh">
+  <div class="dtop" style="padding-bottom:4px"><div><h2 id="sh"></h2><button class="btn" id="sclose">Close</button></div></div>
+  <div id="sbody">
+    <div id="sleft">
+      <svg id="wheel" viewBox="-104 -104 212 208" role="img" aria-label="Wheel"><g id="disc"></g><circle r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><path d="M90 0 L107 -8 V8 Z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.5"/></svg>
+      <button class="btn main" id="spin">Spin</button>
+      <div id="won" role="status"></div>
+    </div>
+    <fieldset id="sright">
+      <div class="stop">
+        <h3>Add to the wheel <span id="snum"></span></h3>
+        <input id="sq" type="search" placeholder="Find a title" aria-label="Find a title" autocomplete="off">
+        <div><button class="btn" id="sall">Add all unwatched</button><button class="btn" id="snone">Clear wheel</button></div>
+      </div>
+      <ul id="spick"></ul>
+    </fieldset>
+  </div>
+</dialog>
+
+<dialog id="ndlg" aria-labelledby="nh">
+  <form id="nform">
+    <h2 id="nh"></h2>
+    <input id="nname" maxlength="60" aria-label="Watchlist name" autocomplete="off">
+    <p id="nerr" role="alert"></p>
+    <div><button type="button" class="btn" id="ncancel">Cancel</button><button class="btn main" id="nok"></button></div>
+  </form>
+</dialog>
+
+<section id="empty">
+  <h2>Load your list</h2>
+  <p>Choose your anime XML file, or drop it anywhere on this page. A saved Plex list or a backup from this app works too.</p>
+  <button class="btn main" id="load2">Choose file</button>
+</section>
+
+<div class="wrap" id="wrap" hidden>
+  <table>
+    <thead>
+      <tr id="heads">
+        <th class="c-dl" data-k="dl"><button>Downloaded</button></th>
+        <th class="c-img" data-k="img"><button>Image</button></th>
+        <th data-k="en"><button>English name</button></th>
+        <th data-k="ja"><button>Japanese name</button></th>
+        <th class="c-d0" data-k="d0"><button>Air date</button></th>
+        <th class="c-d1" data-k="d1"><button>Last aired</button></th>
+        <th class="c-sn" data-k="sn"><button>Seasons</button></th>
+        <th class="c-ep" data-k="ep"><button>Episodes</button></th>
+        <th class="c-rt" data-k="rt"><button>Runtime</button></th>
+        <th class="c-g" data-k="g"><button>Genre</button></th>
+        <th class="c-st" data-k="st"><button>Watch status</button></th>
+        <th class="c-del"></th>
+      </tr>
+      <tr class="filters">
+        <th><select id="f-dl" aria-label="Filter by downloaded"><option value="">All</option><option value="1">Yes</option><option value="0">Not yet</option></select></th>
+        <th><select id="f-img" aria-label="Filter by image"><option value="">All</option><option value="1">Has image</option><option value="0">No image</option></select></th>
+        <th><input id="f-en" type="search" placeholder="Filter names" aria-label="Filter by English name"></th>
+        <th><input id="f-ja" type="search" placeholder="Filter names" aria-label="Filter by Japanese name"></th>
+        <th><input id="f-d0" type="search" placeholder="Year" title="A year or month, such as 2013 or Apr" aria-label="Filter by air date"></th>
+        <th><select id="f-d1" aria-label="Filter by last aired"><option value="">All</option><option value="next">Next episode set</option><option value="air">Still airing</option><option value="end">Finished</option></select></th>
+        <th><input id="f-sn" type="search" placeholder=">1" title="Examples: 3, >1, <5, 2-4" aria-label="Filter by number of seasons"></th>
+        <th><input id="f-ep" type="search" placeholder="<26" title="Examples: 12, >50, <26, 10-20" aria-label="Filter by number of episodes"></th>
+        <th><input id="f-rt" type="search" placeholder="<120" title="Minutes. Examples: 90, >120, <100, 90-120" aria-label="Filter by runtime in minutes"></th>
+        <th><select id="f-g" aria-label="Filter by genre"><option value="">All</option></select></th>
+        <th><select id="f-st" aria-label="Filter by watch status"><option value="">All</option></select></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="none" hidden role="status">Nothing to show here. Try another tab or clear the filters.</p>
+</div>
+
+<div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
+const uniq = a => [...new Set(a.filter(Boolean))];
+const FILTERS = ['dl','img','en','ja','d0','d1','sn','ep','rt','g','st'];
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists'};
+let storageOK = true;
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
+const write = (k, v) => {
+  try { localStorage.setItem(k, JSON.stringify(v)) }
+  catch { storageOK = false; note('This browser is not letting the page save. Use “Save backup” before you close it.') }
+};
+
+// Each entry: id, mal, title (from the XML), en, ro (romaji), ja (Japanese script), img, st, done
+let list = read(K.list, []), dl = read(K.dl, {});
+let gone = read(K.gone, {});   // deleted anime, so loading the XML again does not bring them back
+let views = read(K.ui, {});                     // tab, sort and filters, kept separately for each page
+if (!views.downloads) views = {page:'downloads', downloads:views.key ? views : {}, watch:{}};
+for (const p of ['downloads','watch']) views[p] = {key:'en', dir:1, f:{}, tab:'', ...views[p]};
+let ui = views[views.page];
+// Watchlists hold only the ids of entries in `list`, so every title on one is also in Downloads
+let lists = read(K.watch, []);
+const watching = () => views.page === 'watch';
+const curList = () => lists.find(l => l.id === views.list) || lists[0];
+const seen = e => !!curList()?.seen?.[e.id];           // watched is kept per watchlist
+const mark = e => watching() ? seen(e) : !!dl[e.id];     // what the first column's checkbox means on this page
+const onWatch = id => lists.some(l => l.items.includes(id));
+function base() {                               // the entries this page shows
+  if (!watching()) return list;
+  const ids = new Set(curList()?.items);
+  return list.filter(e => ids.has(e.id));
+}
+function saveLists() {
+  const ids = new Set(list.map(e => e.id));
+  for (const l of lists) {
+    l.items = uniq(l.items).filter(i => ids.has(i));
+    l.wheel = (l.wheel || []).filter(i => l.items.includes(i));
+    l.seen = Object.fromEntries(l.items.filter(i => l.seen?.[i]).map(i => [i, 1]));
+  }
+  write(K.watch, lists);
+}
+let rowOf = new Map();
+
+for (const s of STATUSES) $('f-st').add(new Option(s, s));
+for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '';
+
+const enName = e => e.en || e.ro || e.title;
+const cat = e => e.k ? (e.ty === 'movie' ? 'film' : 'tv') : e.ty;      // which tab an entry belongs to
+const CATS = {show:'Anime show', movie:'Anime movie', tv:'TV show', film:'Movie'};
+const jaName = e => e.k ? e.ja || '' : e.ro || e.ja || e.title;
+const fold = s => (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:'base'});
+
+/* ---------- dates, episodes, genres ----------
+   d0 first aired, d1 last aired (YYYY, YYYY-MM or YYYY-MM-DD); nx next episode (ms), nn its number, nd 1 = day known but not time;
+   ep episodes, ea aired so far; sn seasons, si which season this is; rt minutes (for shows, all episodes out so far); v 2 = looked up since shows got a runtime; g genres; air 1 = still airing, 2 = not out yet;
+   at when this was looked up; al AniList id; src TVmaze or Wikidata id */
+const INFO = ['g','d0','d1','nx','nn','nd','ep','ea','sn','si','rt','air','al'];
+function setInfo(e, info) {
+  for (const k of ['nx','nn','nd','ea','air']) delete e[k];
+  for (const k of INFO) { const v = info[k]; if (v || k === 'ea' && v === 0) if (!Array.isArray(v) || v.length) e[k] = v }
+  e.at = Date.now(); e.v = 2;
+}
+// looked up, but none of the online sources had it   (mt: 1 = matched by itself, 2 = matched by hand)
+const unmatched = e => !!(e.done && e.at) && !e.mt && !e.src && !e.al && !(e.k ? e.img : e.mal && e.d0);
+const isoDay = t => { const d = new Date(t); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-') };
+const joinDate = d => d?.year ? [d.year, d.month, d.month && d.day].filter(Boolean).map(n => String(n).padStart(2, '0')).join('-') : '';
+function showDate(s) {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  return !m ? String(y) : new Date(y, m - 1, d || 1).toLocaleDateString(undefined, {year:'numeric', month:'short', ...(d ? {day:'numeric'} : {})});
+}
+const nextAt = e => e.nx > Date.now() ? e.nx : 0;
+const lastDate = e => !nextAt(e) && e.nx ? isoDay(e.nx) : e.d1 || '';       // a "next" episode that has passed is now the last one
+const showTime = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const GENRES = [['Science fiction', /sci-?fi|science[- ]fiction/i], ['Action', /action/i], ['Adventure', /adventure/i], ['Animation', /animat/i], ['Biography', /biograph|biopic/i],
+  ['Comedy', /comedy|sitcom/i], ['Crime', /crime|gangster|heist/i], ['Documentary', /documentary/i], ['Drama', /drama/i], ['Family', /family|children/i], ['Fantasy', /fantasy/i],
+  ['History', /histor/i], ['Horror', /horror/i], ['Music', /music/i], ['Mystery', /mystery/i], ['Romance', /roman(ce|tic)/i], ['Superhero', /superhero/i], ['Thriller', /thriller|suspense/i], ['War', /\bwar\b/i], ['Western', /western/i]];
+// one spelling per genre, whichever service it came from
+const genres = names => uniq(names.filter(n => n && !/^anime$/i.test(n)).flatMap(n => {
+  const hit = GENRES.filter(([, re]) => re.test(n)).map(([g]) => g);
+  return hit.length ? hit : [n];
+}));
+function numFilter(t) {
+  t = t.replace(/\s+/g, '');
+  let m = /^(>=|<=|>|<|=)?(\d+)$/.exec(t);
+  if (m) { const n = +m[2]; return {'>':v => v > n, '<':v => v < n, '>=':v => v >= n, '<=':v => v <= n}[m[1]] || (v => v === n) }
+  m = /^(\d+)[-–](\d+)$/.exec(t);
+  return m ? v => v >= +m[1] && v <= +m[2] : null;                         // half-typed filters change nothing
+}
+
+function note(text, retry) {
+  $('note').hidden = !text; $('msg').textContent = text || ''; $('retry').hidden = !retry;
+}
+
+/* ---------- table ---------- */
+function fill(tr, e) {
+  const [cDl, cImg, cEn, cJa, cD0, cD1, cSn, cEp, cRt, cG, cSt, cDel] = tr.cells;
+  const on = mark(e), w = watching();
+  tr.className = [on ? 'on' : '', w && !dl[e.id] ? 'nodl' : ''].join(' ').trim();
+  cDl.querySelector('input').checked = on;
+  cDl.querySelector('input').setAttribute('aria-label', (w ? 'Watched: ' : 'Downloaded: ') + enName(e));
+  const old = cImg.firstChild;
+  if (!old || (old.getAttribute('src') || '') !== (e.img || '')) {
+    const p = document.createElement(e.img ? 'img' : 'span');
+    p.className = 'pic';
+    if (e.img) { p.loading = 'lazy'; p.alt = ''; p.referrerPolicy = 'no-referrer'; p.src = e.img }
+    cImg.replaceChildren(p);
+  }
+  cEn.textContent = enName(e);
+  if (unmatched(e)) {
+    const d = document.createElement('div'), n = document.createElement('span'), b = document.createElement('button');
+    d.className = 'nm'; n.textContent = enName(e); b.className = 'match'; b.textContent = 'Find match';
+    b.setAttribute('aria-label', 'Find a match for ' + enName(e)); b.onclick = () => openMatch(e);
+    d.append(n, b); cEn.replaceChildren(d);
+  }
+  const act = watching() ? 'Remove from list' : 'Delete entry';
+  cDel.firstChild.textContent = act; cDel.firstChild.setAttribute('aria-label', `${act}: ${enName(e)}`);
+  cJa.textContent = jaName(e);
+  if (e.ja && e.ja !== jaName(e)) {
+    const s = document.createElement('span');
+    s.className = 'sub'; s.lang = 'ja'; s.textContent = e.ja; cJa.append(s);
+  }
+  const sub = (cell, text) => { const s = document.createElement('span'); s.className = 'sub'; s.textContent = text; cell.append(s) };
+  cD0.textContent = showDate(e.d0) || e.yr || '';
+  const nx = nextAt(e);
+  if (nx) {
+    const em = document.createElement('em');
+    em.textContent = e.nd ? new Date(nx).toLocaleDateString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric'})
+      : new Date(nx).toLocaleString(undefined, {weekday:'short', year:'numeric', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+    cD1.replaceChildren(em); sub(cD1, e.nn ? `Next: ${typeof e.nn === 'number' ? 'episode ' : ''}${e.nn}` : 'Next episode');
+  } else {
+    cD1.textContent = showDate(lastDate(e));
+    if (e.air && !lastDate(e)) sub(cD1, e.air === 2 ? 'Not out yet' : 'Next episode not scheduled');
+  }
+  cSn.textContent = e.si && e.sn > 1 ? `${e.si} of ${e.sn}` : e.sn || '';
+  cEp.textContent = e.air && e.ea !== undefined ? (e.ep ? `${e.ea} of ${e.ep}` : `${e.ea} so far`) : e.ep || '';
+  cRt.textContent = e.rt ? showTime(e.rt) : '';
+  cG.textContent = (e.g || []).join(', ');
+  if (e.added) cSt.replaceChildren(ownControls(e)); else cSt.textContent = e.st;
+}
+// Entries added by hand or from Plex are not in the XML, so their status and type are edited here
+function ownControls(e) {
+  const d = document.createElement('div');
+  d.className = 'own';
+  const pick = (label, opts, val, set) => {
+    const s = document.createElement('select');
+    for (const [v, t] of opts) s.add(new Option(t, v));
+    s.value = val; s.setAttribute('aria-label', `${label}: ${enName(e)}`);
+    s.onchange = () => { set(s.value); write(K.list, list); count() };
+    d.append(s);
+  };
+  pick('Watch status', STATUSES.map(s => [s, s]), e.st, v => { e.st = v });
+  pick('Type', [...(cat(e) ? [] : [['', 'Unknown type']]), ...Object.entries(CATS)], cat(e), v => {
+    e.ty = v === 'movie' || v === 'film' ? 'movie' : v ? 'show' : '';
+    if (v === 'tv' || v === 'film') e.k = 'other'; else delete e.k;
+    for (const k of [...INFO, 'src', 'at', 'mt']) delete e[k];         // look it up again as the new type
+    setTimeout(lookup);
+  });
+  return d;
+}
+let undoStep = null, toastTimer;
+function toast(text, undo) {
+  $('tmsg').textContent = text; undoStep = undo; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 10000);
+}
+function hideToast() { $('toast').hidden = true; undoStep = null }
+$('undo').onclick = () => { const f = undoStep; hideToast(); if (f) { f(); render() } };
+function dropRow(tr) {
+  const next = tr.nextElementSibling || tr.previousElementSibling;
+  tr.remove(); shown--;
+  if (shown) { count(); next.querySelector('.del').focus({preventScroll:true}) } else render();
+}
+function deleteEntry(e, tr) {
+  dl = read(K.dl, dl);
+  const at = list.indexOf(e), ticked = dl[e.id], was = lists.filter(l => l.items.includes(e.id)), sawIn = was.filter(l => l.seen?.[e.id]);
+  list = list.filter(o => o !== e); delete dl[e.id]; gone[e.id] = 1;
+  write(K.gone, gone); write(K.dl, dl); write(K.list, list); saveLists();
+  rowOf.delete(e.id); dropRow(tr);
+  toast(`Deleted ${enName(e)}` + (was.length ? `, also from ${was.length > 1 ? was.length + ' watchlists' : `“${was[0].name}”`}` : ''), () => {
+    dl = read(K.dl, dl); delete gone[e.id];
+    if (!list.some(o => o.id === e.id)) list.splice(at, 0, e);
+    if (ticked) dl[e.id] = 1;
+    for (const l of was) l.items.push(e.id);
+    for (const l of sawIn) l.seen[e.id] = 1;
+    write(K.gone, gone); write(K.dl, dl); write(K.list, list); saveLists();
+  });
+}
+function removeFromList(e, tr) {
+  const l = curList(), saw = seen(e);
+  l.items = l.items.filter(i => i !== e.id); saveLists(); dropRow(tr); drawLists();
+  toast(`Removed ${enName(e)} from “${l.name}”`, () => { l.items.push(e.id); if (saw) l.seen[e.id] = 1; saveLists() });
+}
+function makeRow(e) {
+  const tr = document.createElement('tr');
+  for (let i = 0; i < 12; i++) tr.insertCell();
+  tr.cells[0].className = 'dl'; tr.cells[4].className = tr.cells[5].className = 'date';
+  const lab = document.createElement('label'), box = document.createElement('input');
+  box.type = 'checkbox'; lab.append(box); tr.cells[0].append(lab);
+  box.addEventListener('change', () => {
+    if (watching()) {
+      const l = curList(); l.seen ||= {};
+      if (box.checked) l.seen[e.id] = 1; else delete l.seen[e.id];
+      saveLists(); tr.classList.toggle('on', box.checked); return count();
+    }
+    dl = read(K.dl, dl);                       // pick up ticks made in another tab
+    if (box.checked) dl[e.id] = 1; else delete dl[e.id];
+    write(K.dl, dl);
+    tr.className = box.checked ? 'on' : '';    // row stays put, so a mis-click is easy to undo
+    count();
+  });
+  const del = document.createElement('button');
+  del.className = 'del';
+  del.onclick = () => watching() ? removeFromList(e, tr) : deleteEntry(e, tr);
+  tr.cells[11].append(del);
+  fill(tr, e);
+  return tr;
+}
+const sortVal = {
+  dl:e => mark(e) ? 0 : 1, img:e => e.img ? 0 : 1, en:enName, ja:jaName,
+  d0:e => e.d0 || (e.yr ? String(e.yr) : ''), d1:e => nextAt(e) ? new Date(e.nx).toISOString() : lastDate(e),
+  sn:e => e.sn, ep:e => e.ep || e.ea, rt:e => e.rt, g:e => (e.g || []).join(', '),
+  st:e => { const i = STATUSES.indexOf(e.st); return i < 0 ? 9 : i }
+};
+// columns each tab leaves out; their filters and sorting are ignored there
+const HIDE = {'':['d1','sn','ep','rt'], show:['rt'], movie:['d1','sn','ep'], tv:['ja','rt'], film:['ja','d1','sn','ep']};
+const hiddenOn = (page, tab) => page === 'watch' ? [...HIDE[tab].filter(k => k !== 'rt'), 'st'] : HIDE[tab];
+const hid = k => hiddenOn(views.page, ui.tab).includes(k);
+document.head.append(Object.assign(document.createElement('style'), {textContent:['downloads','watch'].flatMap(p => Object.keys(HIDE).flatMap(t =>
+  hiddenOn(p, t).map(k => `table[data-page=${p}][data-tab="${t}"] tr>:nth-child(${FILTERS.indexOf(k) + 1}){display:none}`))).join('')}));
+const inTab = e => !ui.tab || cat(e) === ui.tab;
+function matches(e) {
+  const f = k => hid(k) ? '' : (ui.f[k] || '').trim();
+  if (!inTab(e)) return false;
+  for (const k of ['sn','ep','rt']) { const t = numFilter(f(k)); if (t && !(sortVal[k](e) && t(sortVal[k](e)))) return false }
+  return (!f('dl') || (f('dl') === '1') === mark(e))
+    && (!f('img') || (f('img') === '1') === !!e.img)
+    && (!f('en') || fold(enName(e)).includes(fold(f('en'))))
+    && (!f('ja') || fold([jaName(e), e.ja].join(' ')).includes(fold(f('ja'))))
+    && (!f('d0') || fold(`${sortVal.d0(e)} ${showDate(e.d0)}`).includes(fold(f('d0'))))
+    && (!f('d1') || (f('d1') === 'next' ? !!nextAt(e) : f('d1') === 'air' ? e.air === 1 : !e.air && !!e.d1))
+    && (!f('g') || (e.g || []).includes(f('g')))
+    && (!f('st') || e.st === f('st'));
+}
+function genreOptions() {
+  const all = uniq([...base().flatMap(e => e.g || []), ui.f.g]).sort(coll.compare), sel = $('f-g');
+  if (all.join() === [...sel.options].slice(1).map(o => o.value).join()) return;
+  sel.replaceChildren(new Option('All', ''), ...all.map(g => new Option(g, g)));
+  sel.value = ui.f.g || '';
+}
+let shown = 0;
+function render() {
+  const w = watching(), rows = base(), has = rows.length > 0;
+  $('empty').hidden = w || has; $('wrap').hidden = !w && !has; $('actions').hidden = !w && !has;
+  document.querySelector('#wrap table').hidden = $('tabs').hidden = !has;
+  $('load').hidden = $('plex').hidden = w; $('wbar').hidden = !w; $('add').hidden = w && !lists.length;
+  $('h1').textContent = w ? 'Watch' : 'Downloads';
+  for (const b of $('pages').children) b.setAttribute('aria-pressed', b.dataset.p === views.page);
+  document.querySelector('table').dataset.page = views.page;
+  drawLists(); $('wspin').hidden = !has;
+  $('heads').querySelector('[data-k=dl] button').textContent = w ? 'Watched' : 'Downloaded';
+  $('f-dl').setAttribute('aria-label', w ? 'Filter by watched' : 'Filter by downloaded');
+  document.querySelector('table').dataset.tab = ui.tab;
+  genreOptions();
+  const key = hid(ui.key) ? 'en' : ui.key, blank = x => x === '' || x === undefined;
+  const v = sortVal[key], cmp = (a, b) => typeof a === 'number' ? a - b : coll.compare(a, b);
+  const out = rows.filter(matches).sort((a, b) => blank(v(a)) - blank(v(b)) || (blank(v(a)) ? 0 : ui.dir * cmp(v(a), v(b))) || coll.compare(enName(a), enName(b)));
+  shown = out.length;
+  $('rows').replaceChildren(...out.map(e => {
+    let tr = rowOf.get(e.id);
+    if (!tr) rowOf.set(e.id, tr = makeRow(e)); else fill(tr, e);
+    return tr;
+  }));
+  $('none').hidden = w ? shown > 0 : !has || shown > 0;
+  $('none').textContent = has ? 'Nothing to show here. Try another tab or clear the filters.' : lists.length ? 'This watchlist is empty. Use “Add title” to put something on it.'
+    : 'You have no watchlists yet. Use “New watchlist” to make one.';
+  $('clear').hidden = !has || !FILTERS.some(f => ui.f[f] && !hid(f));
+  for (const th of $('heads').cells)
+    th.setAttribute('aria-sort', th.dataset.k !== key ? 'none' : ui.dir > 0 ? 'ascending' : 'descending');
+  count();
+}
+const sum = es => es.reduce((n, e) => n + (e.rt || 0), 0);
+function progress() {
+  const all = watching() ? base() : [], show = all.length > 0;
+  $('prog').hidden = !show; document.querySelector('header').classList.toggle('mid', show);
+  if (!show) return;
+  const total = sum(all), done = sum(all.filter(seen)), pct = total ? Math.floor(done / total * 100) : 0, unknown = all.filter(e => !e.rt).length;
+  $('ptext').textContent = total ? `Watched ${showTime(done)} of ${showTime(total)}` : 'Runtime not known yet';
+  $('ppct').textContent = total ? pct + '%' : '';
+  $('pbarw').setAttribute('aria-valuenow', pct); $('pbarw').firstChild.style.width = (total ? done / total * 100 : 0) + '%';
+  $('pnote').textContent = total && unknown ? `Not counting ${unknown} title${unknown > 1 ? 's' : ''} with no known runtime` : '';
+}
+function count() {
+  progress();
+  const all = base();
+  if (!all.length) return void ($('count').textContent = '');
+  const tab = all.filter(inTab), n = tab.filter(e => dl[e.id]).length;
+  if (watching()) $('count').textContent = `${tab.length} title${tab.length === 1 ? '' : 's'}` + (n < tab.length ? `, ${tab.length - n} not downloaded (in italics)` : '') + (shown < tab.length ? `, showing ${shown}` : '');
+  else $('count').textContent = `${n} of ${tab.length} ${{show:'anime shows ', movie:'anime movies ', tv:'TV shows ', film:'movies '}[ui.tab] || ''}downloaded` + (shown < tab.length ? `, showing ${shown}` : '');
+  for (const b of $('tabs').children) {
+    b.setAttribute('aria-pressed', b.dataset.t === ui.tab);
+    b.lastChild.textContent = b.dataset.t ? all.filter(e => cat(e) === b.dataset.t).length : all.length;
+  }
+}
+/* ---------- pages and watchlists ---------- */
+const syncFilters = () => { genreOptions(); for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '' };
+$('pages').addEventListener('click', ev => {
+  const p = ev.target.dataset.p; if (!p || p === views.page) return;
+  views.page = p; ui = views[p]; write(K.ui, views); hideToast(); syncFilters(); render(); $('wrap').scrollTop = 0;
+});
+function drawLists() {
+  const cur = curList();
+  $('wlists').replaceChildren(...lists.map(l => {
+    const b = document.createElement('button'), n = document.createElement('span');
+    b.textContent = l.name; b.title = l.name; n.textContent = l.items.length; b.append(n);
+    b.setAttribute('aria-pressed', l === cur);
+    b.onclick = () => { views.list = l.id; write(K.ui, views); hideToast(); render(); $('wrap').scrollTop = 0; $('wlists').querySelector('[aria-pressed=true]').focus() };
+    return b;
+  }));
+  $('wmanage').hidden = !cur;
+}
+/* ---------- wheel ---------- */
+const COLORS = ['#f2b134','#4fb286','#ee7a66','#7ba4f4','#cf8fdc','#7cc4d8','#f39a5f','#a9c94f'];
+let turn = 0, spinTimer = 0;                    // degrees turned so far; the pointer sits at 0 degrees, on the right
+const onWheel = () => { const ids = new Set(curList()?.wheel); return base().filter(e => ids.has(e.id)).sort((a, b) => coll.compare(enName(a), enName(b))) };
+function svg(tag, attrs, text) {
+  const x = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) x.setAttribute(k, attrs[k]);
+  if (text !== undefined) x.textContent = text;
+  return x;
+}
+function drawWheel() {
+  const es = onWheel(), n = es.length, step = 360 / n, at = (deg, d) => `${(d * Math.cos(deg * Math.PI / 180)).toFixed(3)} ${(d * Math.sin(deg * Math.PI / 180)).toFixed(3)}`;
+  const size = Math.min(7.5, 2 * Math.PI * 60 / n * .75), room = Math.floor(70 / (size * .56));
+  $('disc').className.baseVal = '';
+  $('disc').replaceChildren(...(n ? es.map((e, i) => {
+    const g = svg('g', {}), c = i === n - 1 && n > 1 && i % 8 === 0 ? 3 : i % 8, name = enName(e);    // neighbours never share a colour
+    g.append(n === 1 ? svg('circle', {r:100, fill:COLORS[0]}) : svg('path', {fill:COLORS[c], d:`M0 0 L${at(i * step, 100)} A100 100 0 0 1 ${at((i + 1) * step, 100)} Z`}));
+    if (size > 3.4) g.append(svg('text', {x:88, 'text-anchor':'end', 'dominant-baseline':'central', 'font-size':size.toFixed(2), 'font-style':dl[e.id] ? 'normal' : 'italic', transform:`rotate(${(i + .5) * step})`},
+      name.length > room ? name.slice(0, room - 1).trim() + '…' : name));
+    return g;
+  }) : [svg('circle', {r:100, fill:'var(--line)'})]));
+  $('wheel').setAttribute('aria-label', n ? `Wheel with ${n} title${n > 1 ? 's' : ''}` : 'Empty wheel');
+  $('snum').textContent = n ? `(${n} on it)` : '';
+  $('spin').disabled = n < 2 || !!spinTimer;
+  $('won').textContent = n < 2 ? 'Add at least two titles to spin.' : '';
+}
+function drawPicks() {
+  const q = fold($('sq').value.trim()), on = new Set(curList().wheel);
+  const hits = base().filter(e => !q || fold([enName(e), jaName(e), e.ja].join(' ')).includes(q)).sort((a, b) => coll.compare(enName(a), enName(b)));
+  $('spick').replaceChildren(...hits.map(e => {
+    const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), names = document.createElement('span'), t = document.createElement(dl[e.id] ? 'span' : 'em'), sub = document.createElement('span');
+    box.type = 'checkbox'; box.checked = on.has(e.id);
+    box.onchange = () => { const l = curList(); setWheel(box.checked ? [...(l.wheel || []), e.id] : l.wheel.filter(i => i !== e.id)) };
+    names.className = 'names'; t.textContent = enName(e);
+    sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.rt && showTime(e.rt), seen(e) && 'watched'].filter(Boolean).join(', ');
+    names.append(t, sub); lab.append(box, names); li.append(lab);
+    return li;
+  }));
+  if (!hits.length) { const p = document.createElement('p'); p.textContent = 'No title on this watchlist matches.'; $('spick').append(p) }
+}
+function setWheel(ids) { curList().wheel = uniq(ids); saveLists(); drawWheel() }
+$('wspin').onclick = () => { $('sh').textContent = `Spin “${curList().name}”`; $('sq').value = ''; drawPicks(); drawWheel(); $('sdlg').showModal() };
+$('sq').addEventListener('input', drawPicks);
+$('sall').onclick = () => { setWheel([...(curList().wheel || []), ...base().filter(e => !seen(e)).map(e => e.id)]); drawPicks() };
+$('snone').onclick = () => { setWheel([]); drawPicks() };
+$('sclose').onclick = () => $('sdlg').close();
+$('sdlg').addEventListener('click', ev => { if (ev.target === $('sdlg')) $('sdlg').close() });
+$('sdlg').addEventListener('close', () => { clearTimeout(spinTimer); spinTimer = 0; $('sright').disabled = false });
+function fairPick(n) {                          // every title has exactly the same chance
+  const a = new Uint32Array(1), top = Math.floor(2 ** 32 / n) * n;
+  do crypto.getRandomValues(a); while (a[0] >= top);
+  return a[0] % n;
+}
+$('spin').onclick = () => {
+  const es = onWheel(), n = es.length, i = fairPick(n), step = 360 / n, disc = $('disc');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, ms = calm ? 0 : 5000;
+  const land = (i + .15 + Math.random() * .7) * step;                  // somewhere inside the winning slice
+  disc.className.baseVal = ''; $('won').textContent = '';
+  turn += (calm ? 0 : 360 * 6) + (((-land - turn) % 360) + 360) % 360;
+  disc.style.transition = ms ? `transform ${ms}ms cubic-bezier(.12,.75,.12,1)` : 'none';
+  disc.style.transform = `rotate(${turn}deg)`;
+  $('spin').disabled = $('sright').disabled = true;
+  spinTimer = setTimeout(() => {
+    spinTimer = 0; $('spin').disabled = $('sright').disabled = false;
+    disc.children[i].setAttribute('class', 'win'); disc.className.baseVal = 'won';
+    showWinner(es[i]); $('spin').focus({preventScroll:true});
+  }, ms + 80);
+};
+function showWinner(e) {
+  const pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div'), t = document.createElement('b'), sub = document.createElement('span'), off = document.createElement('button');
+  pic.className = 'pic'; if (e.img) { pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
+  names.className = 'names'; t.textContent = enName(e); if (!dl[e.id]) t.style.fontStyle = 'italic';
+  sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.rt && showTime(e.rt), dl[e.id] ? '' : 'not downloaded'].filter(Boolean).join(', ');
+  off.className = 'btn'; off.textContent = 'Take off wheel';
+  off.onclick = () => { setWheel(curList().wheel.filter(i => i !== e.id)); drawPicks(); if (!$('spin').disabled) $('spin').focus() };
+  names.append(t, sub); $('won').replaceChildren(pic, names, off);
+}
+
+let naming = null;                              // the list being renamed, or null for a new one
+function askName(l) {
+  naming = l; $('nh').textContent = l ? 'Rename watchlist' : 'New watchlist'; $('nok').textContent = l ? 'Rename' : 'Create';
+  $('nname').value = l ? l.name : ''; $('nerr').textContent = ''; $('ndlg').showModal(); $('nname').focus(); $('nname').select();
+}
+$('wnew').onclick = () => askName(null);
+$('wren').onclick = () => askName(curList());
+$('ncancel').onclick = () => $('ndlg').close();
+$('nform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = $('nname').value.trim();
+  if (!name) return void ($('nerr').textContent = 'Type a name for the watchlist.');
+  if (lists.some(l => l !== naming && fold(l.name) === fold(name))) return void ($('nerr').textContent = 'You already have a watchlist with that name.');
+  if (naming) naming.name = name;
+  else { const l = {id:Date.now().toString(36), name, items:[], seen:{}}; lists.push(l); views.list = l.id; write(K.ui, views) }
+  saveLists(); $('ndlg').close(); render();
+});
+$('wdel').onclick = () => {
+  const l = curList(), at = lists.indexOf(l);
+  lists = lists.filter(x => x !== l); saveLists(); render();
+  toast(`Deleted “${l.name}”. Its titles are still in Downloads.`, () => { lists.splice(at, 0, l); views.list = l.id; write(K.ui, views); saveLists() });
+};
+$('tabs').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  ui.tab = b.dataset.t; write(K.ui, views); render(); $('wrap').scrollTop = 0;
+});
+$('heads').addEventListener('click', ev => {
+  if (!ev.target.closest('button')) return;
+  const k = ev.target.closest('th').dataset.k;
+  if (ui.key === k || hid(ui.key) && k === 'en') { ui.key = k; ui.dir *= -1 } else { ui.key = k; ui.dir = 1 }
+  write(K.ui, views); render();
+});
+for (const f of FILTERS) $('f-'+f).addEventListener('input', () => {
+  ui.f[f] = $('f-'+f).value; write(K.ui, views); render(); $('wrap').scrollTop = 0;
+});
+$('clear').addEventListener('click', () => {
+  ui.f = {}; for (const f of FILTERS) $('f-'+f).value = '';
+  write(K.ui, views); render();
+});
+addEventListener('storage', ev => {
+  if (ev.key === K.watch) { lists = read(K.watch, []); render() }
+  if (ev.key === K.list && !looking) { list = read(K.list, []); rowOf = new Map(); render() }
+  if (ev.key === K.dl) { dl = read(K.dl, {}); render() } });
+
+/* ---------- reading files ---------- */
+const NAMES = {
+  mal:['series_animedb_id','mal_id','malid','idmal','anime_id','id'],
+  title:['series_title','title','name','title_romaji','romaji'],
+  en:['series_title_eng','series_english','title_english','english_title','english_name','english','title_en'],
+  ja:['title_japanese','japanese_title','japanese_name','japanese','title_native','native'],
+  img:['series_image','image_url','image','cover','poster','picture'],
+  ty:['series_type','media_type','type','format'],
+  st:['my_status','watch_status','status','list_status']
+};
+function field(el, names) {
+  const kids = new Map();
+  for (const a of el.attributes) if (a.value.trim()) kids.set(a.name.toLowerCase(), a.value.trim());
+  for (const c of el.children) if (c.textContent.trim()) kids.set(c.tagName.toLowerCase(), c.textContent.trim());
+  for (const n of names) if (kids.has(n)) return kids.get(n);
+  return '';
+}
+const typeOf = raw => !raw || /unknown/i.test(raw) ? '' : /movie|film/i.test(raw) || raw === '3' ? 'movie' : 'show';
+function statusOf(raw) {
+  const s = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const code = {1:0, 2:1, 3:2, 4:3, 6:4}[s];
+  if (code !== undefined) return STATUSES[code];
+  if (/plan|want|ptw/.test(s)) return STATUSES[4];
+  if (/complete|watched|finished/.test(s)) return STATUSES[1];
+  if (/hold|pause|stall/.test(s)) return STATUSES[2];
+  if (/drop/.test(s)) return STATUSES[3];
+  if (/watching|current/.test(s)) return STATUSES[0];
+  return raw || 'Unknown';
+}
+function readXML(text) {
+  text = text.replace(/^\uFEFF/, '').trimStart();
+  const tryParse = t => {
+    const d = new DOMParser().parseFromString(t, 'application/xml');
+    return d.getElementsByTagName('parsererror').length ? null : d;
+  };
+  const doc = tryParse(text) || tryParse(text       // repair stray control characters and bare &
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/<!\[CDATA\[[\s\S]*?\]\]>|&(?!#\d+;|#x[\da-f]+;|(?:amp|lt|gt|quot|apos);)/gi, m => m === '&' ? '&amp;' : m));
+  if (!doc) throw Error('That file is not valid XML, so nothing was loaded.');
+  return doc;
+}
+function parseXML(doc) {
+  let els = [...doc.getElementsByTagName('anime')].filter(e => field(e, NAMES.title));
+  if (!els.length) els = [...doc.getElementsByTagName('*')].filter(e => field(e, NAMES.title));
+  const seen = new Set(), out = [];
+  for (const el of els) {
+    const title = field(el, NAMES.title), mal = parseInt(field(el, NAMES.mal)) || 0;
+    const id = mal ? 'm' + mal : 't' + title;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const img = field(el, NAMES.img);
+    out.push({id, mal, title, en:field(el, NAMES.en), ro:'', ja:field(el, NAMES.ja),
+      img:/^https?:\/\//.test(img) ? img : '', st:statusOf(field(el, NAMES.st)), ty:typeOf(field(el, NAMES.ty))});
+  }
+  if (!out.length) throw Error('No anime were found in that file, so nothing was loaded.');
+  return out;
+}
+async function openFile(file) {
+  if (!file) return;
+  try {
+    let buf = await file.arrayBuffer();
+    const b = new Uint8Array(buf);
+    if (b[0] === 0x1f && b[1] === 0x8b)               // MyAnimeList exports arrive gzipped
+      buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const text = new TextDecoder().decode(buf);
+    if (text.trimStart().startsWith('{')) {
+      const b = JSON.parse(text);
+      if (b.app !== 'anime-tracker' || !Array.isArray(b.list)) throw Error('That is not a backup from this app, so nothing was loaded.');
+      if (list.length && !confirm('Replace your current downloads, ticks and watchlists with this backup?')) return;
+      list = b.list; dl = b.downloaded || {}; gone = b.deleted || {}; lists = Array.isArray(b.watchlists) ? b.watchlists : lists;
+      write(K.gone, gone);
+      write(K.dl, dl);
+    } else {
+      // ticks live separately by anime, so loading a newer XML keeps them
+      const old = new Map(list.map(e => [e.id, e]));
+      const doc = readXML(text);
+      if (doc.documentElement.tagName === 'MediaContainer') return openPlex([file]);
+      const all = parseXML(doc);
+      if (!list.length) { gone = {}; write(K.gone, gone) }          // empty list: start over with everything
+      const fresh = all.filter(e => !gone[e.id]), inXML = new Set(fresh.map(e => e.id));
+      const mals = new Set(fresh.map(e => e.mal).filter(Boolean));
+      const mine = list.filter(e => {                              // keep what was added by hand or from Plex
+        if (inXML.has(e.id) || !e.added && !onWatch(e.id)) return false;
+        e.added = 1;                                               // also what is on a watchlist but no longer in the XML
+        if (!e.mal || !mals.has(e.mal)) return true;
+        for (const l of lists) { l.items = l.items.map(i => i === e.id ? 'm' + e.mal : i); if (l.seen?.[e.id]) l.seen['m' + e.mal] = 1; l.wheel = l.wheel?.map(i => i === e.id ? 'm' + e.mal : i) }
+        if (dl[e.id]) { dl['m' + e.mal] = 1; delete dl[e.id]; write(K.dl, dl) }
+        return false;                                              // same anime is in the XML under its own number
+      });
+      list = fresh.map(e => {
+        const o = old.get(e.id);
+        return o ? {...Object.fromEntries([...INFO, 'at', 'v'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
+          ...(o.mt === 2 ? {k:o.k, ty:o.ty, src:o.src, en:o.en, ro:o.ro, ja:o.ja, img:o.img} : {})} : e;
+      }).concat(mine);
+    }
+    rowOf = new Map(); hideToast();
+    note(''); write(K.list, list); saveLists(); render(); lookup();
+  } catch (err) {
+    note(err instanceof SyntaxError ? 'That backup file is damaged, so nothing was loaded.' : err.message);
+  }
+}
+$('load').onclick = $('load2').onclick = () => $('file').click();
+$('file').onchange = ev => { openFile(ev.target.files[0]); ev.target.value = '' };
+addEventListener('dragover', ev => { ev.preventDefault(); document.body.classList.add('drag') });
+addEventListener('dragleave', ev => { if (!ev.relatedTarget) document.body.classList.remove('drag') });
+addEventListener('drop', ev => { ev.preventDefault(); document.body.classList.remove('drag'); 
+  const fs = [...ev.dataTransfer.files]; fs.length > 1 ? openPlex(fs) : openFile(fs[0]) });
+$('backup').onclick = () => {
+  const a = document.createElement('a'), d = new Date();
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists})], {type:'application/json'}));
+  a.download = `anime-tracker-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+
+/* ---------- covers, names and details: AniList first (50 per request), Jikan for anything it lacks ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const FIELDS = 'idMal title{english romaji native} coverImage{medium} format startDate{year}';
+const CHAIN = 'id format status episodes startDate{year month day} relations{edges{relationType node{id}}}';
+const DETAIL = `${FIELDS} ${CHAIN} endDate{year month day} duration genres nextAiringEpisode{airingAt episode}`;
+const GAP = {anilist:2200, jikan:1100, other:600, tv:1100};
+let run = 0;
+
+async function request(url, opt, mine) {
+  for (let i = 0; i < 4; i++) {
+    const r = await fetch(url, opt);
+    if (mine !== undefined && mine !== run) throw Error('stopped');
+    if (r.status === 429) { await sleep(((+r.headers.get('Retry-After') || (i ? 60 : 5)) + 1) * 1000); continue }
+    if (r.status === 404) return null;
+    if (!r.ok) throw Error('HTTP ' + r.status);
+    return r.json();
+  }
+  throw Error('busy');
+}
+const anilist = (query, variables, mine) => request('https://graphql.anilist.co', {
+  method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+  body:JSON.stringify({query, variables})}, mine).then(j => j?.data?.Page?.media || []);
+
+function apply(e, en, ro, ja, img, type, year) {
+  e.ty ||= typeOf(type); e.yr = year || 0;
+  e.en ||= en || ''; e.ro ||= ro || ''; e.ja ||= ja || ''; e.img ||= img || ''; e.done = 1;
+  const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+}
+function aniInfo(m) {
+  const air = m.status === 'NOT_YET_RELEASED' ? 2 : /RELEASING|HIATUS/.test(m.status) ? 1 : 0, movie = m.format === 'MOVIE', n = m.nextAiringEpisode;
+  return {al:m.id, g:genres(m.genres || []), d0:joinDate(m.startDate), d1:movie || air ? '' : joinDate(m.endDate), air:movie ? 0 : air,
+    nx:!movie && n ? n.airingAt * 1000 : 0, nn:n?.episode, ep:movie ? 0 : m.episodes, ea:air && n ? n.episode - 1 : undefined, rt:(m.duration || 0) * (movie ? 1 : air === 2 ? 0 : air && n ? n.episode - 1 : m.episodes || 0)};
+}
+// AniList lists each season separately, so seasons are counted by following its sequel and prequel links
+const graph = new Map();
+const addNode = m => graph.set(m.id, {
+  season:/^TV/.test(m.format) || m.format === 'ONA' && (m.episodes === null || m.episodes > 3), out:!/NOT_YET|CANCEL/.test(m.status), start:joinDate(m.startDate) || '9999',
+  next:(m.relations?.edges || []).filter(x => /^(SEQUEL|PREQUEL)$/.test(x.relationType)).map(x => x.node.id)});
+function family(id) {
+  const seen = new Set([id]);
+  for (const i of seen) for (const n of graph.get(i)?.next || []) seen.add(n);
+  return [...seen];
+}
+async function countSeasons(entries, mine) {
+  for (let round = 0; round < 20; round++) {
+    const need = uniq(entries.flatMap(e => family(e.al).filter(i => !graph.has(i))));
+    if (!need.length) break;
+    for (let i = 0; i < need.length; i += 50) {
+      const ids = need.slice(i, i + 50);
+      for (const m of await anilist(`query($al:[Int]){Page(perPage:50){media(id_in:$al){${CHAIN}}}}`, {al:ids}, mine)) addNode(m);
+      for (const id of ids) if (!graph.has(id)) graph.set(id, {next:[]});
+      await sleep(GAP.anilist);
+      if (mine !== run) throw Error('stopped');
+    }
+  }
+  for (const e of entries) {
+    delete e.sn; delete e.si;
+    if (!graph.get(e.al)?.season) continue;                          // OVAs and specials are not seasons
+    const all = family(e.al).filter(i => { const g = graph.get(i); return i === e.al || g?.season && g.out })
+      .sort((a, b) => coll.compare(graph.get(a).start, graph.get(b).start));
+    e.sn = all.length; e.si = all.indexOf(e.al) + 1;
+    const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+  }
+}
+function jikanInfo(d) {
+  const movie = d.type === 'Movie', air = d.status === 'Currently Airing' ? 1 : /not yet/i.test(d.status) ? 2 : 0, t = d.duration || '';
+  return {g:genres((d.genres || []).map(g => g.name)), d0:joinDate(d.aired?.prop?.from), d1:movie || air ? '' : joinDate(d.aired?.prop?.to?.year ? d.aired.prop.to : d.aired?.prop?.from),
+    air:movie ? 0 : air, ep:movie ? 0 : d.episodes, rt:((+/(\d+) hr/.exec(t)?.[1] || 0) * 60 + (+/(\d+) min/.exec(t)?.[1] || 0)) * (movie ? 1 : air ? 0 : d.episodes || 0)};
+}
+async function tvInfo(id, mine) {
+  const x = await request(`https://api.tvmaze.com/shows/${id}?embed[]=episodes`, {}, mine);
+  if (!x) return {};
+  const now = Date.now(), eps = (x._embedded?.episodes || []).filter(p => p.airstamp || p.airdate).map(p => ({...p, t:Date.parse(p.airstamp || p.airdate)}));
+  const past = eps.filter(p => p.t <= now), next = eps.filter(p => p.t > now).sort((a, b) => a.t - b.t)[0];
+  const air = x.status === 'Ended' ? 0 : past.length ? 1 : 2;
+  return {g:genres(x.genres?.length ? x.genres : [x.type === 'Scripted' ? '' : x.type]), d0:x.premiered, d1:past.map(p => p.airdate).sort().at(-1), air,
+    nx:next?.t, nn:next && (next.number ? `S${next.season} E${next.number}` : ''), nd:next && !next.airtime ? 1 : 0, ep:past.length, rt:past.reduce((n, p) => n + (p.runtime || x.averageRuntime || x.runtime || 0), 0), sn:new Set(past.map(p => p.season)).size};
+}
+const wikidata = (ids, props, mine) => request('https://www.wikidata.org/w/api.php?' + new URLSearchParams({action:'wbgetentities', format:'json', origin:'*', props, languages:'en', ids:ids.join('|')}), {}, mine).then(j => j?.entities || {});
+const wdLabels = new Map();
+async function movieInfo(id, mine) {
+  const c = (await wikidata([id], 'claims', mine))[id]?.claims || {};
+  const vals = p => { const a = (c[p] || []).filter(x => x.rank !== 'deprecated' && x.mainsnak.datavalue), top = a.filter(x => x.rank === 'preferred'); return (top.length ? top : a).map(x => x.mainsnak.datavalue.value) };
+  const [len] = vals('P2047'), per = {Q7727:1, Q25235:60, Q11574:1/60}[len?.unit.split('/').pop()];
+  const days = vals('P577'), exact = days.filter(d => d.precision >= 11);
+  const day = (exact.length ? exact : days).map(d => d.time.slice(1, d.precision >= 11 ? 11 : d.precision === 10 ? 8 : 5)).sort()[0];
+  const kinds = vals('P136').map(v => v.id), missing = kinds.filter(k => !wdLabels.has(k)).slice(0, 50);
+  if (missing.length) for (const [k, v] of Object.entries(await wikidata(missing, 'labels', mine))) wdLabels.set(k, v.labels?.en?.value || '');
+  const known = GENRES.map(g => g[0]), votes = new Map();
+  for (const g of kinds.flatMap(k => genres([wdLabels.get(k)]))) if (known.includes(g)) votes.set(g, (votes.get(g) || 0) + 1);
+  return {rt:per ? Math.round(+len.amount * per) : 0, d0:day, g:[...votes].sort((a, b) => b[1] - a[1]).slice(0, 4).map(v => v[0])};
+}
+const applyAni = (e, m) => { e.mt ||= 1; setInfo(e, aniInfo(m)); addNode(m); if (!e.mal && e.added) e.mal = m.idMal || 0; apply(e, m.title.english, m.title.romaji, m.title.native, m.coverImage?.medium, m.format, m.startDate?.year) };
+
+// Regular shows and movies, returned in the same shape as AniList results
+async function findOther(ty, q, yr, mine) {
+  if (ty !== 'movie') {
+    const j = await request('https://api.tvmaze.com/search/shows?q=' + encodeURIComponent(q), {}, mine) || [];
+    return j.map(({show:x}) => ({other:'show', src:x.id, title:{english:x.name}, coverImage:{medium:(x.image?.medium || '').replace(/^http:/, 'https:')},
+      format:'TV show', startDate:{year:parseInt(x.premiered) || 0}}));
+  }
+  const j = await request('https://en.wikipedia.org/w/api.php?' + new URLSearchParams({action:'query', format:'json', origin:'*',
+    generator:'search', gsrlimit:20, gsrsearch:`${q} ${yr || ''} film`, prop:'pageimages|description|pageprops', ppprop:'wikibase_item', piprop:'thumbnail', pithumbsize:200, pilimit:20, pilicense:'any'}), {}, mine);
+  return Object.values(j?.query?.pages || {}).sort((a, b) => a.index - b.index)
+    .filter(p => /\bfilm\)$/.test(p.title) || /\bfilm\b/i.test(p.description || '') && !/soundtrack|album|novel|series|franchise|character|award|festival|actor|actress|director|company|score/i.test(p.description))
+    .map(p => ({other:'movie', src:p.pageprops?.wikibase_item, title:{english:p.title.replace(/ \([^)]*film\)$/, '')}, coverImage:{medium:p.thumbnail?.source || ''},
+      format:'MOVIE', startDate:{year:+(/\((\d{4}) [^)]*film\)$/.exec(p.title) || /\b((?:19|20)\d\d)\b/.exec(p.description || ''))?.[1] || 0}}));
+}
+const bare = t => t.replace(/\s*\((US|UK|AU|CA|NZ)\)$/i, '');
+const otherId = (ty, title, yr) => `x|${ty}|${norm(title)}|${yr || 0}`;
+const HOUR = 3600e3;
+function stale(e) {                                         // things that change get looked up again
+  const now = Date.now(), age = now - e.at;
+  if (e.nx && e.nx < now) return e.at < e.nx || age > 6 * HOUR;
+  return e.air ? age > 72 * HOUR : !e.k && e.ty === 'show' && age > 720 * HOUR;
+}
+const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 2 || stale(e);
+let looking = 0;
+const lookup = () => { looking++; return runLookup().finally(() => looking--) };
+async function runLookup() {
+  const mine = ++run, todo = list.filter(needsLookup);
+  if (!todo.length) {                                        // nothing left; clear the message of any lookup this one replaced
+    if (looking > 1) note('');
+    return;
+  }
+  let left = todo.length, failed = 0;
+  const tell = () => { count(); note(`Getting covers and details: ${todo.length - left} of ${todo.length}. You can start ticking now.`) };
+  const jikanQueue = [];
+  tell();
+
+  const byId = todo.filter(e => e.mal && !e.k && e.mt !== 2), byName = todo.filter(e => !e.k && (!e.mal || e.mt === 2)), others = todo.filter(e => e.k);
+  let aniUp = true;
+  for (let i = 0; i < byId.length; i += 50) {
+    const part = byId.slice(i, i + 50);
+    if (aniUp) try {
+      const media = await anilist(`query($ids:[Int]){Page(perPage:50){media(idMal_in:$ids,type:ANIME){${DETAIL}}}}`, {ids:part.map(e => e.mal)}, mine);
+      const m = new Map(media.map(x => [x.idMal, x]));
+      for (const e of part) if (m.has(e.mal)) { applyAni(e, m.get(e.mal)); left-- }
+    } catch { if (mine !== run) return; aniUp = false }
+    jikanQueue.push(...part.filter(needsLookup));
+    write(K.list, list); tell();
+    if (aniUp) await sleep(GAP.anilist);
+    if (mine !== run) return;
+  }
+  let misses = 0;                                      // stop early if the service is unreachable
+  for (const e of jikanQueue) {
+    if (misses >= 3) { failed++; continue }
+    try {
+      const d = (await request('https://api.jikan.moe/v4/anime/' + e.mal, {}, mine))?.data;
+      setInfo(e, d ? jikanInfo(d) : {}); if (d) e.mt ||= 1;
+      apply(e, d?.title_english, d?.title, d?.title_japanese, d?.images?.jpg?.image_url, d?.type, d?.year || d?.aired?.prop?.from?.year);
+      misses = 0; left--;
+    } catch { if (mine !== run) return; misses++; failed++ }
+    write(K.list, list); tell();
+    await sleep(GAP.jikan);
+    if (mine !== run) return;
+  }
+  misses = 0;
+  for (const e of byName) {
+    if (misses >= 3) { failed++; continue }
+    try {
+      const al = e.al || +/^a(\d+)$/.exec(e.id)?.[1];
+      const [m] = al ? await anilist(`query($id:Int){Page(perPage:1){media(id:$id,type:ANIME){${DETAIL}}}}`, {id:al}, mine)
+        : await anilist(`query($q:String){Page(perPage:1){media(search:$q,type:ANIME){${DETAIL}}}}`, {q:e.title}, mine);
+      if (m) applyAni(e, m); else { e.done = 1; e.yr ||= 0; e.at = Date.now(); e.v = 2 }
+      misses = 0; left--;
+    } catch { if (mine !== run) return; misses++; failed++ }
+    write(K.list, list); tell();
+    await sleep(GAP.anilist);
+    if (mine !== run) return;
+  }
+  const anime = todo.filter(e => !e.k && e.al && e.ty === 'show');
+  if (anime.length) {
+    note('Counting seasons…');
+    try { await countSeasons(anime, mine) }
+    catch { if (mine !== run) return; for (const e of anime) e.at = 0; failed += anime.length }
+    write(K.list, list);
+  }
+  misses = 0;
+  for (const [i, e] of others.entries()) {
+    if (misses >= 3) { failed++; continue }
+    try {
+      const m = e.src || e.mt === 2 ? null : (await findOther(e.ty, bare(e.title), e.yr, mine)).find(m => norm(bare(m.title.english)) === norm(bare(e.title)) && yearOK(e.yr, m.startDate.year));
+      if (m) { e.img ||= m.coverImage.medium; e.yr ||= m.startDate.year; e.src = m.src; e.mt = 1 }
+      if (e.ty !== 'movie') setInfo(e, e.src ? await tvInfo(e.src, mine) : {g:e.g, d0:e.d0});
+      else {                                                 // what Plex said wins; look up only what is missing
+        const has = {g:e.g, d0:e.d0, rt:e.rt}, more = e.src && !(has.g && has.d0 && has.rt) ? await movieInfo(e.src, mine) : {};
+        setInfo(e, {g:has.g || more.g, d0:has.d0 || more.d0, rt:has.rt || more.rt});
+      }
+      e.done = 1; e.yr ||= 0;
+      const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+      misses = 0; left--;
+    } catch { if (mine !== run) return; misses++; failed++ }
+    if (i % 5 === 4 || i === others.length - 1) write(K.list, list);
+    tell();
+    await sleep(e.ty === 'movie' ? GAP.other : GAP.tv);
+    if (mine !== run) return;
+  }
+  write(K.list, list);
+  render();
+  if (failed) note(`Some details are missing for ${failed} titles because the lookup service could not be reached. Your ticks are safe.`, true);
+  else if (storageOK) note('');
+}
+$('retry').onclick = lookup;
+
+/* ---------- Plex ---------- */
+// Reads pages saved from http://<server>:32400/library/sections/<n>/all
+function parsePlex(doc, name) {
+  const root = doc.documentElement;
+  if (root.tagName !== 'MediaContainer') throw Error(`${name} is not a Plex list. Use “Load file” for your anime XML.`);
+  const at = (el, a) => el.getAttribute(a) || '', out = new Map(), lib = at(root, 'librarySectionTitle') || at(root, 'title1') || name.replace(/\.xml$/i, '');
+  if (root.querySelector(':scope > Directory[agent]')) throw Error(`${name} only lists your libraries. Open one of them in Plex with /library/sections/<number>/all and save that page.`);
+  for (const el of root.children) {
+    const t = at(el, 'type');
+    let x;
+    if (t === 'movie') x = {ty:'movie', names:[at(el,'title'), at(el,'originalTitle')], yr:+at(el,'year')};
+    else if (t === 'show') x = {ty:'show', names:[at(el,'title'), at(el,'originalTitle')], yr:+at(el,'year'), seasons:+at(el,'childCount')};
+    else if (t === 'season') x = {ty:'show', names:[at(el,'parentTitle')], yr:0};
+    else if (t === 'episode') x = {ty:'show', names:[at(el,'grandparentTitle')], yr:0};
+    if (!x || !x.names[0]) continue;
+    const seen = +at(el, 'viewedLeafCount'), of = +at(el, 'leafCount');
+    x.st = t === 'movie' && +at(el, 'viewCount') || t === 'show' && of && seen >= of ? 'Completed'
+      : t === 'movie' && +at(el, 'viewOffset') || t === 'show' && seen ? 'Watching' : 'Plan to watch';
+    x.lib = lib;
+    if (t === 'movie' || t === 'show') {
+      x.d0 = at(el, 'originallyAvailableAt'); x.rt = t === 'movie' ? Math.round(+at(el, 'duration') / 60000) : 0;
+      x.g = genres([...el.children].filter(c => c.tagName === 'Genre').map(c => at(c, 'tag')));
+    }
+    x.anime = /anime/i.test(lib) || [...el.children].some(c => c.tagName === 'Genre' && /^anime$/i.test(at(c, 'tag')));
+    out.set([x.ty, x.names[0], x.yr].join('|'), x);
+  }
+  if (!out.size) throw Error(`${name} has no TV shows or movies in it.`);
+  return out;
+}
+const norm = t => fold(t).replace(/\s*\((19|20)\d\d\)\s*$/, '').replace(/&/g, ' and ').replace(/['’`]/g, '')
+  .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+
+const yearOK = (a, b) => !a || !b || Math.abs(a - b) <= 1;
+function matchPlex(items) {
+  const exact = new Map(), byWord = new Map();
+  const put = (m, k, v) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(v) };
+  for (const x of items) {
+    x.keys = uniq(x.names.map(norm));
+    for (const k of x.keys) { put(exact, k, x); for (const w of k.split(' ')) put(byWord, w, x) }
+  }
+  const entries = list.filter(e => !e.k).map(e => ({e, keys:uniq([e.en, e.ro, e.title, e.ja].map(norm))}));
+  const typeOK = (a, b) => !a || a === b;
+  const sure = [], check = [], rest = [];
+  for (const n of entries) {
+    n.same = uniq(n.keys.flatMap(k => [...(exact.get(k) || [])]));
+    n.good = n.same.filter(x => typeOK(n.e.ty, x.ty) && yearOK(n.e.yr, x.yr));
+    for (const x of n.good) (x.hits ||= []).push(n);
+  }
+  for (const n of entries) {
+    // a shared name is only certain when no other anime claims the same Plex title
+    const x = n.good.find(x => x.hits.length === 1) || n.good.find(x => n.e.yr && x.yr === n.e.yr && x.hits.filter(h => h.e.yr === x.yr).length === 1);
+    if (x) { x.used = x.exact = true; sure.push({e:n.e, x}) } else rest.push(n);
+  }
+  for (const n of rest) {
+    let best = null;
+    const offer = (x, score, why) => { if (!best || score > best.score) best = {e:n.e, x, score, why} };
+    for (const x of n.same) offer(x, 3, n.good.includes(x) ? 'Same name as another anime in your list' : !typeOK(n.e.ty, x.ty) ? 'Same name, but one is a movie' : 'Same name, different year');
+    if (!best) {
+      const near = new Set(n.keys.flatMap(k => k.split(' ')).flatMap(w => { const c = byWord.get(w); return c && (c.size < 150 || k0(n, w)) ? [...c] : [] }));
+      for (const x of near) if (typeOK(n.e.ty, x.ty)) for (const a of n.keys) for (const b of x.keys) {
+        if (a.startsWith(b + ' ') && b.length > 2) offer(x, 2 + b.length / 1000, 'Later season or related title');
+        else if (!x.exact) {
+          const A = new Set(a.split(' ')), B = new Set(b.split(' '));
+          let c = 0; for (const w of A) if (B.has(w)) c++;
+          const dice = 2 * c / (A.size + B.size);
+          if (b.startsWith(a + ' ') && a.length > 5 || dice >= .72 && c > 1) offer(x, 1 + dice / 10, 'Similar name');
+        }
+      }
+    }
+    if (best) { best.x.used = true; check.push(best) }
+  }
+  return {sure, check, unused:items.filter(x => !x.exact)};
+}
+const k0 = (n, w) => n.keys.some(k => k.startsWith(w + ' '));
+
+const plexName = x => x.names[0] + (x.yr && !x.names[0].endsWith(`(${x.yr})`) ? ` (${x.yr})` : '');
+function plexRow({e, x, why}, on) {
+  const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input');
+  const pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div');
+  box.type = 'checkbox'; box.checked = on; box.dataset.id = e.id;
+  pic.className = 'pic'; if (e.img) { pic.loading = 'lazy'; pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
+  names.className = 'names'; names.textContent = enName(e) + (e.yr ? ` (${e.yr})` : '');
+  for (const t of [`Plex: ${plexName(x)}${x.seasons ? `, ${x.seasons} season${x.seasons > 1 ? 's' : ''}` : ''}`, why]) if (t) {
+    const s = document.createElement('span'); s.className = 'sub'; s.textContent = t; names.append(s);
+  }
+  lab.append(box, pic, names); li.append(lab);
+  return li;
+}
+// a Plex title that can be added to the list
+function newRow(x) {
+  const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), names = document.createElement('div');
+  const deleted = gone[otherId(x.ty, x.names[0], x.yr)] ;
+  box.type = 'checkbox'; box.plex = x; box.checked = !x.anime && !x.used && !deleted;
+  names.className = 'names'; names.textContent = plexName(x);
+  const s = document.createElement('span'); s.className = 'sub';
+  s.textContent = [x.ty === 'movie' ? 'Movie' : 'TV show', x.st, deleted ? 'you deleted this earlier' : x.used ? 'may match an anime under “To check”' : ''].filter(Boolean).join(', ');
+  names.append(s); lab.append(box, names); li.append(lab);
+  return li;
+}
+async function openPlex(files) {
+  try {
+    const items = new Map();
+    for (const f of files) for (const [k, v] of parsePlex(readXML(await f.text()), f.name)) items.set(k, v);
+    dl = read(K.dl, dl);
+    // regular shows and movies already in the list
+    const have = new Map(), known = [], left = [];
+    for (const e of list) if (e.k) for (const t of uniq([norm(e.title), norm(e.en)])) { const k = e.ty + '|' + t; have.set(k, [...(have.get(k) || []), e]) }
+    for (const x of items.values()) {
+      const e = x.names.flatMap(n => have.get(x.ty + '|' + norm(n)) || []).find(e => yearOK(e.yr, x.yr));
+      if (e) { known.push({e, x}); for (const k of ['d0','rt','g']) if (!e[k] && x[k]?.length !== 0 && x[k]) e[k] = x[k] } else left.push(x);
+    }
+    const m = matchPlex(left), fresh = o => !dl[o.e.id];
+    m.sure.push(...known);
+    const sure = m.sure.filter(fresh), check = m.check.filter(fresh), already = m.sure.length - sure.length;
+    const byPlex = (a, b) => coll.compare(a.x.names[0], b.x.names[0]) || (a.e.yr || 0) - (b.e.yr || 0) || coll.compare(enName(a.e), enName(b.e));
+    const body = $('pbody'), pending = list.filter(e => !e.k && (!e.done || e.yr === undefined)).length;
+    const add = (tag, text, to = body) => { const x = document.createElement(tag); x.textContent = text; to.append(x); return x };
+    const listOf = (rows, to = body) => { const u = document.createElement('ul'); u.append(...rows); to.append(u); return u };
+    body.replaceChildren();
+    if (pending) add('p', `Details are still missing for ${pending} anime, so some matches may not be found. You can load the Plex list again later.`);
+    if (check.length) {
+      add('h3', `To check (${check.length})`);
+      add('p', 'Plex keeps all seasons under one show, so tick only the ones you have.');
+      listOf(check.sort(byPlex).map(o => plexRow(o, false))).id = 'pcheck';
+    }
+    const fold2 = (title, open) => { const d = document.createElement('details'); d.open = open; add('summary', title, d); body.append(d); return d };
+    if (sure.length) listOf(sure.sort(byPlex).map(o => plexRow(o, true)), fold2(`Matched by name (${sure.length})`, !check.length));
+    const groups = new Map();
+    for (const x of m.unused) { const k = `${x.anime}|${x.lib}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x) }
+    for (const xs of [...groups.values()].sort((a, b) => a[0].anime - b[0].anime)) {
+      const d = fold2(`${xs[0].anime ? 'Anime' : 'TV shows and movies'} not in your list yet, from “${xs[0].lib}” (${xs.length})`, !check.length && !sure.length);
+      d.dataset.add = 1;
+      const bar = add('div', '', d), lab = add('label', 'Add as', bar), sel = document.createElement('select'), all = add('button', 'Select or clear all', bar);
+      bar.className = 'grp'; all.className = 'btn';
+      sel.add(new Option('regular TV shows and movies', 'other')); sel.add(new Option('anime', 'anime')); sel.value = xs[0].anime ? 'anime' : 'other'; lab.append(sel);
+      const u = listOf(xs.sort((a, b) => coll.compare(a.names[0], b.names[0])).map(newRow), d);
+      all.onclick = () => { const b = [...u.querySelectorAll('input')], on = b.some(i => !i.checked); for (const i of b) i.checked = on; plexCount() };
+    }
+    if (!sure.length && !check.length && !m.unused.length) body.prepend(add('p', already ? 'Everything that matches is already ticked.' : 'No matches were found.'));
+    else if (already) add('p', `${already} more matched and were already ticked.`);
+    $('pall').hidden = !check.length; $('pall').textContent = 'Select all to check';
+    plexCount(); $('pdlg').showModal(); body.scrollTop = 0;
+  } catch (err) { note(err.message) }
+}
+const picked = () => [...$('pbody').querySelectorAll('input:checked')];
+function plexCount() {
+  const b = picked(), add = b.filter(i => i.plex).length, mark = b.length - add;
+  $('papply').textContent = [mark || !add ? `Mark ${mark} as downloaded` : '', add ? `${mark ? 'add' : 'Add'} ${add} new` : ''].filter(Boolean).join(', ');
+  $('papply').disabled = !b.length; $('papply').style.opacity = b.length ? '' : .5;
+}
+$('plex').onclick = () => $('pfile').click();
+$('pfile').onchange = ev => { const f = [...ev.target.files]; ev.target.value = ''; if (f.length) openPlex(f) };
+$('pbody').addEventListener('change', plexCount);
+$('pclose').onclick = () => $('pdlg').close();
+$('pall').onclick = () => {
+  const b = [...$('pcheck').querySelectorAll('input')], on = b.some(x => !x.checked);
+  for (const x of b) x.checked = on;
+  $('pall').textContent = on ? 'Clear all to check' : 'Select all to check'; plexCount();
+};
+$('papply').onclick = () => {
+  const boxes = picked(), have = new Set(list.map(e => e.id));
+  let marked = 0, added = 0;
+  dl = read(K.dl, dl);
+  for (const b of boxes) {
+    if (!b.plex) { dl[b.dataset.id] = 1; marked++; continue }
+    const x = b.plex, anime = b.closest('details').querySelector('select').value === 'anime';
+    const title = x.names[0].replace(/\s*\((19|20)\d\d\)$/, ''), id = otherId(x.ty, title, x.yr);
+    dl[id] = 1; delete gone[id];
+    if (have.has(id)) continue;
+    have.add(id); added++;
+    list.push({id, mal:0, title, en:anime ? '' : title, ro:'', ja:x.names[1] && x.names[1] !== title ? x.names[1] : '', img:'',
+      st:x.st, ty:x.ty, yr:x.yr || 0, added:1, ...(x.d0 ? {d0:x.d0} : {}), ...(x.rt ? {rt:x.rt} : {}), ...(x.g?.length ? {g:x.g} : {}), ...(anime ? {} : {k:'other'})});
+  }
+  write(K.gone, gone); write(K.list, list); write(K.dl, dl); $('pdlg').close(); render();
+  note([marked ? `Marked ${marked} as downloaded.` : '', added ? `Added ${added}.` : ''].join(' ').trim());
+  if (added) lookup();
+};
+
+/* ---------- search and add ---------- */
+for (const s of STATUSES) $('addst').add(new Option(s, s));
+$('addst').value = 'Plan to watch';
+let matching = null;                            // the entry being matched by hand, if any
+const linking = () => watching() && !matching;  // the dialog is adding to a watchlist
+function openMatch(e) {
+  matching = e;
+  $('dh').textContent = `Find a match for “${enName(e)}”`;
+  $('lib').hidden = $('libh').hidden = $('foundh').hidden = $('addas').hidden = true;
+  $('kind').value = !e.k ? 'anime' : e.ty === 'movie' ? 'movie' : 'show';
+  $('q').value = bare(e.title.replace(/\s*[([](19|20)\d\d[)\]]\s*$/, ''));
+  $('dlg').showModal(); $('q').focus(); $('q').select(); $('sform').requestSubmit();
+}
+function useMatch(e, m) {
+  const before = structuredClone(e), was = enName(e), t = m.title;
+  for (const k of [...INFO, 'src', 'at', 'v', 'k']) delete e[k];
+  Object.assign(e, {mt:2, done:1, en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', yr:m.startDate?.year || 0});
+  if (m.other) { e.k = 'other'; e.ty = m.other; if (m.src) e.src = m.src }
+  else { e.al = m.id; e.ty = typeOf(m.format); if (e.added || !e.mal) e.mal = m.idMal || 0 }
+  write(K.list, list); $('dlg').close(); render(); lookup();
+  toast(`Matched ${was} to ${enName(e)}`, () => {
+    for (const k in e) delete e[k];
+    Object.assign(e, before); write(K.list, list); lookup();       // restarting also drops any lookup still running for it
+  });
+}
+$('add').onclick = () => {
+  const w = watching(); matching = null; $('addas').hidden = false;
+  $('dh').textContent = w ? `Add to “${curList().name}”` : 'Add title';
+  $('lib').hidden = $('libh').hidden = !w; $('foundh').hidden = true;
+  $('q').value = w ? '' : $('q').value; if (w) drawLibrary();
+  $('dlg').showModal(); $('q').focus(); $('q').select() };
+$('kind').onchange = () => { if ($('q').value.trim()) $('sform').requestSubmit() };
+$('dclose').onclick = () => $('dlg').close();
+$('dlg').addEventListener('click', ev => { if (ev.target === $('dlg')) $('dlg').close() });
+$('q').addEventListener('input', () => { if (linking()) drawLibrary() });
+const sayHave = text => { const s = document.createElement('span'); s.className = 'have'; s.textContent = text; s.tabIndex = -1; return s };
+// a button that puts entry e on the current watchlist
+function linkButton(e) {
+  const l = curList();
+  if (l.items.includes(e.id)) return sayHave('On this watchlist');
+  const b = document.createElement('button');
+  b.className = 'btn'; b.textContent = 'Add'; b.setAttribute('aria-label', 'Add ' + enName(e));
+  b.onclick = () => { l.items.push(e.id); saveLists(); render(); const s = sayHave('Added'); b.replaceWith(s); s.focus() };
+  return b;
+}
+function drawLibrary() {
+  const q = fold($('q').value.trim()), hits = list.filter(e => !q || fold([enName(e), jaName(e), e.ja].join(' ')).includes(q)).sort((a, b) => coll.compare(enName(a), enName(b)));
+  $('lib').replaceChildren(...hits.slice(0, 50).map(e => {
+    const li = document.createElement('li'), pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div'), sub = document.createElement('span');
+    pic.className = 'pic'; if (e.img) { pic.loading = 'lazy'; pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
+    names.className = 'names'; const t = document.createElement(dl[e.id] ? 'span' : 'em'); t.textContent = enName(e);
+    sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.yr, dl[e.id] ? '' : 'not downloaded'].filter(Boolean).join(', ');
+    names.append(t, sub); li.append(pic, names, linkButton(e));
+    return li;
+  }));
+  $('libh').textContent = hits.length > 50 ? `In your downloads (first 50 of ${hits.length}, type to narrow)` : hits.length ? 'In your downloads' : 'Not in your downloads. Press Search to look online.';
+}
+$('dlg').addEventListener('close', () => { matching = null; $('found').replaceChildren(); $('smsg').textContent = ''; searchNo++ });
+let searchNo = 0;
+const inList = m => m.other ? list.find(e => e.k && e.ty === m.other && [e.title, e.en].some(t => norm(t) === norm(m.title.english)) && yearOK(e.yr, m.startDate.year))
+  : list.find(e => (m.idMal && e.mal === m.idMal) || e.al === m.id || e.id === 'a' + m.id
+  || (!e.mal && !e.added && [m.title.english, m.title.romaji, m.title.native].some(t => t && fold(t) === fold(e.title))));
+$('sform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const q = $('q').value.trim(), no = ++searchNo;
+  if (!q) return;
+  $('found').replaceChildren(); $('foundh').hidden = true; $('smsg').textContent = 'Searching…';
+  try {
+    const kind = $('kind').value;
+    const media = kind !== 'anime' ? await findOther(kind, q) : await anilist(`query($q:String){Page(perPage:25){media(search:$q,type:ANIME,isAdult:false,sort:SEARCH_MATCH){id seasonYear ${FIELDS}}}}`, {q});
+    if (no !== searchNo) return;
+    $('smsg').textContent = media.length ? '' : `Nothing found for “${q}”. Check the spelling${kind === 'anime' ? ' or try the Japanese name' : ''}.`;
+    $('found').replaceChildren(...media.map(resultRow));
+    $('foundh').hidden = !linking() || !media.length;
+    if (linking() && media.length) $('foundh').scrollIntoView(); else $('res').scrollTop = 0;
+  } catch { if (no === searchNo) $('smsg').textContent = 'The search service could not be reached. Check your connection and search again.' }
+});
+function resultRow(m) {
+  const li = document.createElement('li'), names = document.createElement('div'), t = m.title;
+  const pic = document.createElement(m.coverImage?.medium ? 'img' : 'span');
+  pic.className = 'pic';
+  if (m.coverImage?.medium) { pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = m.coverImage.medium }
+  names.className = 'names'; names.textContent = t.english || t.romaji || t.native;
+  const kind = {TV_SHORT:'TV short', MOVIE:'Movie', SPECIAL:'Special', MUSIC:'Music'}[m.format] || m.format;
+  for (const line of [t.english && t.romaji !== t.english ? t.romaji : '', [kind, m.seasonYear || m.startDate?.year].filter(Boolean).join(', ')]) if (line) {
+    const s = document.createElement('span'); s.className = 'sub'; s.textContent = line; names.append(s);
+  }
+  const have = sayHave;
+  let end;
+  const e = inList(m);
+  if (matching && (!e || e === matching)) {
+    const target = matching;
+    end = document.createElement('button'); end.className = 'btn'; end.textContent = 'Use this';
+    end.setAttribute('aria-label', 'Use ' + names.firstChild.textContent);
+    end.onclick = () => useMatch(target, m);
+  } else if (e && linking()) end = linkButton(e);
+  else if (e) end = have('In your list: ' + e.st);
+  else {
+    end = document.createElement('button'); end.className = 'btn'; end.textContent = 'Add';
+    end.setAttribute('aria-label', 'Add ' + names.firstChild.textContent);
+    end.onclick = () => {
+      const st = $('addst').value;
+      if (!inList(m)) {
+        if (m.other) {
+          const yr = m.startDate.year, name = t.english;
+          list.push({id:otherId(m.other, name, yr), mal:0, title:name, en:name, ro:'', ja:'', img:m.coverImage.medium, st, ty:m.other, yr, k:'other', src:m.src, done:1, added:1});
+        } else list.push({id:m.idMal ? 'm' + m.idMal : 'a' + m.id, mal:m.idMal || 0, title:t.romaji || t.english || t.native,
+          en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', st, ty:typeOf(m.format), yr:m.startDate?.year || 0, done:1, added:1});
+        delete gone[list.at(-1).id]; write(K.gone, gone);
+        write(K.list, list);
+        if (watching()) { curList().items.push(list.at(-1).id); saveLists(); drawLibrary() }
+        render(); lookup();                      // fetch its dates and episodes
+      }
+      const s = have(watching() ? 'Added here and to Downloads' : 'Added: ' + st); end.replaceWith(s); s.focus();
+    };
+  }
+  li.append(pic, names, end);
+  return li;
+}
+
+render();
+lookup();
+}
+</script>
+</body>
+</html>
