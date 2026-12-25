@@ -67,7 +67,14 @@ table[data-page=watch] .c-del{width:166px}
 #spick input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--tick)}
 #spick span.names{min-width:0;overflow-wrap:anywhere}#spick p{color:var(--dim)}
 @media(max-width:760px){#sbody{display:block;overflow:auto}#sleft{overflow:visible}#wheel{width:min(100%,340px)}#sright{margin:0 16px 16px;max-height:420px}}
-#ndlg{height:auto;width:min(420px,calc(100vw - 24px))}
+#ndlg{height:fit-content;width:min(420px,calc(100vw - 24px))}
+#tdlg{height:fit-content;width:min(520px,calc(100vw - 24px))}
+#tform{display:grid;gap:14px;padding:20px}
+#tform h2,#tform p,#tform ol{margin:0}#tform h2{font-size:20px}#tform ol{padding-left:22px;display:grid;gap:4px}
+#tform a{color:inherit}
+#tform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+#tform div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#tmsgk{font-size:15px;font-weight:600}#tmsgk:empty{display:none}#tform .fine{color:var(--dim);font-size:13px}
 #nform{display:grid;gap:14px;padding:20px}
 #nform h2{margin:0;font-size:20px}
 #nform input{height:42px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
@@ -111,6 +118,14 @@ tr.on .sub{color:var(--on-dim)}
 .del{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:light-dark(#a3231b,#ff9c92);font-size:15px;white-space:nowrap;cursor:pointer}
 .del:hover{border-color:currentColor}
 table[data-tab=show]{min-width:1500px}table[data-tab=movie]{min-width:1290px}table[data-tab=tv]{min-width:1360px}table[data-tab=film]{min-width:1110px}
+.filters #f-g{min-height:0;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);font-weight:400;font-size:15px;justify-content:space-between}
+.filters #f-g::after{content:"▾";color:var(--ink);opacity:1}
+.filters #f-g span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gpop{position:fixed;inset:auto;margin:0;width:230px;max-height:min(440px,70vh);padding:6px 0;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);box-shadow:0 6px 24px #0004}
+#gpop label{display:flex;align-items:center;gap:10px;min-height:38px;padding:4px 14px;cursor:pointer}
+#gpop label:hover{background:var(--hover)}
+#gpop input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--tick)}
+#gpop .all{font-weight:600;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:4px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 10px 10px 18px;border-radius:8px;background:var(--ink);color:var(--bg);box-shadow:0 4px 16px #0005}
 #toast button{min-height:40px;padding:0 14px;border:1px solid currentColor;border-radius:6px;background:none;cursor:pointer}
 dialog{width:min(680px,calc(100vw - 24px));height:min(720px,calc(100dvh - 24px));padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -129,7 +144,9 @@ dialog::backdrop{background:#0008}
 #res li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
 #res .pic{flex:none}#res .names{flex:1;min-width:0;overflow-wrap:anywhere}
 #res .have{color:var(--dim);font-size:15px;text-align:right}
-#tabs{overflow-x:auto;display:flex;gap:4px;padding:0 20px;background:var(--bar)}
+#tabrow{display:flex;align-items:center;gap:12px;padding-right:20px;background:var(--bar)}
+#clear{flex:none;min-height:36px;font-size:15px}
+#tabs{flex:1;min-width:0;overflow-x:auto;display:flex;gap:4px;padding:0 20px;background:var(--bar)}
 #tabs button{flex:none;white-space:nowrap;min-height:42px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--dim);cursor:pointer}
 #tabs button:hover{color:var(--ink)}
 #tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--tick)}
@@ -163,10 +180,10 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
   <div class="hr">
   <div class="actions"><button class="btn main" id="add">Add title</button></div>
   <div class="actions" id="actions" hidden>
-    <button class="btn" id="clear" hidden>Clear filters</button>
     <button class="btn" id="backup">Save backup</button>
     <button class="btn" id="load">Load file</button>
     <button class="btn" id="plex">Load Plex list</button>
+    <button class="btn" id="tmdb">Connect TMDB</button>
   </div></div>
 </header>
 <div id="wbar" hidden>
@@ -175,13 +192,13 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
   <button class="btn" id="wspin">Spin a wheel</button>
   <div id="wmanage"><button class="btn" id="wren">Rename</button><button class="btn" id="wdel">Delete watchlist</button></div>
 </div>
-<nav id="tabs" aria-label="Type" hidden>
+<div id="tabrow"><nav id="tabs" aria-label="Type" hidden>
   <button data-t="">All<span></span></button>
   <button data-t="show">Anime shows<span></span></button>
   <button data-t="movie">Anime movies<span></span></button>
   <button data-t="tv">TV shows<span></span></button>
   <button data-t="film">Movies<span></span></button>
-</nav>
+</nav><button class="btn" id="clear" hidden>Clear filters</button></div>
 <input type="file" id="file" accept=".xml,.gz,.json" hidden>
 <input type="file" id="pfile" accept=".xml" multiple hidden>
 <div id="note" role="status" hidden><span id="msg"></span><button class="btn" id="retry" hidden>Try again</button></div>
@@ -231,6 +248,18 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
   </div>
 </dialog>
 
+<dialog id="tdlg" aria-labelledby="th">
+  <form id="tform">
+    <h2 id="th">TMDB as a backup source</h2>
+    <p>When the usual sources have no match, or are missing a cover, date, genre or runtime, the app can fill the gap from TMDB. It needs a free key from your own account.</p>
+    <ol><li>Sign in at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org, Settings, API</a>.</li><li>Copy the API key or the read access token.</li><li>Paste it here.</li></ol>
+    <label>TMDB key or token<input id="tkey" type="password" autocomplete="off" spellcheck="false"></label>
+    <p id="tmsgk" role="status"></p>
+    <div><button type="button" class="btn" id="toff" hidden>Disconnect</button><button type="button" class="btn" id="tclose">Close</button><button class="btn main" id="tsave">Connect</button></div>
+    <p class="fine">The key is saved in this browser only and is left out of backups. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </form>
+</dialog>
+
 <dialog id="ndlg" aria-labelledby="nh">
   <form id="nform">
     <h2 id="nh"></h2>
@@ -273,7 +302,7 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
         <th><input id="f-sn" type="search" placeholder=">1" title="Examples: 3, >1, <5, 2-4" aria-label="Filter by number of seasons"></th>
         <th><input id="f-ep" type="search" placeholder="<26" title="Examples: 12, >50, <26, 10-20" aria-label="Filter by number of episodes"></th>
         <th><input id="f-rt" type="search" placeholder="<120" title="Minutes. Examples: 90, >120, <100, 90-120" aria-label="Filter by runtime in minutes"></th>
-        <th><select id="f-g" aria-label="Filter by genre"><option value="">All</option></select></th>
+        <th><button type="button" id="f-g" popovertarget="gpop"><span>All</span></button></th>
         <th><select id="f-st" aria-label="Filter by watch status"><option value="">All</option></select></th>
         <th></th>
       </tr>
@@ -283,6 +312,7 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
   <p id="none" hidden role="status">Nothing to show here. Try another tab or clear the filters.</p>
 </div>
 
+<div id="gpop" popover role="group" aria-label="Genres to show"></div>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script>
@@ -291,7 +321,7 @@ const $ = id => document.getElementById(id);
 const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
 const FILTERS = ['dl','img','en','ja','d0','d1','sn','ep','rt','g','st'];
-const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists'};
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey'};
 let storageOK = true;
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } };
 const write = (k, v) => {
@@ -305,6 +335,7 @@ let gone = read(K.gone, {});   // deleted anime, so loading the XML again does n
 let views = read(K.ui, {});                     // tab, sort and filters, kept separately for each page
 if (!views.downloads) views = {page:'downloads', downloads:views.key ? views : {}, watch:{}};
 for (const p of ['downloads','watch']) views[p] = {key:'en', dir:1, f:{}, tab:'', ...views[p]};
+for (const p of ['downloads','watch']) if (typeof views[p].f.g === 'string') views[p].f.g = views[p].f.g ? [views[p].f.g] : '';   // genre used to be a single choice
 let ui = views[views.page];
 // Watchlists hold only the ids of entries in `list`, so every title on one is also in Downloads
 let lists = read(K.watch, []);
@@ -342,7 +373,7 @@ const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:'base'});
 /* ---------- dates, episodes, genres ----------
    d0 first aired, d1 last aired (YYYY, YYYY-MM or YYYY-MM-DD); nx next episode (ms), nn its number, nd 1 = day known but not time;
    ep episodes, ea aired so far; sn seasons, si which season this is; rt minutes (for shows, all episodes out so far); v 2 = looked up since shows got a runtime; g genres; air 1 = still airing, 2 = not out yet;
-   at when this was looked up; al AniList id; src TVmaze or Wikidata id */
+   at when this was looked up; al AniList id; src TVmaze or Wikidata id; tm TMDB id, when TMDB is where the details came from */
 const INFO = ['g','d0','d1','nx','nn','nd','ep','ea','sn','si','rt','air','al'];
 function setInfo(e, info) {
   for (const k of ['nx','nn','nd','ea','air']) delete e[k];
@@ -350,7 +381,7 @@ function setInfo(e, info) {
   e.at = Date.now(); e.v = 2;
 }
 // looked up, but none of the online sources had it   (mt: 1 = matched by itself, 2 = matched by hand)
-const unmatched = e => !!(e.done && e.at) && !e.mt && !e.src && !e.al && !(e.k ? e.img : e.mal && e.d0);
+const unmatched = e => !!(e.done && e.at) && !e.mt && !e.src && !e.al && !e.tm && !(e.k ? e.img : e.mal && e.d0);
 const isoDay = t => { const d = new Date(t); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-') };
 const joinDate = d => d?.year ? [d.year, d.month, d.month && d.day].filter(Boolean).map(n => String(n).padStart(2, '0')).join('-') : '';
 function showDate(s) {
@@ -442,7 +473,7 @@ function ownControls(e) {
   pick('Type', [...(cat(e) ? [] : [['', 'Unknown type']]), ...Object.entries(CATS)], cat(e), v => {
     e.ty = v === 'movie' || v === 'film' ? 'movie' : v ? 'show' : '';
     if (v === 'tv' || v === 'film') e.k = 'other'; else delete e.k;
-    for (const k of [...INFO, 'src', 'at', 'mt']) delete e[k];         // look it up again as the new type
+    for (const k of [...INFO, 'src', 'at', 'mt', 'tm']) delete e[k];         // look it up again as the new type
     setTimeout(lookup);
   });
   return d;
@@ -517,8 +548,9 @@ const hid = k => hiddenOn(views.page, ui.tab).includes(k);
 document.head.append(Object.assign(document.createElement('style'), {textContent:['downloads','watch'].flatMap(p => Object.keys(HIDE).flatMap(t =>
   hiddenOn(p, t).map(k => `table[data-page=${p}][data-tab="${t}"] tr>:nth-child(${FILTERS.indexOf(k) + 1}){display:none}`))).join('')}));
 const inTab = e => !ui.tab || cat(e) === ui.tab;
+const NOGENRE = 'No genre listed';
 function matches(e) {
-  const f = k => hid(k) ? '' : (ui.f[k] || '').trim();
+  const f = k => hid(k) ? '' : (ui.f[k] || '').trim(), picked = ui.f.g;
   if (!inTab(e)) return false;
   for (const k of ['sn','ep','rt']) { const t = numFilter(f(k)); if (t && !(sortVal[k](e) && t(sortVal[k](e)))) return false }
   return (!f('dl') || (f('dl') === '1') === mark(e))
@@ -527,21 +559,52 @@ function matches(e) {
     && (!f('ja') || fold([jaName(e), e.ja].join(' ')).includes(fold(f('ja'))))
     && (!f('d0') || fold(`${sortVal.d0(e)} ${showDate(e.d0)}`).includes(fold(f('d0'))))
     && (!f('d1') || (f('d1') === 'next' ? !!nextAt(e) : f('d1') === 'air' ? e.air === 1 : !e.air && !!e.d1))
-    && (!f('g') || (e.g || []).includes(f('g')))
+    && (!picked || (e.g?.length ? e.g : [NOGENRE]).some(g => picked.includes(g)))
     && (!f('st') || e.st === f('st'));
 }
+// The genre filter: '' shows everything, otherwise a list of the ticked genres (an empty list shows nothing)
+let genreList = [];
 function genreOptions() {
-  const all = uniq([...base().flatMap(e => e.g || []), ui.f.g]).sort(coll.compare), sel = $('f-g');
-  if (all.join() === [...sel.options].slice(1).map(o => o.value).join()) return;
-  sel.replaceChildren(new Option('All', ''), ...all.map(g => new Option(g, g)));
-  sel.value = ui.f.g || '';
+  const picked = ui.f.g, rows = base();
+  const all = uniq([...rows.flatMap(e => e.g || []), ...(picked || [])]).filter(g => g !== NOGENRE).sort(coll.compare);
+  if (rows.some(e => !e.g?.length) || picked && picked.includes(NOGENRE)) all.push(NOGENRE);
+  if (all.join('|') !== genreList.join('|') || !$('gpop').firstChild) {
+    genreList = all;
+    $('gpop').replaceChildren(...['', ...all].map(g => {
+      const lab = document.createElement('label'), box = document.createElement('input'), t = document.createElement('span');
+      box.type = 'checkbox'; box.value = g; t.textContent = g || 'All'; if (!g) lab.className = 'all';
+      lab.append(box, t); return lab;
+    }));
+  }
+  for (const b of $('gpop').querySelectorAll('input')) b.checked = !picked || (b.value ? picked.includes(b.value) : false);
+  $('gpop').querySelector('.all input').indeterminate = !!picked && picked.length > 0;
+  const text = !picked ? 'All' : !picked.length ? 'None' : picked.length === 1 ? picked[0] : `${picked.length} genres`;
+  $('f-g').firstChild.textContent = text; $('f-g').setAttribute('aria-label', 'Filter by genre: ' + text);
 }
+$('gpop').addEventListener('change', ev => {
+  const b = ev.target;
+  if (!b.value) ui.f.g = b.checked ? '' : [];
+  else {
+    const now = [...$('gpop').querySelectorAll('input:checked')].map(x => x.value).filter(Boolean);
+    ui.f.g = now.length === genreList.length ? '' : now;
+  }
+  write(K.ui, views); render(); placeGenres();
+});
+function placeGenres() {
+  const pop = $('gpop'); if (!pop.matches(':popover-open')) return;
+  const at = $('f-g').getBoundingClientRect(), w = pop.offsetWidth;
+  if (!at.width) return pop.hidePopover();
+  pop.style.left = Math.max(8, Math.min(at.left, innerWidth - w - 8)) + 'px'; pop.style.top = at.bottom + 4 + 'px';
+}
+$('gpop').addEventListener('toggle', placeGenres);
+$('wrap').addEventListener('scroll', placeGenres);
+addEventListener('resize', placeGenres);
 let shown = 0;
 function render() {
   const w = watching(), rows = base(), has = rows.length > 0;
   $('empty').hidden = w || has; $('wrap').hidden = !w && !has; $('actions').hidden = !w && !has;
   document.querySelector('#wrap table').hidden = $('tabs').hidden = !has;
-  $('load').hidden = $('plex').hidden = w; $('wbar').hidden = !w; $('add').hidden = w && !lists.length;
+  $('load').hidden = $('plex').hidden = $('tmdb').hidden = w; $('wbar').hidden = !w; $('add').hidden = w && !lists.length;
   $('h1').textContent = w ? 'Watch' : 'Downloads';
   for (const b of $('pages').children) b.setAttribute('aria-pressed', b.dataset.p === views.page);
   document.querySelector('table').dataset.page = views.page;
@@ -560,7 +623,7 @@ function render() {
     return tr;
   }));
   $('none').hidden = w ? shown > 0 : !has || shown > 0;
-  $('none').textContent = has ? 'Nothing to show here. Try another tab or clear the filters.' : lists.length ? 'This watchlist is empty. Use “Add title” to put something on it.'
+  $('none').textContent = has && ui.f.g && !ui.f.g.length ? 'No genres are ticked. Pick one or more in the Genre box.' : has ? 'Nothing to show here. Try another tab or clear the filters.' : lists.length ? 'This watchlist is empty. Use “Add title” to put something on it.'
     : 'You have no watchlists yet. Use “New watchlist” to make one.';
   $('clear').hidden = !has || !FILTERS.some(f => ui.f[f] && !hid(f));
   for (const th of $('heads').cells)
@@ -590,6 +653,31 @@ function count() {
     b.lastChild.textContent = b.dataset.t ? all.filter(e => cat(e) === b.dataset.t).length : all.length;
   }
 }
+/* ---------- TMDB key ---------- */
+function tmdbState() {
+  $('tmdb').textContent = tmdbKey ? 'TMDB' : 'Connect TMDB';
+  $('toff').hidden = !tmdbKey; $('tsave').textContent = tmdbKey ? 'Replace key' : 'Connect';
+  $('credit').textContent = 'Anime from AniList, TV shows from TVmaze, movies from Wikipedia and Wikidata.' + (tmdbKey ? ' Gaps filled from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.' : '');
+}
+$('tmdb').onclick = () => { $('tkey').value = ''; $('tmsgk').textContent = tmdbKey ? 'Connected.' : ''; $('tdlg').showModal(); $('tkey').focus() };
+$('tclose').onclick = () => $('tdlg').close();
+$('toff').onclick = () => { tmdbKey = ''; try { localStorage.removeItem(K.tmdb) } catch {} tmdbState(); $('tmsgk').textContent = 'Disconnected. What was already filled in stays.' };
+$('tform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const key = $('tkey').value.trim().replace(/^bearer\s+/i, '');
+  if (!/^[\w.-]+$/.test(key)) return void ($('tmsgk').textContent = key ? 'That does not look like a TMDB key. Copy it again and paste it here.' : 'Paste your key first.');
+  $('tmsgk').textContent = 'Checking…'; $('tsave').disabled = true;
+  try {
+    await tmdb('authentication', {}, undefined, key);
+    tmdbKey = key; write(K.tmdb, key); tmdbState(); $('tkey').value = '';
+    let n = 0;
+    for (const e of list) if (unmatched(e) || e.k && hasGaps(e) && e.at) { e.at = 0; n++ }
+    $('tmsgk').textContent = n ? `Connected. Checking ${n} title${n > 1 ? 's' : ''} with missing details.` : 'Connected. Nothing is missing right now.';
+    if (n) lookup();
+  } catch (err) { $('tmsgk').textContent = /401/.test(err.message) ? 'TMDB did not accept that key. Check that you copied all of it.' : 'TMDB could not be reached. Check your connection and try again.' }
+  $('tsave').disabled = false;
+});
+
 /* ---------- pages and watchlists ---------- */
 const syncFilters = () => { genreOptions(); for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '' };
 $('pages').addEventListener('click', ev => {
@@ -820,7 +908,7 @@ async function openFile(file) {
       });
       list = fresh.map(e => {
         const o = old.get(e.id);
-        return o ? {...Object.fromEntries([...INFO, 'at', 'v'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
+        return o ? {...Object.fromEntries([...INFO, 'at', 'v', 'tm'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
           ...(o.mt === 2 ? {k:o.k, ty:o.ty, src:o.src, en:o.en, ro:o.ro, ja:o.ja, img:o.img} : {})} : e;
       }).concat(mine);
     }
@@ -848,7 +936,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FIELDS = 'idMal title{english romaji native} coverImage{medium} format startDate{year}';
 const CHAIN = 'id format status episodes startDate{year month day} relations{edges{relationType node{id}}}';
 const DETAIL = `${FIELDS} ${CHAIN} endDate{year month day} duration genres nextAiringEpisode{airingAt episode}`;
-const GAP = {anilist:2200, jikan:1100, other:600, tv:1100};
+const GAP = {anilist:2200, jikan:1100, other:600, tv:1100, tmdb:300};
 let run = 0;
 
 async function request(url, opt, mine) {
@@ -951,6 +1039,52 @@ async function findOther(ty, q, yr, mine) {
     .map(p => ({other:'movie', src:p.pageprops?.wikibase_item, title:{english:p.title.replace(/ \([^)]*film\)$/, '')}, coverImage:{medium:p.thumbnail?.source || ''},
       format:'MOVIE', startDate:{year:+(/\((\d{4}) [^)]*film\)$/.exec(p.title) || /\b((?:19|20)\d\d)\b/.exec(p.description || ''))?.[1] || 0}}));
 }
+/* TMDB, the backup source. Used only once the person has entered a key. */
+let tmdbKey = read(K.tmdb, '');
+function tmdb(path, params, mine, key = tmdbKey) {
+  const old = /^[0-9a-f]{32}$/i.test(key);                    // short keys go in the address, tokens in a header
+  return request(`https://api.themoviedb.org/3/${path}?` + new URLSearchParams({...params, ...(old ? {api_key:key} : {})}), old ? {} : {headers:{Authorization:'Bearer ' + key}}, mine);
+}
+const poster = p => p ? 'https://image.tmdb.org/t/p/w154' + p : '';
+async function findTmdb(kind, q, mine) {                      // kind: anime, show or movie
+  const j = await tmdb('search/' + {anime:'multi', show:'tv', movie:'movie'}[kind], {query:q}, mine);
+  return (j?.results || []).map(x => {
+    const ty = kind === 'anime' ? {tv:'show', movie:'movie'}[x.media_type] : kind, name = x.name || x.title, orig = x.original_name || x.original_title || '';
+    return {tm:x.id, ty, drawn:(x.genre_ids || []).includes(16), ...(kind === 'anime' ? {} : {other:ty}), title:{english:name, ...(x.original_language === 'ja' && orig !== name ? {native:orig} : {})},
+      names:[name, orig], coverImage:{medium:poster(x.poster_path)}, format:ty === 'movie' ? 'MOVIE' : 'TV show', startDate:{year:parseInt(x.first_air_date || x.release_date) || 0}, ja:x.original_language === 'ja'};
+  }).filter(m => m.ty && m.title.english && (kind !== 'anime' || m.drawn && m.ja));
+}
+async function tmdbInfo(ty, id, mine) {
+  const x = await tmdb(`${ty === 'movie' ? 'movie' : 'tv'}/${id}`, {}, mine);
+  if (!x) return null;
+  const base = {img:poster(x.poster_path), g:genres((x.genres || []).map(g => g.name))};
+  if (ty === 'movie') return {...base, d0:x.release_date, rt:x.runtime};
+  const last = x.last_episode_to_air, next = x.next_episode_to_air, out = last ? (x.seasons || []).filter(s => s.season_number > 0 && s.season_number <= last.season_number) : [];
+  const ep = last ? out.reduce((n, s) => n + (s.season_number < last.season_number ? s.episode_count : 0), 0) + last.episode_number : 0;
+  const [y, m, d] = (next?.air_date || '').split('-').map(Number);
+  return {...base, d0:x.first_air_date, d1:last?.air_date, air:/^(Ended|Cancell?ed)$/.test(x.status) ? 0 : last ? 1 : 2, ep, sn:out.length, rt:ep * (x.episode_run_time?.[0] || last?.runtime || 0),
+    ...(d ? {nx:new Date(y, m - 1, d, 23, 59).getTime(), nd:1, nn:`S${next.season_number} E${next.episode_number}`} : {})};   // TMDB gives the day, not the time
+}
+const hasGaps = e => !e.img || !e.g || !e.d0 || !e.rt && e.air !== 2;
+const wantsTmdb = e => unmatched(e) || e.tm || !!e.k && (hasGaps(e) || needsLookup(e));
+async function fillFromTmdb(e, mine) {
+  const main = unmatched(e) || e.tm || needsLookup(e);         // nothing else had it, so take everything from TMDB
+  let id = e.tm;
+  if (!id) {
+    const mineNames = uniq([e.title, e.en, e.ro].map(t => norm(bare(t || ''))));
+    const hit = (await findTmdb(e.ty === 'movie' ? 'movie' : 'show', bare(e.title), mine)).find(m => (e.k || m.drawn) && yearOK(e.yr, m.startDate.year) && m.names.some(n => mineNames.includes(norm(bare(n)))));
+    if (!hit) return false;
+    id = hit.tm;
+    if (main && !e.k) { e.en ||= hit.title.english; e.ja ||= hit.title.native || '' }
+    e.yr ||= hit.startDate.year;
+  }
+  const x = await tmdbInfo(e.ty, id, mine);
+  if (!x) return false;
+  e.img ||= x.img;
+  if (main) { setInfo(e, {...x, g:e.g || x.g, d0:e.d0 || x.d0, ...(e.ty === 'movie' && e.rt ? {rt:e.rt} : {})}); e.tm = id; e.mt ||= 1; e.done = 1; e.yr ||= parseInt(x.d0) || 0; if (!e.ty) e.ty = 'show' }
+  else for (const k of ['g','d0','rt']) if (!e[k] && x[k] && x[k].length !== 0) e[k] = x[k];
+  return true;
+}
 const bare = t => t.replace(/\s*\((US|UK|AU|CA|NZ)\)$/i, '');
 const otherId = (ty, title, yr) => `x|${ty}|${norm(title)}|${yr || 0}`;
 const HOUR = 3600e3;
@@ -1003,6 +1137,7 @@ async function runLookup() {
   misses = 0;
   for (const e of byName) {
     if (misses >= 3) { failed++; continue }
+    if (e.mt === 2 && e.tm) { e.done = 1; e.at = Date.now(); e.v = 2; left--; continue }     // picked from TMDB by hand
     try {
       const al = e.al || +/^a(\d+)$/.exec(e.id)?.[1];
       const [m] = al ? await anilist(`query($id:Int){Page(perPage:1){media(id:$id,type:ANIME){${DETAIL}}}}`, {id:al}, mine)
@@ -1041,9 +1176,32 @@ async function runLookup() {
     await sleep(e.ty === 'movie' ? GAP.other : GAP.tv);
     if (mine !== run) return;
   }
+  let problem = '';
+  if (tmdbKey) {
+    const want = todo.filter(wantsTmdb);
+    misses = 0;
+    for (const [i, e] of want.entries()) {
+      note(`Filling gaps from TMDB: ${i} of ${want.length}`);
+      const missed = needsLookup(e);
+      try {
+        if (await fillFromTmdb(e, mine) && missed) failed--;
+        const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+        misses = 0;
+      } catch (err) {
+        if (mine !== run) return;
+        if (/401/.test(err.message)) { problem = 'TMDB did not accept your key, so gaps were not filled. Open “TMDB” to check it.'; break }
+        e.at = 0;
+        if (++misses >= 3) { for (const x of want.slice(i)) x.at = 0; problem = 'TMDB could not be reached, so some gaps are left.'; break }
+      }
+      if (i % 5 === 4) { write(K.list, list); count() }
+      await sleep(GAP.tmdb);
+      if (mine !== run) return;
+    }
+  }
   write(K.list, list);
   render();
-  if (failed) note(`Some details are missing for ${failed} titles because the lookup service could not be reached. Your ticks are safe.`, true);
+  if (problem) note(problem, true);
+  else if (failed > 0) note(`Some details are missing for ${failed} titles because the lookup service could not be reached. Your ticks are safe.`, true);
   else if (storageOK) note('');
 }
 $('retry').onclick = lookup;
@@ -1241,9 +1399,10 @@ function openMatch(e) {
 }
 function useMatch(e, m) {
   const before = structuredClone(e), was = enName(e), t = m.title;
-  for (const k of [...INFO, 'src', 'at', 'v', 'k']) delete e[k];
+  for (const k of [...INFO, 'src', 'at', 'v', 'k', 'tm']) delete e[k];
   Object.assign(e, {mt:2, done:1, en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', yr:m.startDate?.year || 0});
-  if (m.other) { e.k = 'other'; e.ty = m.other; if (m.src) e.src = m.src }
+  if (m.tm) { e.tm = m.tm; e.ty = m.ty; if (m.other) e.k = 'other' }
+  else if (m.other) { e.k = 'other'; e.ty = m.other; if (m.src) e.src = m.src }
   else { e.al = m.id; e.ty = typeOf(m.format); if (e.added || !e.mal) e.mal = m.idMal || 0 }
   write(K.list, list); $('dlg').close(); render(); lookup();
   toast(`Matched ${was} to ${enName(e)}`, () => {
@@ -1285,9 +1444,10 @@ function drawLibrary() {
 }
 $('dlg').addEventListener('close', () => { matching = null; $('found').replaceChildren(); $('smsg').textContent = ''; searchNo++ });
 let searchNo = 0;
-const inList = m => m.other ? list.find(e => e.k && e.ty === m.other && [e.title, e.en].some(t => norm(t) === norm(m.title.english)) && yearOK(e.yr, m.startDate.year))
-  : list.find(e => (m.idMal && e.mal === m.idMal) || e.al === m.id || e.id === 'a' + m.id
-  || (!e.mal && !e.added && [m.title.english, m.title.romaji, m.title.native].some(t => t && fold(t) === fold(e.title))));
+const sameTmdb = m => list.find(e => e.ty === m.ty && !e.k === !m.other && (e.tm === m.tm || !m.other && yearOK(e.yr, m.startDate.year) && m.names.some(n => [e.title, e.en, e.ro, e.ja].some(t => t && norm(t) === norm(n)))));
+const inList = m => m.tm && sameTmdb(m) || (m.other ? list.find(e => e.k && e.ty === m.other && [e.title, e.en].some(t => norm(t) === norm(m.title.english)) && yearOK(e.yr, m.startDate.year))
+  : list.find(e => (m.idMal && e.mal === m.idMal) || m.id && (e.al === m.id || e.id === 'a' + m.id)
+  || (!e.mal && !e.added && [m.title.english, m.title.romaji, m.title.native].some(t => t && fold(t) === fold(e.title)))));
 $('sform').addEventListener('submit', async ev => {
   ev.preventDefault();
   const q = $('q').value.trim(), no = ++searchNo;
@@ -1295,7 +1455,11 @@ $('sform').addEventListener('submit', async ev => {
   $('found').replaceChildren(); $('foundh').hidden = true; $('smsg').textContent = 'Searching…';
   try {
     const kind = $('kind').value;
-    const media = kind !== 'anime' ? await findOther(kind, q) : await anilist(`query($q:String){Page(perPage:25){media(search:$q,type:ANIME,isAdult:false,sort:SEARCH_MATCH){id seasonYear ${FIELDS}}}}`, {q});
+    let main = null, extra = [];
+    try { main = await (kind !== 'anime' ? findOther(kind, q) : anilist(`query($q:String){Page(perPage:25){media(search:$q,type:ANIME,isAdult:false,sort:SEARCH_MATCH){id seasonYear ${FIELDS}}}}`, {q})) } catch (err) { if (!tmdbKey) throw err }
+    if (tmdbKey) try { extra = await findTmdb(kind, q) } catch (err) { if (!main) throw err }
+    const known = main || [], media = [...known, ...extra.filter(x => !known.some(m => yearOK(m.startDate?.year, x.startDate.year)
+      && [m.title.english, m.title.romaji, m.title.native].some(t => t && x.names.some(n => norm(n) === norm(t)))))];
     if (no !== searchNo) return;
     $('smsg').textContent = media.length ? '' : `Nothing found for “${q}”. Check the spelling${kind === 'anime' ? ' or try the Japanese name' : ''}.`;
     $('found').replaceChildren(...media.map(resultRow));
@@ -1310,7 +1474,7 @@ function resultRow(m) {
   if (m.coverImage?.medium) { pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = m.coverImage.medium }
   names.className = 'names'; names.textContent = t.english || t.romaji || t.native;
   const kind = {TV_SHORT:'TV short', MOVIE:'Movie', SPECIAL:'Special', MUSIC:'Music'}[m.format] || m.format;
-  for (const line of [t.english && t.romaji !== t.english ? t.romaji : '', [kind, m.seasonYear || m.startDate?.year].filter(Boolean).join(', ')]) if (line) {
+  for (const line of [t.english && t.romaji !== t.english ? t.romaji : '', [kind, m.seasonYear || m.startDate?.year, m.tm && 'from TMDB'].filter(Boolean).join(', ')]) if (line) {
     const s = document.createElement('span'); s.className = 'sub'; s.textContent = line; names.append(s);
   }
   const have = sayHave;
@@ -1331,9 +1495,9 @@ function resultRow(m) {
       if (!inList(m)) {
         if (m.other) {
           const yr = m.startDate.year, name = t.english;
-          list.push({id:otherId(m.other, name, yr), mal:0, title:name, en:name, ro:'', ja:'', img:m.coverImage.medium, st, ty:m.other, yr, k:'other', src:m.src, done:1, added:1});
-        } else list.push({id:m.idMal ? 'm' + m.idMal : 'a' + m.id, mal:m.idMal || 0, title:t.romaji || t.english || t.native,
-          en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', st, ty:typeOf(m.format), yr:m.startDate?.year || 0, done:1, added:1});
+          list.push({id:otherId(m.other, name, yr), mal:0, title:name, en:name, ro:'', ja:'', img:m.coverImage.medium, st, ty:m.other, yr, k:'other', src:m.src, ...(m.tm ? {tm:m.tm, mt:2} : {}), done:1, added:1});
+        } else list.push({id:m.idMal ? 'm' + m.idMal : m.tm ? `tm${m.ty}${m.tm}` : 'a' + m.id, ...(m.tm ? {tm:m.tm, mt:2} : {}), mal:m.idMal || 0, title:t.romaji || t.english || t.native,
+          en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', st, ty:m.ty || typeOf(m.format), yr:m.startDate?.year || 0, done:1, added:1});
         delete gone[list.at(-1).id]; write(K.gone, gone);
         write(K.list, list);
         if (watching()) { curList().items.push(list.at(-1).id); saveLists(); drawLibrary() }
@@ -1346,6 +1510,7 @@ function resultRow(m) {
   return li;
 }
 
+tmdbState();
 render();
 lookup();
 }
