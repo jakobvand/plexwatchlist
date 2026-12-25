@@ -16,7 +16,6 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;back
   font:16px/1.4 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 20px;background:var(--bar)}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-h1.show{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:22px;line-height:1.2}
 #pages{display:flex;gap:4px;padding:4px;border-radius:9px;background:var(--line)}
 #pages button{min-height:40px;padding:0 18px;border:0;border-radius:6px;background:none;font-size:19px;font-weight:600;color:var(--dim);cursor:pointer}
 #pages button:hover{color:var(--ink)}
@@ -79,12 +78,6 @@ table[data-page=watch] .c-del{width:166px}
 #spick span.names{min-width:0;overflow-wrap:anywhere}#spick p{color:var(--dim)}
 @media(max-width:760px){#sbody{display:block;overflow:auto}#sleft{overflow:visible}#wheel{width:min(100%,340px)}#sright{margin:0 16px 16px;max-height:420px}}
 #ndlg{height:fit-content;width:min(420px,calc(100vw - 24px))}
-#mdlg{height:fit-content;width:min(460px,calc(100vw - 24px))}
-#mform{display:grid;gap:14px;padding:20px}
-#mform h2,#mform p{margin:0}#mform h2{font-size:20px}
-#mform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
-#mform div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
-#msay{color:light-dark(#a3231b,#ff9c92);font-size:15px}#msay:empty{display:none}#mform .fine{color:var(--dim);font-size:13px}
 #cdlg{height:fit-content;max-height:calc(100dvh - 24px);width:min(560px,calc(100vw - 24px))}
 #cform{display:grid;gap:14px;padding:20px;overflow:auto}
 #cform h2,#cform p,#cform ol{margin:0}#cform h2{font-size:20px}#cform ol{padding-left:22px;display:grid;gap:6px}#cform a{color:inherit}
@@ -92,7 +85,6 @@ table[data-page=watch] .c-del{width:166px}
 #cform div.b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #csay{font-weight:600}#csay:empty{display:none}#cform .fine{color:var(--dim);font-size:13px}
 #cloud.bad{border-color:light-dark(#a3231b,#ff9c92);color:light-dark(#a3231b,#ff9c92)}
-@media(max-width:640px){.hr,#wbar{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.hr{margin-left:0;width:100%}.hr .actions{flex:none;flex-wrap:nowrap}.hr .btn,#wbar .btn,#wlists button{flex:none}#wmanage{margin-left:0}header{padding:12px 14px;gap:10px}#wrow{flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 10px}#wprof{border:0;padding:0}#wbar{flex:none;padding:2px}}
 #tdlg{height:fit-content;width:min(520px,calc(100vw - 24px))}
 #tform{display:grid;gap:14px;padding:20px}
 #tform h2,#tform p,#tform ol{margin:0}#tform h2{font-size:20px}#tform ol{padding-left:22px;display:grid;gap:4px}
@@ -190,11 +182,75 @@ dialog::backdrop{background:#0008}
 #pbody .pic{flex:none;width:42px;height:60px}#pbody .names{min-width:0;overflow-wrap:anywhere}
 #pbar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--bar)}
 body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-6px}
+#extra{display:contents}#more,#fopen{display:none}
+/* ---------- phones: cards instead of a table, and the page itself scrolls ---------- */
+@media (max-width:820px),(max-height:520px) and (pointer:coarse){
+body{height:auto;min-height:100dvh}
+header{position:relative;padding:10px 14px;gap:8px 12px}
+.hl{display:contents}#count{flex:1 0 100%;order:3;font-size:15px}
+#pages button{padding:0 11px;font-size:16px}
+.hr{flex:0 0 auto;gap:6px}#prog{flex:1 0 100%;order:4}
+#more{display:block}#more.bad{border-color:light-dark(#a3231b,#ff9c92);color:light-dark(#a3231b,#ff9c92)}
+#extra{display:none;position:absolute;z-index:5;right:14px;top:58px;width:min(280px,calc(100vw - 28px));padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 28px #0005}
+header.menu #extra{display:grid;gap:8px}#extra .actions:not([hidden]){display:grid}#extra .btn{min-height:46px;text-align:left}
+#wrow{flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 8px}#wprof{border:0;padding:0}#wprof label{flex:1;display:flex;align-items:center;gap:8px}#wprof select{flex:1;max-width:none;min-height:42px}#wprof .btn{min-height:42px}
+#wbar{flex:none;gap:8px}#wlists{display:flex;gap:8px;flex:0 0 100%;overflow-x:auto;padding:2px}#wlists:empty{display:none}#wlists button{flex:none;min-height:42px;border-radius:21px}
+#wbar{gap:8px 6px}#wmanage{gap:6px}#wbar .btn{min-height:42px;padding:0 9px;font-size:14px}#wmanage{margin:0}.lg{display:none}
+#tabrow{position:sticky;top:0;z-index:3;flex-wrap:wrap;gap:8px;padding:0 14px 8px;border-bottom:1px solid var(--line)}
+#tabs{flex:0 0 100%;padding:0;scrollbar-width:none}#tabs button{min-height:44px;padding:0 11px}
+#fopen{display:block}#fopen,#clear{min-height:40px;font-size:15px}#tabrow:has(#tabs[hidden]){display:none}
+input,select,.filters input,.filters select,.filters #f-g,.own select,#wprof select{font-size:16px}
+.wrap{flex:1 0 auto;overflow:visible}
+table,table[data-tab]{display:block;min-width:0}table[hidden]{display:none}
+/* sort and filter: each row pairs a heading (sorts) with its filter */
+thead{display:none;position:static}.filtering thead{display:grid;grid-template-columns:minmax(118px,auto) minmax(0,1fr);gap:6px 10px;padding:10px 14px 14px;background:var(--bar);border-bottom:1px solid var(--line)}
+thead tr,tr.filters{display:contents}tr.filters th,thead th{width:auto;padding:0;border:0}
+#heads th{grid-column:1}.filters th{grid-column:2}#heads th button{min-height:44px}
+thead tr>:nth-child(1){grid-row:1}
+thead tr>:nth-child(2){grid-row:2}
+thead tr>:nth-child(3){grid-row:3}
+thead tr>:nth-child(4){grid-row:4}
+thead tr>:nth-child(5){grid-row:5}
+thead tr>:nth-child(6){grid-row:6}
+thead tr>:nth-child(7){grid-row:7}
+thead tr>:nth-child(8){grid-row:8}
+thead tr>:nth-child(9){grid-row:9}
+thead tr>:nth-child(10){grid-row:10}
+thead tr>:nth-child(11){grid-row:11}
+thead tr>:nth-child(12){display:none}
+.filters input,.filters select,.filters #f-g{height:44px}
+/* cards */
+tbody{display:block}
+tbody tr{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;min-height:104px;padding:10px 14px 10px 126px;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 150px}
+tbody tr:hover td,tbody tr.on td,tbody td{background:none;border:0;padding:0}
+tbody tr.on{background:var(--on);border-color:var(--on-line)}
+tbody td{flex:none;max-width:100%;font-size:15px}tbody td:empty{display:none}
+tbody td:nth-child(1){position:absolute;left:0;top:0;bottom:0;width:58px}td.dl label{height:100%;align-items:flex-start;padding:36px 0 0 15px}td.dl input{width:28px;height:28px}
+tbody td:nth-child(2){position:absolute;left:58px;top:10px}
+tbody td:nth-child(3){flex:1 0 100%;font-size:17px;font-weight:600;line-height:1.3}
+tbody td:nth-child(4){flex:1 0 100%;color:var(--dim)}tbody tr.on td:nth-child(4){color:var(--on-dim)}
+tbody td:nth-child(n+4) .sub{display:inline;margin-left:6px}
+tbody td:nth-child(5)::before{content:"Air date ";opacity:.72}
+tbody td:nth-child(6)::before{content:"Last aired ";opacity:.72}
+tbody td:nth-child(7)::before{content:"Seasons ";opacity:.72}
+tbody td:nth-child(8)::before{content:"Episodes ";opacity:.72}
+tbody td:nth-child(6):has(em)::before{content:"Airs "}
+tbody td:nth-child(10){flex:1 0 100%}
+tbody td:nth-child(11){flex:1 1 auto;margin-top:5px}.own{grid-template-columns:1fr 1fr;gap:6px}.own select{height:42px}
+tbody td:nth-child(12){margin:5px 0 0 auto}.del,.match{min-height:42px}
+table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
+@media(max-width:380px){header{gap:8px 6px}.hr .actions{gap:6px}.hr .actions>.btn{padding:0 10px}#pages button{padding:0 9px}}
+@media(min-width:600px){#tabrow{flex-wrap:nowrap}#tabs{flex:1 1 auto}#count,#prog{flex:1 1 0}#count{order:0}.hr{order:5}}
+/* windows that need the room fill the screen */
+#dlg,#pdlg,#sdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+#toast{bottom:max(16px,env(safe-area-inset-bottom));width:calc(100vw - 24px);justify-content:space-between}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="hl"><h1 id="h1">Downloads</h1><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button></nav>
+  <h1 id="h1">Downloads</h1>
+  <div class="hl"><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button></nav>
   <span id="count" aria-live="polite"></span></div>
   <div id="prog" hidden>
     <p><span id="ptext"></span><span id="ppct"></span></p>
@@ -202,21 +258,22 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
     <small id="pnote"></small>
   </div>
   <div class="hr">
-  <div class="actions"><button class="btn main" id="add">Add title</button><button class="btn" id="cloud">Set up cloud save</button><button class="btn" id="mode">User mode</button></div>
+  <div class="actions"><button class="btn main" id="add">Add<span class="lg"> title</span></button><button class="btn" id="more" aria-expanded="false" aria-controls="extra">Menu</button></div>
+  <div id="extra"><button class="btn" id="cloud">Set up cloud save</button>
   <div class="actions" id="actions" hidden>
     <button class="btn" id="backup">Save backup</button>
     <button class="btn" id="load">Load file</button>
     <button class="btn" id="plex">Load Plex list</button>
     <button class="btn" id="tmdb">Connect TMDB</button>
-  </div></div>
+  </div></div></div>
 </header>
 <div id="wrow" hidden>
 <div id="wprof"><label>Profile <select id="prof"></select></label><button class="btn" id="prman">Manage profiles</button></div>
 <div id="wbar">
   <div id="wlists" role="group" aria-label="Watchlists"></div>
-  <button class="btn" id="wnew">New watchlist</button>
+  <button class="btn" id="wnew">New <span class="lg">watch</span>list</button>
   <button class="btn" id="wspin">Spin a wheel</button>
-  <div id="wmanage"><button class="btn" id="wren">Edit</button><button class="btn" id="wdel">Delete watchlist</button></div>
+  <div id="wmanage"><button class="btn" id="wren">Edit</button><button class="btn" id="wdel">Delete <span class="lg">watch</span>list</button></div>
 </div></div>
 <div id="tabrow"><nav id="tabs" aria-label="Type" hidden>
   <button data-t="">All<span></span></button>
@@ -224,7 +281,7 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
   <button data-t="movie">Anime movies<span></span></button>
   <button data-t="tv">TV shows<span></span></button>
   <button data-t="film">Movies<span></span></button>
-</nav><button class="btn" id="clear" hidden>Clear filters</button></div>
+</nav><button class="btn" id="fopen" aria-expanded="false">Sort and filter</button><button class="btn" id="clear" hidden>Clear filters</button></div>
 <input type="file" id="file" accept=".xml,.gz,.json" hidden>
 <input type="file" id="pfile" accept=".xml" multiple hidden>
 <div id="note" role="status" hidden><span id="msg"></span><button class="btn" id="retry" hidden>Try again</button></div>
@@ -290,18 +347,6 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
     <p id="csay" role="status"></p>
     <div class="b"><button type="button" class="btn" id="coff">Disconnect this device</button><button type="button" class="btn" id="cnow">Sync now</button><button type="button" class="btn main" id="cupd" hidden>Update now</button><button type="button" class="btn" id="cclose">Close</button><button class="btn main" id="cgo">Connect</button></div>
     <p class="fine">The token works like a password. It is saved in this browser only and is left out of backups, so each device needs it once.</p>
-  </form>
-</dialog>
-
-<dialog id="mdlg" aria-labelledby="mh">
-  <form id="mform">
-    <h2 id="mh"></h2>
-    <p id="mtext"></p>
-    <label id="m1l"><span></span><input id="m1" type="password" autocomplete="off"></label>
-    <label id="m2l">Type it again<input id="m2" type="password" autocomplete="off"></label>
-    <p id="msay" role="alert"></p>
-    <div><button type="button" class="btn" id="mclose">Cancel</button><button class="btn main" id="mgo"></button></div>
-    <p class="fine" id="mfine"></p>
   </form>
 </dialog>
 
@@ -386,7 +431,7 @@ const $ = id => document.getElementById(id);
 const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
 const FILTERS = ['dl','img','en','ja','d0','d1','sn','ep','rt','g','st'];
-const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', mode:'animeTracker.mode'};
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped'};
 let storageOK = true;
 let looking = 0;
 let cloud = null, applying = false, cloudTimer = 0, cloudDue = Infinity;      // cloud = {token, repo} once connected
@@ -413,11 +458,6 @@ let views = read(K.ui, {});                     // tab, sort and filters, kept s
 if (!views.downloads) views = {page:'downloads', downloads:views.key ? views : {}, watch:{}};
 for (const p of ['downloads','watch']) views[p] = {key:'en', dir:1, f:{}, tab:'', ...views[p]};
 for (const p of ['downloads','watch']) if (typeof views[p].f.g === 'string') views[p].f.g = views[p].f.g ? [views[p].f.g] : '';   // genre used to be a single choice
-// User mode shows only the Watch page and its watchlists. It is set per device and left with a passcode.
-// It keeps people from changing things by accident; it is not a lock, since everything still lives in this browser.
-let mode = read(K.mode, {});                    // {user: true when on, salt, code: the scrambled passcode}
-const isUser = () => !!mode.user;
-if (isUser()) views.page = 'watch';
 let ui = views[views.page];
 // Watchlists hold only the ids of entries in `list`, so every title on one is also in Downloads
 let lists = read(K.watch, []);
@@ -519,7 +559,7 @@ function fill(tr, e) {
     cImg.replaceChildren(p);
   }
   cEn.textContent = enName(e);
-  if (unmatched(e) && !isUser()) {
+  if (unmatched(e)) {
     const d = document.createElement('div'), n = document.createElement('span'), b = document.createElement('button');
     d.className = 'nm'; n.textContent = enName(e); b.className = 'match'; b.textContent = 'Find match';
     b.setAttribute('aria-label', 'Find a match for ' + enName(e)); b.onclick = () => openMatch(e);
@@ -682,14 +722,27 @@ $('gpop').addEventListener('change', ev => {
   }
   write(K.ui, views); render(); placeGenres();
 });
+const PHONE = matchMedia('(max-width:820px),(max-height:520px) and (pointer:coarse)');
+function toTop() {                              // back to the start of the list, wherever the scrolling happens
+  $('wrap').scrollTop = 0;
+  if (!PHONE.matches) return;
+  const y = $('wrap').getBoundingClientRect().top + scrollY - $('tabrow').offsetHeight;
+  if (scrollY > y) scrollTo(0, y);
+}
+function menu(open) { document.querySelector('header').classList.toggle('menu', open); $('more').setAttribute('aria-expanded', open) }
+$('more').onclick = () => menu($('more').getAttribute('aria-expanded') !== 'true');
+addEventListener('click', ev => { if (ev.target !== $('more')) menu(false) });
+addEventListener('keydown', ev => { if (ev.key === 'Escape') menu(false) });
+$('fopen').onclick = () => { const on = $('wrap').classList.toggle('filtering'); $('fopen').setAttribute('aria-expanded', on); if (on) toTop() };
 function placeGenres() {
   const pop = $('gpop'); if (!pop.matches(':popover-open')) return;
   const at = $('f-g').getBoundingClientRect(), w = pop.offsetWidth;
   if (!at.width) return pop.hidePopover();
-  pop.style.left = Math.max(8, Math.min(at.left, innerWidth - w - 8)) + 'px'; pop.style.top = at.bottom + 4 + 'px';
+  pop.style.left = Math.max(8, Math.min(at.left, innerWidth - w - 8)) + 'px'; pop.style.top = Math.max(8, Math.min(at.bottom + 4, innerHeight - pop.offsetHeight - 8)) + 'px';
 }
 $('gpop').addEventListener('toggle', placeGenres);
 $('wrap').addEventListener('scroll', placeGenres);
+addEventListener('scroll', placeGenres, {passive:true});
 addEventListener('resize', placeGenres);
 let shown = 0;
 function render() {
@@ -697,10 +750,6 @@ function render() {
   $('empty').hidden = w || has; $('wrap').hidden = !w && !has; $('actions').hidden = !w && !has;
   document.querySelector('#wrap table').hidden = $('tabs').hidden = !has;
   $('load').hidden = $('plex').hidden = $('tmdb').hidden = w; $('wrow').hidden = !w; $('add').hidden = w && !curList();
-  const u = isUser();
-  if (u) $('actions').hidden = true;
-  $('pages').hidden = $('prman').hidden = u; $('wprof').hidden = u && allProfiles().length < 2;
-  $('mode').textContent = u ? 'Admin' : 'User mode'; $('h1').classList.toggle('show', u);
   $('h1').textContent = w ? 'Watch' : 'Downloads';
   for (const b of $('pages').children) b.setAttribute('aria-pressed', b.dataset.p === views.page);
   document.querySelector('table').dataset.page = views.page;
@@ -721,7 +770,8 @@ function render() {
   $('none').hidden = w ? shown > 0 : !has || shown > 0;
   $('none').textContent = has && ui.f.g && !ui.f.g.length ? 'No genres are ticked. Pick one or more in the Genre box.' : has ? 'Nothing to show here. Try another tab or clear the filters.' : curList() ? 'This watchlist is empty. Use “Add title” to put something on it.'
     : (allProfiles().length > 1 ? `${curProfile().name} has no watchlists yet.` : 'You have no watchlists yet.') + ' Use “New watchlist” to make one.';
-  $('clear').hidden = !has || !FILTERS.some(f => ui.f[f] && !hid(f));
+  const active = FILTERS.filter(f => ui.f[f] && !hid(f)).length;
+  $('clear').hidden = !has || !active; $('fopen').textContent = 'Sort and filter' + (active ? ` (${active})` : '');
   for (const th of $('heads').cells)
     th.setAttribute('aria-sort', th.dataset.k !== key ? 'none' : ui.dir > 0 ? 'ascending' : 'descending');
   count();
@@ -894,13 +944,10 @@ function cloudSay(state = cloudState, why = '') {
   cloudState = state; cloudWhy = why;
   $('cloud').textContent = !cloud ? 'Set up cloud save' : {busy:'Saving…', ok:'Saved to cloud', off:'Offline, will save later', bad:'Cloud save needs attention', old:'Update needed for cloud save'}[state] || 'Cloud save';
   $('cloud').classList.toggle('bad', !!cloud && (state === 'bad' || state === 'old'));
+  $('more').classList.toggle('bad', $('cloud').classList.contains('bad'));
   $('cupd').hidden = !(cloud && state === 'old' && online());
   $('csetup').hidden = !!cloud && state !== 'bad'; $('csetup').style.display = $('csetup').hidden ? 'none' : 'grid';
-  $('cgo').hidden = $('csetup').hidden; $('coff').hidden = $('cnow').hidden = !cloud; $('cloud').hidden = $('cempty').hidden = false;
-  if (isUser()) {                                               // status only: setting it up is for the admin
-    $('csetup').hidden = $('cgo').hidden = $('coff').hidden = true; $('csetup').style.display = 'none'; $('cloud').hidden = !cloud;
-    if (state === 'bad') why = 'Cloud save has stopped working and the admin needs to fix it. Your changes are kept on this device until then.';
-  }
+  $('cgo').hidden = $('csetup').hidden; $('coff').hidden = $('cnow').hidden = !cloud;
   if (cloud && $('cdlg').open) $('csay').textContent = why || {busy:'Syncing…', off:'GitHub could not be reached. Changes are kept here and saved when you are back online.'}[state]
     || (cloudAt ? `Connected to ${cloud.repo}. Last synced at ${new Date(cloudAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}.` : '');
 }
@@ -1002,53 +1049,10 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) clou
 setInterval(() => { if (!document.hidden && cloudState !== 'bad' && cloudState !== 'old') cloudSoon(0) }, 60e3);
 
 /* ---------- pages and watchlists ---------- */
-/* ---------- user and admin mode ---------- */
-async function scramble(code, salt) {
-  const raw = new TextEncoder();
-  if (!globalThis.crypto?.subtle) return hash(salt + code);
-  const key = await crypto.subtle.importKey('raw', raw.encode(code), 'PBKDF2', false, ['deriveBits']);
-  return b64(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:raw.encode(salt), iterations:200000}, key, 256));
-}
-function applyMode() {
-  for (const d of document.querySelectorAll('dialog[open]')) d.close();
-  if (isUser()) { views.page = 'watch'; ui = views.watch; write(K.ui, views) }
-  hideToast(); syncFilters(); cloudSay(); render();
-}
-$('mode').onclick = () => {
-  const u = isUser(), first = !mode.code;
-  $('mh').textContent = u ? 'Switch to admin mode' : 'Switch to user mode';
-  $('mtext').textContent = u ? 'Enter the admin passcode for this device.' : 'This device will show only the Watch page, where people can make and manage watchlists. Downloads, imports and settings are hidden until you switch back with the passcode.';
-  $('m1l').firstChild.textContent = u ? 'Passcode' : first ? 'Choose an admin passcode' : 'New passcode (leave empty to keep the current one)';
-  $('m2l').hidden = u; $('mgo').textContent = u ? 'Switch to admin' : 'Switch to user mode';
-  $('mfine').textContent = u ? '' : 'This applies to this device only. It prevents accidental changes, but someone who knows their way around a browser could get past it.';
-  $('m1').value = $('m2').value = $('msay').textContent = ''; $('mdlg').showModal(); $('m1').focus();
-};
-$('mclose').onclick = () => $('mdlg').close();
-$('mform').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  const a = $('m1').value, b = $('m2').value, say = t => void ($('msay').textContent = t);
-  $('mgo').disabled = true;
-  try {
-    if (isUser()) {
-      if (await scramble(a, mode.salt) !== mode.code) { await sleep(700); $('m1').select(); return say('That passcode is not right.') }
-      mode = {...mode, user:false};
-    } else {
-      if (a || b || !mode.code) {
-        if (a.length < 4) return say('Use at least 4 characters.');
-        if (a !== b) return say('The two passcodes do not match.');
-        const salt = [...crypto.getRandomValues(new Uint8Array(12))].map(n => n.toString(16).padStart(2, '0')).join('');
-        mode = {salt, code:await scramble(a, salt)};
-      }
-      mode = {...mode, user:true};
-    }
-    write(K.mode, mode); applyMode();
-  } finally { $('mgo').disabled = false }
-});
-
 const syncFilters = () => { genreOptions(); for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '' };
 $('pages').addEventListener('click', ev => {
   const p = ev.target.dataset.p; if (!p || p === views.page) return;
-  views.page = p; ui = views[p]; write(K.ui, views); hideToast(); syncFilters(); render(); $('wrap').scrollTop = 0;
+  views.page = p; ui = views[p]; write(K.ui, views); hideToast(); syncFilters(); render(); toTop();
 });
 function drawLists() {
   const cur = curList();
@@ -1057,7 +1061,7 @@ function drawLists() {
     const b = document.createElement('button'), n = document.createElement('span');
     b.textContent = l.name; b.title = l.name; n.textContent = l.items.length; b.append(n);
     b.setAttribute('aria-pressed', l === cur);
-    b.onclick = () => { openList(l); hideToast(); render(); $('wrap').scrollTop = 0; $('wlists').querySelector('[aria-pressed=true]').focus() };
+    b.onclick = () => { openList(l); hideToast(); render(); toTop(); $('wlists').querySelector('[aria-pressed=true]').focus() };
     return b;
   }));
   $('wmanage').hidden = !cur;
@@ -1171,7 +1175,7 @@ $('nform').addEventListener('submit', ev => {
   else { const l = {id:Date.now().toString(36), name, p:to.id, items:[], seen:{}}; lists.push(l); openList(l) }
   saveLists(); $('ndlg').close(); render();
 });
-$('prof').onchange = () => { views.profile = $('prof').value; write(K.ui, views); hideToast(); render(); $('wrap').scrollTop = 0 };
+$('prof').onchange = () => { views.profile = $('prof').value; write(K.ui, views); hideToast(); render(); toTop() };
 $('prman').onclick = () => { drawProfiles(); $('prdlg').showModal() };
 $('prclose').onclick = () => $('prdlg').close();
 $('prnew').onclick = () => askName('profile', null);
@@ -1198,11 +1202,11 @@ function deleteProfile(p) {
 $('wdel').onclick = () => {
   const l = curList(), at = lists.indexOf(l);
   lists = lists.filter(x => x !== l); saveLists(); render();
-  toast(`Deleted “${l.name}”.` + (isUser() ? '' : ' Its titles are still in Downloads.'), () => { lists.splice(at, 0, l); openList(l); saveLists() });
+  toast(`Deleted “${l.name}”. Its titles are still in Downloads.`, () => { lists.splice(at, 0, l); openList(l); saveLists() });
 };
 $('tabs').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
-  ui.tab = b.dataset.t; write(K.ui, views); render(); $('wrap').scrollTop = 0;
+  ui.tab = b.dataset.t; write(K.ui, views); render(); toTop();
 });
 $('heads').addEventListener('click', ev => {
   if (!ev.target.closest('button')) return;
@@ -1211,7 +1215,7 @@ $('heads').addEventListener('click', ev => {
   write(K.ui, views); render();
 });
 for (const f of FILTERS) $('f-'+f).addEventListener('input', () => {
-  ui.f[f] = $('f-'+f).value; write(K.ui, views); render(); $('wrap').scrollTop = 0;
+  ui.f[f] = $('f-'+f).value; write(K.ui, views); render(); toTop();
 });
 $('clear').addEventListener('click', () => {
   ui.f = {}; for (const f of FILTERS) $('f-'+f).value = '';
@@ -1222,7 +1226,6 @@ addEventListener('storage', ev => {
   if (ev.key === K.profiles) { profiles = read(K.profiles, []); render() }
   if (ev.key === K.list && !looking) { list = read(K.list, []); rowOf = new Map(); render() }
   if (ev.key === K.gone) gone = read(K.gone, {});
-  if (ev.key === K.mode) { mode = read(K.mode, {}); applyMode() }
   if (ev.key === K.cloud) { cloud = read(K.cloud, null); cloudSay() }
   if (ev.key === K.dl) { dl = read(K.dl, {}); render() } });
 
@@ -1284,7 +1287,7 @@ function parseXML(doc) {
   return out;
 }
 async function openFile(file) {
-  if (!file || isUser()) return;
+  if (!file) return;
   const before = list.map(e => e.id);
   try {
     let buf = await file.arrayBuffer();
@@ -1717,7 +1720,6 @@ function newRow(x) {
   return li;
 }
 async function openPlex(files) {
-  if (isUser()) return;
   try {
     const items = new Map();
     for (const f of files) for (const [k, v] of parsePlex(readXML(await f.text()), f.name)) items.set(k, v);
@@ -1852,7 +1854,7 @@ function drawLibrary() {
     names.append(t, sub); li.append(pic, names, linkButton(e));
     return li;
   }));
-  $('libh').textContent = hits.length > 50 ? `${isUser() ? 'In the library' : 'In your downloads'} (first 50 of ${hits.length}, type to narrow)` : hits.length ? isUser() ? 'In the library' : 'In your downloads' : `Not in ${isUser() ? 'the library' : 'your downloads'}. Press Search to look online.`;
+  $('libh').textContent = hits.length > 50 ? `In your downloads (first 50 of ${hits.length}, type to narrow)` : hits.length ? 'In your downloads' : 'Not in your downloads. Press Search to look online.';
 }
 $('dlg').addEventListener('close', () => { matching = null; $('found').replaceChildren(); $('smsg').textContent = ''; searchNo++ });
 let searchNo = 0;
@@ -1915,13 +1917,14 @@ function resultRow(m) {
         if (watching()) { curList().items.push(list.at(-1).id); saveLists(); drawLibrary() }
         render(); lookup();                      // fetch its dates and episodes
       }
-      const s = have(watching() ? isUser() ? 'Added' : 'Added here and to Downloads' : 'Added: ' + st); end.replaceWith(s); s.focus();
+      const s = have(watching() ? 'Added here and to Downloads' : 'Added: ' + st); end.replaceWith(s); s.focus();
     };
   }
   li.append(pic, names, end);
   return li;
 }
 
+try { localStorage.removeItem('animeTracker.mode') } catch {}      // left over from the removed user mode
 cloud = read(K.cloud, null);
 tmdbState(); cloudSay();
 render();
