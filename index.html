@@ -16,6 +16,7 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;back
   font:16px/1.4 system-ui,"Segoe UI","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:14px 20px;background:var(--bar)}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+h1.show{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:22px;line-height:1.2}
 #pages{display:flex;gap:4px;padding:4px;border-radius:9px;background:var(--line)}
 #pages button{min-height:40px;padding:0 18px;border:0;border-radius:6px;background:none;font-size:19px;font-weight:600;color:var(--dim);cursor:pointer}
 #pages button:hover{color:var(--ink)}
@@ -28,7 +29,17 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 #prog .track div{height:100%;width:0;background:var(--tick)}
 #prog small{display:block;margin-top:4px;color:var(--dim);font-size:13px}#prog small:empty{display:none}
 @media(min-width:1080px){header.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px) minmax(0,1fr)}.mid .hr{justify-content:flex-end}}
-#wbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 20px 12px;background:var(--bar)}
+#wrow{display:flex;align-items:flex-start;gap:12px;padding:0 20px 12px;background:var(--bar)}
+#wbar{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#wprof{flex:none;display:flex;align-items:center;gap:8px;padding-right:12px;border-right:1px solid var(--line);font-size:15px}
+#wprof select{min-height:38px;max-width:200px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);font-weight:600}
+#wprof .btn{min-height:38px;font-size:15px}
+#prdlg{height:fit-content;max-height:calc(100dvh - 24px);width:min(520px,calc(100vw - 24px))}
+#prlist{list-style:none;margin:0;padding:6px 20px;overflow:auto}
+#prlist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+#prlist .names{flex:1 1 160px;min-width:0;overflow-wrap:anywhere}#prlist .btn{min-height:36px;font-size:15px}
+#prfoot{padding:14px 20px 20px}
+#nform select{height:42px;width:100%;margin-top:6px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 #wlists{display:contents}
 #wlists button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:19px;background:var(--field);cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #wlists button:hover{border-color:var(--dim)}
@@ -68,6 +79,12 @@ table[data-page=watch] .c-del{width:166px}
 #spick span.names{min-width:0;overflow-wrap:anywhere}#spick p{color:var(--dim)}
 @media(max-width:760px){#sbody{display:block;overflow:auto}#sleft{overflow:visible}#wheel{width:min(100%,340px)}#sright{margin:0 16px 16px;max-height:420px}}
 #ndlg{height:fit-content;width:min(420px,calc(100vw - 24px))}
+#mdlg{height:fit-content;width:min(460px,calc(100vw - 24px))}
+#mform{display:grid;gap:14px;padding:20px}
+#mform h2,#mform p{margin:0}#mform h2{font-size:20px}
+#mform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+#mform div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#msay{color:light-dark(#a3231b,#ff9c92);font-size:15px}#msay:empty{display:none}#mform .fine{color:var(--dim);font-size:13px}
 #cdlg{height:fit-content;max-height:calc(100dvh - 24px);width:min(560px,calc(100vw - 24px))}
 #cform{display:grid;gap:14px;padding:20px;overflow:auto}
 #cform h2,#cform p,#cform ol{margin:0}#cform h2{font-size:20px}#cform ol{padding-left:22px;display:grid;gap:6px}#cform a{color:inherit}
@@ -75,7 +92,7 @@ table[data-page=watch] .c-del{width:166px}
 #cform div.b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #csay{font-weight:600}#csay:empty{display:none}#cform .fine{color:var(--dim);font-size:13px}
 #cloud.bad{border-color:light-dark(#a3231b,#ff9c92);color:light-dark(#a3231b,#ff9c92)}
-@media(max-width:640px){.hr,#wbar{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.hr{margin-left:0;width:100%}.hr .actions{flex:none;flex-wrap:nowrap}.hr .btn,#wbar .btn,#wlists button{flex:none}#wmanage{margin-left:0}header{padding:12px 14px;gap:10px}#wbar{padding:0 14px 10px}}
+@media(max-width:640px){.hr,#wbar{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.hr{margin-left:0;width:100%}.hr .actions{flex:none;flex-wrap:nowrap}.hr .btn,#wbar .btn,#wlists button{flex:none}#wmanage{margin-left:0}header{padding:12px 14px;gap:10px}#wrow{flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 10px}#wprof{border:0;padding:0}#wbar{flex:none;padding:2px}}
 #tdlg{height:fit-content;width:min(520px,calc(100vw - 24px))}
 #tform{display:grid;gap:14px;padding:20px}
 #tform h2,#tform p,#tform ol{margin:0}#tform h2{font-size:20px}#tform ol{padding-left:22px;display:grid;gap:4px}
@@ -177,8 +194,7 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
 </head>
 <body>
 <header>
-  <h1 id="h1">Downloads</h1>
-  <div class="hl"><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button></nav>
+  <div class="hl"><h1 id="h1">Downloads</h1><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button></nav>
   <span id="count" aria-live="polite"></span></div>
   <div id="prog" hidden>
     <p><span id="ptext"></span><span id="ppct"></span></p>
@@ -186,7 +202,7 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
     <small id="pnote"></small>
   </div>
   <div class="hr">
-  <div class="actions"><button class="btn main" id="add">Add title</button><button class="btn" id="cloud">Set up cloud save</button></div>
+  <div class="actions"><button class="btn main" id="add">Add title</button><button class="btn" id="cloud">Set up cloud save</button><button class="btn" id="mode">User mode</button></div>
   <div class="actions" id="actions" hidden>
     <button class="btn" id="backup">Save backup</button>
     <button class="btn" id="load">Load file</button>
@@ -194,12 +210,14 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
     <button class="btn" id="tmdb">Connect TMDB</button>
   </div></div>
 </header>
-<div id="wbar" hidden>
+<div id="wrow" hidden>
+<div id="wprof"><label>Profile <select id="prof"></select></label><button class="btn" id="prman">Manage profiles</button></div>
+<div id="wbar">
   <div id="wlists" role="group" aria-label="Watchlists"></div>
   <button class="btn" id="wnew">New watchlist</button>
   <button class="btn" id="wspin">Spin a wheel</button>
-  <div id="wmanage"><button class="btn" id="wren">Rename</button><button class="btn" id="wdel">Delete watchlist</button></div>
-</div>
+  <div id="wmanage"><button class="btn" id="wren">Edit</button><button class="btn" id="wdel">Delete watchlist</button></div>
+</div></div>
 <div id="tabrow"><nav id="tabs" aria-label="Type" hidden>
   <button data-t="">All<span></span></button>
   <button data-t="show">Anime shows<span></span></button>
@@ -270,8 +288,20 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
       <label>Repository<input id="crepo" autocomplete="off" autocapitalize="off" spellcheck="false" value="media-tracker-data"></label>
     </div>
     <p id="csay" role="status"></p>
-    <div class="b"><button type="button" class="btn" id="coff">Disconnect this device</button><button type="button" class="btn" id="cnow">Sync now</button><button type="button" class="btn" id="cclose">Close</button><button class="btn main" id="cgo">Connect</button></div>
+    <div class="b"><button type="button" class="btn" id="coff">Disconnect this device</button><button type="button" class="btn" id="cnow">Sync now</button><button type="button" class="btn main" id="cupd" hidden>Update now</button><button type="button" class="btn" id="cclose">Close</button><button class="btn main" id="cgo">Connect</button></div>
     <p class="fine">The token works like a password. It is saved in this browser only and is left out of backups, so each device needs it once.</p>
+  </form>
+</dialog>
+
+<dialog id="mdlg" aria-labelledby="mh">
+  <form id="mform">
+    <h2 id="mh"></h2>
+    <p id="mtext"></p>
+    <label id="m1l"><span></span><input id="m1" type="password" autocomplete="off"></label>
+    <label id="m2l">Type it again<input id="m2" type="password" autocomplete="off"></label>
+    <p id="msay" role="alert"></p>
+    <div><button type="button" class="btn" id="mclose">Cancel</button><button class="btn main" id="mgo"></button></div>
+    <p class="fine" id="mfine"></p>
   </form>
 </dialog>
 
@@ -287,10 +317,17 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
   </form>
 </dialog>
 
+<dialog id="prdlg" aria-labelledby="prh">
+  <div class="dtop" style="padding-bottom:4px"><div><h2 id="prh">Profiles</h2><button class="btn" id="prclose">Close</button></div></div>
+  <ul id="prlist"></ul>
+  <div id="prfoot"><button class="btn main" id="prnew">New profile</button></div>
+</dialog>
+
 <dialog id="ndlg" aria-labelledby="nh">
   <form id="nform">
     <h2 id="nh"></h2>
-    <input id="nname" maxlength="60" aria-label="Watchlist name" autocomplete="off">
+    <input id="nname" maxlength="60" autocomplete="off">
+    <label id="nmove" hidden>Profile<select id="nprof"></select></label>
     <p id="nerr" role="alert"></p>
     <div><button type="button" class="btn" id="ncancel">Cancel</button><button class="btn main" id="nok"></button></div>
   </form>
@@ -349,12 +386,12 @@ const $ = id => document.getElementById(id);
 const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
 const FILTERS = ['dl','img','en','ja','d0','d1','sn','ep','rt','g','st'];
-const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', drop:'animeTracker.dropped'};
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', mode:'animeTracker.mode'};
 let storageOK = true;
 let looking = 0;
 let cloud = null, applying = false, cloudTimer = 0, cloudDue = Infinity;      // cloud = {token, repo} once connected
 function cloudChanged(k) {
-  if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch].includes(k)) return;
+  if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch, K.profiles].includes(k)) return;
   cloudSoon(k === K.list && looking ? 60e3 : 4e3);                           // details still loading can wait
 }
 function cloudSoon(ms) {
@@ -376,11 +413,25 @@ let views = read(K.ui, {});                     // tab, sort and filters, kept s
 if (!views.downloads) views = {page:'downloads', downloads:views.key ? views : {}, watch:{}};
 for (const p of ['downloads','watch']) views[p] = {key:'en', dir:1, f:{}, tab:'', ...views[p]};
 for (const p of ['downloads','watch']) if (typeof views[p].f.g === 'string') views[p].f.g = views[p].f.g ? [views[p].f.g] : '';   // genre used to be a single choice
+// User mode shows only the Watch page and its watchlists. It is set per device and left with a passcode.
+// It keeps people from changing things by accident; it is not a lock, since everything still lives in this browser.
+let mode = read(K.mode, {});                    // {user: true when on, salt, code: the scrambled passcode}
+const isUser = () => !!mode.user;
+if (isUser()) views.page = 'watch';
 let ui = views[views.page];
 // Watchlists hold only the ids of entries in `list`, so every title on one is also in Downloads
 let lists = read(K.watch, []);
 const watching = () => views.page === 'watch';
-const curList = () => lists.find(l => l.id === views.list) || lists[0];
+// Profiles group watchlists; Downloads is shared by all of them. Which profile is open is remembered per device.
+let profiles = read(K.profiles, []);
+const DEFAULT = {id:'main', name:'Main'};       // stands in until a real profile is saved
+const allProfiles = () => profiles.length ? profiles : [DEFAULT];
+const curProfile = () => allProfiles().find(p => p.id === views.profile) || allProfiles()[0];
+const profileOf = l => allProfiles().some(p => p.id === l.p) ? l.p : allProfiles()[0].id;
+const myLists = (p = curProfile()) => lists.filter(l => profileOf(l) === p.id);
+const curList = () => { const mine = myLists(); return mine.find(l => l.id === views.last?.[curProfile().id]) || mine.find(l => l.id === views.list) || mine[0] };
+function openList(l) { views.profile = profileOf(l); views.list = l.id; (views.last ||= {})[views.profile] = l.id; write(K.ui, views) }
+function saveProfiles() { if (!profiles.length) profiles = [{...DEFAULT}]; write(K.profiles, profiles) }
 const seen = e => !!curList()?.seen?.[e.id];           // watched is kept per watchlist
 const mark = e => watching() ? seen(e) : !!dl[e.id];     // what the first column's checkbox means on this page
 const onWatch = id => lists.some(l => l.items.includes(id));
@@ -396,6 +447,7 @@ function saveLists() {
     l.wheel = (l.wheel || []).filter(i => l.items.includes(i));
     l.seen = Object.fromEntries(l.items.filter(i => l.seen?.[i]).map(i => [i, 1]));
   }
+  if (lists.length && !profiles.length) saveProfiles();
   write(K.watch, lists);
 }
 let rowOf = new Map();
@@ -467,7 +519,7 @@ function fill(tr, e) {
     cImg.replaceChildren(p);
   }
   cEn.textContent = enName(e);
-  if (unmatched(e)) {
+  if (unmatched(e) && !isUser()) {
     const d = document.createElement('div'), n = document.createElement('span'), b = document.createElement('button');
     d.className = 'nm'; n.textContent = enName(e); b.className = 'match'; b.textContent = 'Find match';
     b.setAttribute('aria-label', 'Find a match for ' + enName(e)); b.onclick = () => openMatch(e);
@@ -644,7 +696,11 @@ function render() {
   const w = watching(), rows = base(), has = rows.length > 0;
   $('empty').hidden = w || has; $('wrap').hidden = !w && !has; $('actions').hidden = !w && !has;
   document.querySelector('#wrap table').hidden = $('tabs').hidden = !has;
-  $('load').hidden = $('plex').hidden = $('tmdb').hidden = w; $('wbar').hidden = !w; $('add').hidden = w && !lists.length;
+  $('load').hidden = $('plex').hidden = $('tmdb').hidden = w; $('wrow').hidden = !w; $('add').hidden = w && !curList();
+  const u = isUser();
+  if (u) $('actions').hidden = true;
+  $('pages').hidden = $('prman').hidden = u; $('wprof').hidden = u && allProfiles().length < 2;
+  $('mode').textContent = u ? 'Admin' : 'User mode'; $('h1').classList.toggle('show', u);
   $('h1').textContent = w ? 'Watch' : 'Downloads';
   for (const b of $('pages').children) b.setAttribute('aria-pressed', b.dataset.p === views.page);
   document.querySelector('table').dataset.page = views.page;
@@ -663,8 +719,8 @@ function render() {
     return tr;
   }));
   $('none').hidden = w ? shown > 0 : !has || shown > 0;
-  $('none').textContent = has && ui.f.g && !ui.f.g.length ? 'No genres are ticked. Pick one or more in the Genre box.' : has ? 'Nothing to show here. Try another tab or clear the filters.' : lists.length ? 'This watchlist is empty. Use “Add title” to put something on it.'
-    : 'You have no watchlists yet. Use “New watchlist” to make one.';
+  $('none').textContent = has && ui.f.g && !ui.f.g.length ? 'No genres are ticked. Pick one or more in the Genre box.' : has ? 'Nothing to show here. Try another tab or clear the filters.' : curList() ? 'This watchlist is empty. Use “Add title” to put something on it.'
+    : (allProfiles().length > 1 ? `${curProfile().name} has no watchlists yet.` : 'You have no watchlists yet.') + ' Use “New watchlist” to make one.';
   $('clear').hidden = !has || !FILTERS.some(f => ui.f[f] && !hid(f));
   for (const th of $('heads').cells)
     th.setAttribute('aria-sort', th.dataset.k !== key ? 'none' : ui.dir > 0 ? 'ascending' : 'descending');
@@ -722,6 +778,10 @@ $('tform').addEventListener('submit', async ev => {
    Two files in the person's private GitHub repository: titles (big, changes rarely) and marks (ticks, watchlists; small, changes often).
    Each device remembers what it last synced (the base). Comparing base, this device and the cloud shows who changed what,
    so changes from two devices are combined. GitHub refuses a save based on an old copy; then we fetch again and redo it. */
+// FORMAT goes up whenever the cloud copy starts holding something older versions of this app would drop. A device that finds a
+// higher number than its own stops and asks to be updated. Versions from before this check look for `data`, which format 2 on
+// calls `body`, so they stop too ("could not be read, so nothing was changed").
+const FORMAT = 2;
 const FILES = {list:'titles.json.gz', marks:'marks.json.gz'};
 const b64 = buf => { let t = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 32768) t += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(t) };
 const unb64 = t => Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0));
@@ -737,12 +797,15 @@ async function pullFile(name) {
   if (!f) return null;
   const raw = f.content ? f.content : (await github(`repos/${cloud.repo}/git/blobs/${f.sha}`)).content;     // files over 1 MB come separately
   const data = JSON.parse(new TextDecoder().decode(await through(unb64(raw), new DecompressionStream('gzip'))));
-  if (data.app !== 'anime-tracker' || !data.data) throw Error('damaged');
-  return {sha:f.sha, data:data.data};
+  if (data.app !== 'anime-tracker') throw Error('damaged');
+  const format = data.format || 1, body = data.body || data.data;
+  if (format > FORMAT) throw Error('newer');
+  if (!body) throw Error('damaged');
+  return {sha:f.sha, data:body, format};
 }
 async function pushFile(name, data, sha) {
   // rev makes every save unique, so an older copy can always be told from a newer one
-  const body = JSON.stringify({app:'anime-tracker', rev:Date.now() + '-' + Math.random().toString(36).slice(2), data});
+  const body = JSON.stringify({app:'anime-tracker', format:FORMAT, rev:Date.now() + '-' + Math.random().toString(36).slice(2), body:data});
   const content = b64(await through(body, new CompressionStream('gzip')));
   const res = await github(`repos/${cloud.repo}/contents/${name}`, {method:'PUT', body:JSON.stringify({message:'Update ' + name.split('.')[0], content, ...(sha ? {sha} : {})})});
   if (!res) throw Object.assign(Error('HTTP 404'), {status:404});
@@ -757,13 +820,14 @@ function hash(t) {
 }
 const EDITED = ['st','ty','k'];                               // the parts of an entry a person can change by hand
 const digest = e => [hash(canon(e)), ...EDITED.map(k => e[k] ?? '')];
-// ticks and watchlists as one flat table:  d ticked, g deleted, w list name, i on list, s watched, h on wheel
+// ticks and watchlists as one flat table:  d ticked, g deleted, p profile name, q which profile a list is in, w list name, i on list, s watched, h on wheel
 function flatMarks() {
   const o = {};
   for (const i in dl) o['d|' + i] = '1';
   for (const i in gone) o['g|' + i] = '1';
+  for (const p of profiles) o['p|' + p.id] = p.name;
   for (const l of lists) {
-    o['w|' + l.id] = l.name;
+    o['w|' + l.id] = l.name; o['q|' + l.id] = profileOf(l);
     for (const i of l.items) o[`i|${l.id}|${i}`] = '1';
     for (const i in l.seen || {}) o[`s|${l.id}|${i}`] = '1';
     for (const i of l.wheel || []) o[`h|${l.id}|${i}`] = '1';
@@ -771,12 +835,14 @@ function flatMarks() {
   return o;
 }
 function unflatMarks(o) {
-  const out = {dl:{}, gone:{}, lists:new Map()};
-  for (const k in o) if (k.startsWith('w|')) out.lists.set(k.slice(2), {id:k.slice(2), name:o[k], items:[], seen:{}, wheel:[]});
+  const out = {dl:{}, gone:{}, lists:new Map(), profiles:[]};
+  for (const k in o) if (k.startsWith('p|')) out.profiles.push({id:k.slice(2), name:o[k]});
+  out.profiles.sort((a, b) => (b.id === 'main') - (a.id === 'main') || (a.id < b.id ? -1 : 1));
+  for (const k in o) if (k.startsWith('w|')) out.lists.set(k.slice(2), {id:k.slice(2), name:o[k], p:o['q|' + k.slice(2)], items:[], seen:{}, wheel:[]});
   for (const k in o) {
     const t = k[0], rest = k.slice(2);
     if (t === 'd') out.dl[rest] = 1; else if (t === 'g') out.gone[rest] = 1;
-    else if (t !== 'w') {
+    else if (!'wpq'.includes(t)) {
       const at = rest.indexOf('|'), l = out.lists.get(rest.slice(0, at)), id = rest.slice(at + 1);
       if (l) t === 'i' ? l.items.push(id) : t === 's' ? l.seen[id] = 1 : l.wheel.push(id);
     }
@@ -786,7 +852,7 @@ function unflatMarks(o) {
 function mergeMarks(base, mine, theirs) {
   const o = {};
   for (const k of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
-    const b = base[k], m = mine[k], t = theirs[k], v = m === t || t === b ? m : m === b ? t : m ?? t;
+    const b = base[k], m = mine[k], t = theirs[k], v = m === t || t === b ? m : m === b ? t : k[0] === 'p' && b === undefined ? t ?? m : m ?? t;    // joining a device: the cloud's profile names win
     if (v !== undefined) o[k] = v;
   }
   return o;
@@ -817,18 +883,24 @@ function applyMerged(titles, marks) {
   }
   list = [...list.filter(e => titles.has(e.id)), ...[...titles].filter(([i]) => !known.has(i)).map(([, e]) => ({...e}))];
   for (const i of rowOf.keys()) if (!titles.has(i)) rowOf.delete(i);
-  const m = unflatMarks(marks); dl = m.dl; gone = m.gone; lists = m.lists;
-  applying = true; write(K.list, list); write(K.dl, dl); write(K.gone, gone); write(K.watch, lists); applying = false;
+  const m = unflatMarks(marks); dl = m.dl; gone = m.gone; lists = m.lists; profiles = m.profiles;
+  applying = true; write(K.list, list); write(K.dl, dl); write(K.gone, gone); write(K.watch, lists); write(K.profiles, profiles); applying = false;
   render();
   if (!looking && list.some(needsLookup)) lookup();
 }
+const online = () => location.protocol.startsWith('http');
 let syncing = null, syncAgain = false, lastTitles = 0, cloudState = '', cloudWhy = '', cloudAt = 0;
 function cloudSay(state = cloudState, why = '') {
   cloudState = state; cloudWhy = why;
-  $('cloud').textContent = !cloud ? 'Set up cloud save' : {busy:'Saving…', ok:'Saved to cloud', off:'Offline, will save later', bad:'Cloud save needs attention'}[state] || 'Cloud save';
-  $('cloud').classList.toggle('bad', !!cloud && state === 'bad');
+  $('cloud').textContent = !cloud ? 'Set up cloud save' : {busy:'Saving…', ok:'Saved to cloud', off:'Offline, will save later', bad:'Cloud save needs attention', old:'Update needed for cloud save'}[state] || 'Cloud save';
+  $('cloud').classList.toggle('bad', !!cloud && (state === 'bad' || state === 'old'));
+  $('cupd').hidden = !(cloud && state === 'old' && online());
   $('csetup').hidden = !!cloud && state !== 'bad'; $('csetup').style.display = $('csetup').hidden ? 'none' : 'grid';
-  $('cgo').hidden = $('csetup').hidden; $('coff').hidden = $('cnow').hidden = !cloud;
+  $('cgo').hidden = $('csetup').hidden; $('coff').hidden = $('cnow').hidden = !cloud; $('cloud').hidden = $('cempty').hidden = false;
+  if (isUser()) {                                               // status only: setting it up is for the admin
+    $('csetup').hidden = $('cgo').hidden = $('coff').hidden = true; $('csetup').style.display = 'none'; $('cloud').hidden = !cloud;
+    if (state === 'bad') why = 'Cloud save has stopped working and the admin needs to fix it. Your changes are kept on this device until then.';
+  }
   if (cloud && $('cdlg').open) $('csay').textContent = why || {busy:'Syncing…', off:'GitHub could not be reached. Changes are kept here and saved when you are back online.'}[state]
     || (cloudAt ? `Connected to ${cloud.repo}. Last synced at ${new Date(cloudAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}.` : '');
 }
@@ -855,7 +927,8 @@ async function runSync() {
       const theirsM = rm ? rm.data : {}, theirsT = new Map((rt ? rt.data : []).map(e => [e.id, e]));
       const titles = mergeTitles(rt && base.titles || {}, mineT, theirsT, dropped), marks = mergeMarks(rm && base.marks || {}, mineM, theirsM);
       for (const k in marks) if (k.startsWith('g|') && titles.has(k.slice(2))) delete marks[k];
-      const sendT = !rt || !sameTitles(titles, theirsT), sendM = !rm || !sameMarks(marks, theirsM);
+      const older = [rt, rm].some(f => f && f.format < FORMAT);                      // rewrite an older cloud copy once, even if nothing changed
+      const sendT = !rt || rt.format < FORMAT || !sameTitles(titles, theirsT), sendM = !rm || rm.format < FORMAT || !sameMarks(marks, theirsM);
       const setChanged = titles.size !== theirsT.size || [...titles.keys()].some(i => !theirsT.has(i));
       const sentT = [...titles.values()].map(e => ({...e}));                         // a copy, as the real ones may change while we send
       if (!sameTitles(titles, mineT) || !sameMarks(marks, mineM)) applyMerged(titles, marks);
@@ -868,7 +941,7 @@ async function runSync() {
       };
       try {
         if (!sendT) done('titles', rt.sha);
-        else if (!looking || setChanged || Date.now() - lastTitles > 120e3) {
+        else if (!looking || setChanged || older || Date.now() - lastTitles > 120e3) {
           done('titles', await pushFile(FILES.list, sentT, rt?.sha)); lastTitles = Date.now();
           const d = read(K.drop, {}); for (const i in dropped) delete d[i]; write(K.drop, d);
         } else cloudSoon(60e3);
@@ -885,6 +958,8 @@ async function runSync() {
     if (cloud !== c) return;
     if (err.status === 401) cloudSay('bad', 'GitHub no longer accepts this token. It may have expired. Create a new one and paste it here. Your changes are still safe on this device.');
     else if (err.status === 403 || err.status === 404) cloudSay('bad', `The token cannot save to ${c.repo}. Check that it is allowed to use that repository and that Contents is set to Read and write.`);
+    else if (err.message === 'newer') cloudSay('old', 'This device has an older version of the app than your other devices, so cloud save is paused here to protect your saved copy. Nothing was changed, and what you do here is kept on this device. '
+      + (online() ? 'Update to continue.' : 'Open the newest version of the app file on this device to continue.'));
     else if (err.message === 'damaged' || err instanceof SyntaxError) cloudSay('bad', 'The saved copy on GitHub could not be read, so nothing was changed.');
     else { cloudSay('off'); cloudSoon(30e3) }
   }
@@ -892,6 +967,11 @@ async function runSync() {
 $('cloud').onclick = $('cloud2').onclick = () => { $('csay').textContent = ''; $('ctoken').value = ''; if (cloud) $('crepo').value = cloud.repo; $('cdlg').showModal(); cloudSay(cloudState, cloudWhy); if (!$('csetup').hidden) $('ctoken').focus() };
 $('cclose').onclick = () => $('cdlg').close();
 $('cnow').onclick = () => syncNow();
+$('cupd').onclick = async () => {                               // fetch the page fresh, past any stored copy, then reopen it
+  $('csay').textContent = 'Updating…';
+  try { await fetch(location.href, {cache:'reload'}) } catch {}
+  location.reload();
+};
 $('coff').onclick = () => {
   cloud = null; clearTimeout(cloudTimer); cloudDue = Infinity;
   try { localStorage.removeItem(K.cloud); localStorage.removeItem(K.cbase); localStorage.removeItem(K.drop) } catch {}
@@ -919,9 +999,52 @@ $('cform').addEventListener('submit', async ev => {
 });
 addEventListener('online', () => cloudSoon(500));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) cloudSoon(200); else if (cloudDue < Infinity) syncNow() });
-setInterval(() => { if (!document.hidden && cloudState !== 'bad') cloudSoon(0) }, 60e3);
+setInterval(() => { if (!document.hidden && cloudState !== 'bad' && cloudState !== 'old') cloudSoon(0) }, 60e3);
 
 /* ---------- pages and watchlists ---------- */
+/* ---------- user and admin mode ---------- */
+async function scramble(code, salt) {
+  const raw = new TextEncoder();
+  if (!globalThis.crypto?.subtle) return hash(salt + code);
+  const key = await crypto.subtle.importKey('raw', raw.encode(code), 'PBKDF2', false, ['deriveBits']);
+  return b64(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:raw.encode(salt), iterations:200000}, key, 256));
+}
+function applyMode() {
+  for (const d of document.querySelectorAll('dialog[open]')) d.close();
+  if (isUser()) { views.page = 'watch'; ui = views.watch; write(K.ui, views) }
+  hideToast(); syncFilters(); cloudSay(); render();
+}
+$('mode').onclick = () => {
+  const u = isUser(), first = !mode.code;
+  $('mh').textContent = u ? 'Switch to admin mode' : 'Switch to user mode';
+  $('mtext').textContent = u ? 'Enter the admin passcode for this device.' : 'This device will show only the Watch page, where people can make and manage watchlists. Downloads, imports and settings are hidden until you switch back with the passcode.';
+  $('m1l').firstChild.textContent = u ? 'Passcode' : first ? 'Choose an admin passcode' : 'New passcode (leave empty to keep the current one)';
+  $('m2l').hidden = u; $('mgo').textContent = u ? 'Switch to admin' : 'Switch to user mode';
+  $('mfine').textContent = u ? '' : 'This applies to this device only. It prevents accidental changes, but someone who knows their way around a browser could get past it.';
+  $('m1').value = $('m2').value = $('msay').textContent = ''; $('mdlg').showModal(); $('m1').focus();
+};
+$('mclose').onclick = () => $('mdlg').close();
+$('mform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const a = $('m1').value, b = $('m2').value, say = t => void ($('msay').textContent = t);
+  $('mgo').disabled = true;
+  try {
+    if (isUser()) {
+      if (await scramble(a, mode.salt) !== mode.code) { await sleep(700); $('m1').select(); return say('That passcode is not right.') }
+      mode = {...mode, user:false};
+    } else {
+      if (a || b || !mode.code) {
+        if (a.length < 4) return say('Use at least 4 characters.');
+        if (a !== b) return say('The two passcodes do not match.');
+        const salt = [...crypto.getRandomValues(new Uint8Array(12))].map(n => n.toString(16).padStart(2, '0')).join('');
+        mode = {salt, code:await scramble(a, salt)};
+      }
+      mode = {...mode, user:true};
+    }
+    write(K.mode, mode); applyMode();
+  } finally { $('mgo').disabled = false }
+});
+
 const syncFilters = () => { genreOptions(); for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '' };
 $('pages').addEventListener('click', ev => {
   const p = ev.target.dataset.p; if (!p || p === views.page) return;
@@ -929,11 +1052,12 @@ $('pages').addEventListener('click', ev => {
 });
 function drawLists() {
   const cur = curList();
-  $('wlists').replaceChildren(...lists.map(l => {
+  $('prof').replaceChildren(...allProfiles().map(p => new Option(p.name, p.id))); $('prof').value = curProfile().id;
+  $('wlists').replaceChildren(...myLists().map(l => {
     const b = document.createElement('button'), n = document.createElement('span');
     b.textContent = l.name; b.title = l.name; n.textContent = l.items.length; b.append(n);
     b.setAttribute('aria-pressed', l === cur);
-    b.onclick = () => { views.list = l.id; write(K.ui, views); hideToast(); render(); $('wrap').scrollTop = 0; $('wlists').querySelector('[aria-pressed=true]').focus() };
+    b.onclick = () => { openList(l); hideToast(); render(); $('wrap').scrollTop = 0; $('wlists').querySelector('[aria-pressed=true]').focus() };
     return b;
   }));
   $('wmanage').hidden = !cur;
@@ -1016,27 +1140,65 @@ function showWinner(e) {
   names.append(t, sub); $('won').replaceChildren(pic, names, off);
 }
 
-let naming = null;                              // the list being renamed, or null for a new one
-function askName(l) {
-  naming = l; $('nh').textContent = l ? 'Rename watchlist' : 'New watchlist'; $('nok').textContent = l ? 'Rename' : 'Create';
-  $('nname').value = l ? l.name : ''; $('nerr').textContent = ''; $('ndlg').showModal(); $('nname').focus(); $('nname').select();
+let naming = null;                              // {what: 'watchlist' or 'profile', item: the one being edited, or null for a new one}
+function askName(what, item) {
+  naming = {what, item};
+  $('nh').textContent = `${item ? what === 'profile' ? 'Rename' : 'Edit' : 'New'} ${what}`; $('nok').textContent = item ? 'Save' : 'Create';
+  $('nname').setAttribute('aria-label', what === 'profile' ? 'Profile name' : 'Watchlist name');
+  $('nmove').hidden = !(what === 'watchlist' && item && allProfiles().length > 1);
+  if (!$('nmove').hidden) { $('nprof').replaceChildren(...allProfiles().map(p => new Option(p.name, p.id))); $('nprof').value = profileOf(item) }
+  $('nname').value = item ? item.name : ''; $('nerr').textContent = ''; $('ndlg').showModal(); $('nname').focus(); $('nname').select();
 }
-$('wnew').onclick = () => askName(null);
-$('wren').onclick = () => askName(curList());
+$('wnew').onclick = () => askName('watchlist', null);
+$('wren').onclick = () => askName('watchlist', curList());
 $('ncancel').onclick = () => $('ndlg').close();
 $('nform').addEventListener('submit', ev => {
   ev.preventDefault();
-  const name = $('nname').value.trim();
-  if (!name) return void ($('nerr').textContent = 'Type a name for the watchlist.');
-  if (lists.some(l => l !== naming && fold(l.name) === fold(name))) return void ($('nerr').textContent = 'You already have a watchlist with that name.');
-  if (naming) naming.name = name;
-  else { const l = {id:Date.now().toString(36), name, items:[], seen:{}}; lists.push(l); views.list = l.id; write(K.ui, views) }
+  const {what, item} = naming, name = $('nname').value.trim(), say = t => void ($('nerr').textContent = t);
+  if (!name) return say(`Type a name for the ${what}.`);
+  if (what === 'profile') {
+    if (allProfiles().some(p => p !== item && fold(p.name) === fold(name))) return say('You already have a profile with that name.');
+    if (!profiles.length) profiles = [item === DEFAULT ? item : {...DEFAULT}];
+    if (item) { item.name = name; if (!profiles.includes(item)) profiles.find(p => p.id === item.id).name = name }
+    else { const p = {id:'p' + Date.now().toString(36), name}; profiles.push(p); views.profile = p.id; write(K.ui, views) }
+    saveProfiles(); $('ndlg').close(); render();
+    if (item) drawProfiles(); else $('prdlg').close();
+    return;
+  }
+  const to = $('nmove').hidden ? curProfile() : allProfiles().find(p => p.id === $('nprof').value);
+  if (myLists(to).some(l => l !== item && fold(l.name) === fold(name))) return say(`${allProfiles().length > 1 ? to.name + ' already has' : 'You already have'} a watchlist with that name.`);
+  if (item) { item.name = name; item.p = to.id; openList(item) }
+  else { const l = {id:Date.now().toString(36), name, p:to.id, items:[], seen:{}}; lists.push(l); openList(l) }
   saveLists(); $('ndlg').close(); render();
 });
+$('prof').onchange = () => { views.profile = $('prof').value; write(K.ui, views); hideToast(); render(); $('wrap').scrollTop = 0 };
+$('prman').onclick = () => { drawProfiles(); $('prdlg').showModal() };
+$('prclose').onclick = () => $('prdlg').close();
+$('prnew').onclick = () => askName('profile', null);
+function drawProfiles() {
+  const all = allProfiles();
+  $('prlist').replaceChildren(...all.map(p => {
+    const li = document.createElement('li'), names = document.createElement('div'), b = document.createElement('b'), sub = document.createElement('span'), n = myLists(p).length;
+    names.className = 'names'; b.textContent = p.name; sub.className = 'sub'; sub.textContent = `${n} watchlist${n === 1 ? '' : 's'}${p.id === curProfile().id ? ', open now' : ''}`; names.append(b, sub);
+    const btn = (text, f) => { const x = document.createElement('button'); x.className = 'btn'; x.textContent = text; x.setAttribute('aria-label', `${text} ${p.name}`); x.onclick = f; return x };
+    li.append(names, btn('Rename', () => askName('profile', p)));
+    if (all.length > 1) li.append(btn('Delete', () => deleteProfile(p)));                 // there is always at least one
+    return li;
+  }));
+}
+function deleteProfile(p) {
+  const at = profiles.indexOf(p), its = myLists(p), was = views.profile;
+  profiles = profiles.filter(x => x !== p); lists = lists.filter(l => !its.includes(l));
+  saveProfiles(); saveLists(); $('prdlg').close(); render();
+  toast(`Deleted ${p.name}` + (its.length ? ` and its ${its.length > 1 ? its.length + ' watchlists' : 'watchlist'}` : '') + '. Titles are still in Downloads.', () => {
+    profiles.splice(at, 0, p); for (const l of its) { l.p = p.id; lists.push(l) }
+    views.profile = was; write(K.ui, views); saveProfiles(); saveLists();
+  });
+}
 $('wdel').onclick = () => {
   const l = curList(), at = lists.indexOf(l);
   lists = lists.filter(x => x !== l); saveLists(); render();
-  toast(`Deleted “${l.name}”. Its titles are still in Downloads.`, () => { lists.splice(at, 0, l); views.list = l.id; write(K.ui, views); saveLists() });
+  toast(`Deleted “${l.name}”.` + (isUser() ? '' : ' Its titles are still in Downloads.'), () => { lists.splice(at, 0, l); openList(l); saveLists() });
 };
 $('tabs').addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b) return;
@@ -1057,8 +1219,10 @@ $('clear').addEventListener('click', () => {
 });
 addEventListener('storage', ev => {
   if (ev.key === K.watch) { lists = read(K.watch, []); render() }
+  if (ev.key === K.profiles) { profiles = read(K.profiles, []); render() }
   if (ev.key === K.list && !looking) { list = read(K.list, []); rowOf = new Map(); render() }
   if (ev.key === K.gone) gone = read(K.gone, {});
+  if (ev.key === K.mode) { mode = read(K.mode, {}); applyMode() }
   if (ev.key === K.cloud) { cloud = read(K.cloud, null); cloudSay() }
   if (ev.key === K.dl) { dl = read(K.dl, {}); render() } });
 
@@ -1120,7 +1284,7 @@ function parseXML(doc) {
   return out;
 }
 async function openFile(file) {
-  if (!file) return;
+  if (!file || isUser()) return;
   const before = list.map(e => e.id);
   try {
     let buf = await file.arrayBuffer();
@@ -1133,6 +1297,7 @@ async function openFile(file) {
       if (b.app !== 'anime-tracker' || !Array.isArray(b.list)) throw Error('That is not a backup from this app, so nothing was loaded.');
       if (list.length && !confirm('Replace your current downloads, ticks and watchlists with this backup?')) return;
       list = b.list; dl = b.downloaded || {}; gone = b.deleted || {}; lists = Array.isArray(b.watchlists) ? b.watchlists : lists;
+      if (Array.isArray(b.profiles) && b.profiles.length) { profiles = b.profiles; saveProfiles() }
       write(K.gone, gone);
       write(K.dl, dl);
     } else {
@@ -1173,7 +1338,7 @@ addEventListener('drop', ev => { ev.preventDefault(); document.body.classList.re
   const fs = [...ev.dataTransfer.files]; fs.length > 1 ? openPlex(fs) : openFile(fs[0]) });
 $('backup').onclick = () => {
   const a = document.createElement('a'), d = new Date();
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists})], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists, profiles})], {type:'application/json'}));
   a.download = `anime-tracker-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
@@ -1552,6 +1717,7 @@ function newRow(x) {
   return li;
 }
 async function openPlex(files) {
+  if (isUser()) return;
   try {
     const items = new Map();
     for (const f of files) for (const [k, v] of parsePlex(readXML(await f.text()), f.name)) items.set(k, v);
@@ -1686,7 +1852,7 @@ function drawLibrary() {
     names.append(t, sub); li.append(pic, names, linkButton(e));
     return li;
   }));
-  $('libh').textContent = hits.length > 50 ? `In your downloads (first 50 of ${hits.length}, type to narrow)` : hits.length ? 'In your downloads' : 'Not in your downloads. Press Search to look online.';
+  $('libh').textContent = hits.length > 50 ? `${isUser() ? 'In the library' : 'In your downloads'} (first 50 of ${hits.length}, type to narrow)` : hits.length ? isUser() ? 'In the library' : 'In your downloads' : `Not in ${isUser() ? 'the library' : 'your downloads'}. Press Search to look online.`;
 }
 $('dlg').addEventListener('close', () => { matching = null; $('found').replaceChildren(); $('smsg').textContent = ''; searchNo++ });
 let searchNo = 0;
@@ -1749,7 +1915,7 @@ function resultRow(m) {
         if (watching()) { curList().items.push(list.at(-1).id); saveLists(); drawLibrary() }
         render(); lookup();                      // fetch its dates and episodes
       }
-      const s = have(watching() ? 'Added here and to Downloads' : 'Added: ' + st); end.replaceWith(s); s.focus();
+      const s = have(watching() ? isUser() ? 'Added' : 'Added here and to Downloads' : 'Added: ' + st); end.replaceWith(s); s.focus();
     };
   }
   li.append(pic, names, end);
