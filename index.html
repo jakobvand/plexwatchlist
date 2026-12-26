@@ -125,7 +125,7 @@ table{width:100%;min-width:1180px;border-collapse:separate;border-spacing:0;tabl
 thead{position:sticky;top:0;z-index:1}
 th{background:var(--bar);text-align:left;padding:0 8px;font-weight:600;font-size:15px}
 tr.filters th{padding:0 8px 10px;border-bottom:1px solid var(--line)}
-.c-dl{width:132px}.c-img{width:92px}.c-d0{width:128px}.c-d1{width:172px}.c-sn{width:98px}.c-ep{width:108px}.c-rt{width:108px}.c-g{width:160px}.c-st{width:160px}.c-del{width:128px}
+.c-dl{width:132px}.c-img{width:92px}.c-d0{width:128px}.c-d1{width:172px}.c-sn{width:98px}.c-ep{width:108px}.c-rt{width:108px}.c-g{width:160px}.c-st{width:160px}.c-dr{width:146px}.c-sc{width:104px}.c-del{width:128px}
 td.date{overflow-wrap:normal}
 th button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:40px;cursor:pointer}
 th button:focus-visible{outline:3px solid var(--tick)}
@@ -149,7 +149,14 @@ tr.on .sub{color:var(--on-dim)}
 .own select{width:100%;height:36px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 .del{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:light-dark(#a3231b,#ff9c92);font-size:15px;white-space:nowrap;cursor:pointer}
 .del:hover{border-color:currentColor}
-table[data-tab=show]{min-width:1500px}table[data-tab=movie]{min-width:1290px}table[data-tab=tv]{min-width:1360px}table[data-tab=film]{min-width:1110px}
+table[data-tab=show]{min-width:1500px}table[data-tab=movie]{min-width:1430px}table[data-tab=tv]{min-width:1360px}table[data-tab=film]{min-width:1250px}
+table[data-nodr] tr>:nth-child(13){display:none}
+table:not([data-prio]) tr>:nth-child(5){display:none}
+table[data-prio][data-tab]{min-width:1290px}table[data-prio][data-tab=show]{min-width:1600px}table[data-prio][data-tab=movie]{min-width:1530px}table[data-prio][data-tab=tv]{min-width:1460px}table[data-prio][data-tab=film]{min-width:1350px}
+#prio{flex:none;display:flex;align-items:center;gap:9px;min-height:36px;font-size:15px;white-space:nowrap}
+#prio::before{content:"";width:34px;height:20px;border-radius:10px;background:radial-gradient(circle at 10px 50%,var(--field) 0 7px,transparent 7.6px) var(--dim)}
+#prio[aria-pressed=true]{border-color:var(--tick);font-weight:600}
+#prio[aria-pressed=true]::before{background:radial-gradient(circle at 24px 50%,var(--field) 0 7px,transparent 7.6px) var(--tick)}
 .filters #f-g{min-height:0;height:36px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--field);font-weight:400;font-size:15px;justify-content:space-between}
 .filters #f-g::after{content:"▾";color:var(--ink);opacity:1}
 .filters #f-g span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -213,10 +220,10 @@ header.menu #extra{display:grid;gap:8px}#extra .actions:not([hidden]){display:gr
 #wbar{gap:8px 6px}#wmanage{gap:6px}#wbar .btn{min-height:42px;padding:0 9px;font-size:14px}#wmanage{margin:0}.lg{display:none}
 #tabrow{position:sticky;top:0;z-index:3;flex-wrap:wrap;gap:8px;padding:0 14px 8px;border-bottom:1px solid var(--line)}
 #tabs{flex:0 0 100%;padding:0;scrollbar-width:none}#tabs button{min-height:44px;padding:0 11px}
-#fopen{display:block}#fopen,#clear{min-height:40px;font-size:15px}#tabrow:has(#tabs[hidden]){display:none}
+#fopen{display:block}#fopen,#clear,#prio{min-height:40px;font-size:15px}#tabrow:has(#tabs[hidden]):has(#prio[hidden]){display:none}#prio{padding:0 10px}
 input,select,.filters input,.filters select,.filters #f-g,.own select,#wprof select{font-size:16px}
 .wrap{flex:1 0 auto;overflow:visible}
-table,table[data-tab]{display:block;min-width:0}table[hidden]{display:none}
+table,table[data-tab]{display:block;min-width:0!important}table[hidden]{display:none}
 /* sort and filter: each row pairs a heading (sorts) with its filter */
 thead{display:none;position:static}.filtering thead{display:grid;grid-template-columns:minmax(118px,auto) minmax(0,1fr);gap:6px 10px;padding:10px 14px 14px;background:var(--bar);border-bottom:1px solid var(--line)}
 thead tr,tr.filters{display:contents}tr.filters th,thead th{width:auto;padding:0;border:0}
@@ -232,7 +239,10 @@ thead tr>:nth-child(8){grid-row:8}
 thead tr>:nth-child(9){grid-row:9}
 thead tr>:nth-child(10){grid-row:10}
 thead tr>:nth-child(11){grid-row:11}
-thead tr>:nth-child(12){display:none}
+thead tr>:nth-child(12){grid-row:12}
+thead tr>:nth-child(13){grid-row:13}
+thead tr>:nth-child(14){display:none}
+table[data-nodr] thead tr>:nth-child(13){display:none}
 .filters input,.filters select,.filters #f-g{height:44px}
 /* cards */
 tbody{display:block}
@@ -245,15 +255,17 @@ tbody td:nth-child(2){position:absolute;left:58px;top:10px}
 tbody td:nth-child(3){flex:1 0 100%;font-size:17px;font-weight:600;line-height:1.3}
 tbody td:nth-child(4){flex:1 0 100%;color:var(--dim)}tbody tr.on td:nth-child(4){color:var(--on-dim)}
 tbody td:nth-child(n+4) .sub{display:inline;margin-left:6px}
-tbody td:nth-child(5)::before{content:"Air date ";opacity:.72}
-tbody td:nth-child(6)::before{content:"Last aired ";opacity:.72}
-tbody td:nth-child(7)::before{content:"Seasons ";opacity:.72}
-tbody td:nth-child(8)::before{content:"Episodes ";opacity:.72}
-tbody td:nth-child(6):has(em)::before{content:"Airs "}
-tbody td:nth-child(10){flex:1 0 100%}
-tbody td:nth-child(11){flex:1 1 auto;margin-top:5px}.own{grid-template-columns:1fr 1fr;gap:6px}.own select{height:42px}
-tbody td:nth-child(12){margin:5px 0 0 auto}.del,.match{min-height:42px}
-table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
+tbody td:nth-child(5)::before{content:"Rating ";opacity:.72}
+tbody td:nth-child(6)::before{content:"Air date ";opacity:.72}
+tbody td:nth-child(7)::before{content:"Last aired ";opacity:.72}
+tbody td:nth-child(8)::before{content:"Seasons ";opacity:.72}
+tbody td:nth-child(9)::before{content:"Episodes ";opacity:.72}
+tbody td:nth-child(7):has(em)::before{content:"Airs "}
+tbody td:nth-child(11){flex:1 0 100%}
+tbody td:nth-child(13){flex:1 0 100%}tbody td:nth-child(13)::before{content:"Digital release ";opacity:.72}
+tbody td:nth-child(12){order:1;flex:1 1 auto;margin-top:5px}.own{grid-template-columns:1fr 1fr;gap:6px}.own select{height:42px}
+tbody td:nth-child(14){order:1;margin:5px 0 0 auto}.del,.match{min-height:42px}
+table[data-page=watch] tbody td:nth-child(11){flex:1 1 90px}
 @media(min-width:600px){#pages{flex:0 0 auto}#extra{top:58px}#tabrow{flex-wrap:nowrap}#tabs{flex:1 1 auto}#count,#prog{flex:1 1 0}#count{order:0}.hr{order:5}}
 /* windows that need the room fill the screen */
 #dlg,#pdlg,#sdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
@@ -295,7 +307,7 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
   <button data-t="movie">Anime movies<span></span></button>
   <button data-t="tv">TV shows<span></span></button>
   <button data-t="film">Movies<span></span></button>
-</nav><button class="btn" id="fopen" aria-expanded="false">Sort and filter</button><button class="btn" id="clear" hidden>Clear filters</button></div>
+</nav><button class="btn" id="prio" aria-pressed="false">Prioritize downloads</button><button class="btn" id="fopen" aria-expanded="false">Sort and filter</button><button class="btn" id="clear" hidden>Clear filters</button></div>
 <input type="file" id="file" accept=".xml,.gz,.json" hidden>
 <input type="file" id="pfile" accept=".xml" multiple hidden>
 <div id="note" role="status" hidden><span id="msg"></span><button class="btn" id="retry" hidden>Try again</button></div>
@@ -380,7 +392,7 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
 <dialog id="tdlg" aria-labelledby="th">
   <form id="tform">
     <h2 id="th">TMDB as a backup source</h2>
-    <p>When the usual sources have no match, or are missing a cover, date, genre or runtime, the app can fill the gap from TMDB. It needs a free key from your own account.</p>
+    <p>When the usual sources have no match, or are missing a cover, date, genre or runtime, the app can fill the gap from TMDB. It also gives digital release dates for movies you have not downloaded. It needs a free key from your own account.</p>
     <ol><li>Sign in at <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org, Settings, API</a>.</li><li>Copy the API key or the read access token.</li><li>Paste it here.</li></ol>
     <label>TMDB key or token<input id="tkey" type="password" autocomplete="off" spellcheck="false"></label>
     <p id="tmsgk" role="status"></p>
@@ -427,6 +439,7 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
         <th class="c-img" data-k="img"><button>Image</button></th>
         <th data-k="en"><button>English name</button></th>
         <th data-k="ja"><button>Japanese name</button></th>
+        <th class="c-sc" data-k="sc"><button>Rating</button></th>
         <th class="c-d0" data-k="d0"><button>Air date</button></th>
         <th class="c-d1" data-k="d1"><button>Last aired</button></th>
         <th class="c-sn" data-k="sn"><button>Seasons</button></th>
@@ -434,6 +447,7 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
         <th class="c-rt" data-k="rt"><button>Runtime</button></th>
         <th class="c-g" data-k="g"><button>Genre</button></th>
         <th class="c-st" data-k="st"><button>Watch status</button></th>
+        <th class="c-dr" data-k="dr"><button>Digital release</button></th>
         <th class="c-del"></th>
       </tr>
       <tr class="filters">
@@ -441,6 +455,7 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
         <th><select id="f-img" aria-label="Filter by image"><option value="">All</option><option value="1">Has image</option><option value="0">No image</option></select></th>
         <th><input id="f-en" type="search" placeholder="Filter names" aria-label="Filter by English name"></th>
         <th><input id="f-ja" type="search" placeholder="Filter names" aria-label="Filter by Japanese name"></th>
+        <th><input id="f-sc" type="search" placeholder=">7" title="Out of 10. Examples: >7.5, 8-10" aria-label="Filter by rating"></th>
         <th><input id="f-d0" type="search" placeholder="Year" title="A year or month, such as 2013 or Apr" aria-label="Filter by air date"></th>
         <th><select id="f-d1" aria-label="Filter by last aired"><option value="">All</option><option value="next">Next episode set</option><option value="air">Still airing</option><option value="end">Finished</option></select></th>
         <th><input id="f-sn" type="search" placeholder=">1" title="Examples: 3, >1, <5, 2-4" aria-label="Filter by number of seasons"></th>
@@ -448,6 +463,7 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
         <th><input id="f-rt" type="search" placeholder="<120" title="Minutes. Examples: 90, >120, <100, 90-120" aria-label="Filter by runtime in minutes"></th>
         <th><button type="button" id="f-g" popovertarget="gpop"><span>All</span></button></th>
         <th><select id="f-st" aria-label="Filter by watch status"><option value="">All</option></select></th>
+        <th><select id="f-dr" aria-label="Filter by digital release"><option value="">All</option><option value="out">Out now</option><option value="soon">Coming up</option><option value="none">No date listed</option></select></th>
         <th></th>
       </tr>
     </thead>
@@ -464,14 +480,14 @@ table[data-page=watch] tbody td:nth-child(10){flex:1 1 90px}
 const $ = id => document.getElementById(id);
 const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
-const FILTERS = ['dl','img','en','ja','d0','d1','sn','ep','rt','g','st'];
+const FILTERS = ['dl','img','en','ja','sc','d0','d1','sn','ep','rt','g','st','dr'];
 const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', reqs:'animeTracker.requests', rops:'animeTracker.requestChanges', rname:'animeTracker.requestName', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped'};
 let storageOK = true;
-let looking = 0;
+let looking = 0, dating = false;
 let cloud = null, applying = false, cloudTimer = 0, cloudDue = Infinity;      // cloud = {token, repo} once connected
 function cloudChanged(k) {
   if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch, K.profiles].includes(k)) return;
-  cloudSoon(k === K.list && looking ? 60e3 : 4e3);                           // details still loading can wait
+  cloudSoon(k === K.list && (looking || dating) ? 60e3 : 4e3);                           // details still loading can wait
 }
 function cloudSoon(ms) {
   const due = Date.now() + ms;
@@ -490,9 +506,12 @@ let list = read(K.list, []), dl = read(K.dl, {});
 let gone = read(K.gone, {});   // deleted anime, so loading the XML again does not bring them back
 let views = read(K.ui, {});                     // tab, sort and filters, kept separately for each page
 if (!views.downloads) views = {page:'downloads', downloads:views.key ? views : {}, watch:{}};
-for (const p of ['downloads','watch','requested']) views[p] = {key:'en', dir:1, f:{}, tab:'', ...views[p]};
+for (const p of ['downloads','watch','requested','prio']) views[p] = {key:p === 'prio' ? 'sc' : 'en', dir:p === 'prio' ? -1 : 1, f:{}, tab:'', ...views[p]};
 for (const p of ['downloads','watch']) if (typeof views[p].f.g === 'string') views[p].f.g = views[p].f.g ? [views[p].f.g] : '';   // genre used to be a single choice
-let ui = views[views.page];
+// Prioritize downloads: the Downloads page showing only what is not downloaded, best rated first, with its own sorting and filters
+const prio = () => views.page === 'downloads' && !!views.prioOn;
+const view = () => views[prio() ? 'prio' : views.page];
+let ui = view();
 // Watchlists hold only the ids of entries in `list`, so every title on one is also in Downloads
 let lists = read(K.watch, []);
 const watching = () => views.page === 'watch', requesting = () => views.page === 'requested';
@@ -510,7 +529,7 @@ const seen = e => !!curList()?.seen?.[e.id];           // watched is kept per wa
 const mark = e => watching() ? seen(e) : !!dl[e.id];     // what the first column's checkbox means on this page
 const onWatch = id => lists.some(l => l.items.includes(id));
 function base() {                               // the entries this page shows
-  if (!watching()) return list;
+  if (!watching()) return prio() ? list.filter(e => !dl[e.id]) : list;
   const ids = new Set(curList()?.items);
   return list.filter(e => ids.has(e.id));
 }
@@ -568,9 +587,9 @@ const genres = names => uniq(names.filter(n => n && !/^anime$/i.test(n)).flatMap
 }));
 function numFilter(t) {
   t = t.replace(/\s+/g, '');
-  let m = /^(>=|<=|>|<|=)?(\d+)$/.exec(t);
+  let m = /^(>=|<=|>|<|=)?(\d+(?:\.\d+)?)$/.exec(t);
   if (m) { const n = +m[2]; return {'>':v => v > n, '<':v => v < n, '>=':v => v >= n, '<=':v => v <= n}[m[1]] || (v => v === n) }
-  m = /^(\d+)[-–](\d+)$/.exec(t);
+  m = /^(\d+(?:\.\d+)?)[-–](\d+(?:\.\d+)?)$/.exec(t);
   return m ? v => v >= +m[1] && v <= +m[2] : null;                         // half-typed filters change nothing
 }
 
@@ -580,7 +599,7 @@ function note(text, retry) {
 
 /* ---------- table ---------- */
 function fill(tr, e) {
-  const [cDl, cImg, cEn, cJa, cD0, cD1, cSn, cEp, cRt, cG, cSt, cDel] = tr.cells;
+  const [cDl, cImg, cEn, cJa, cSc, cD0, cD1, cSn, cEp, cRt, cG, cSt, cDr, cDel] = tr.cells;
   const on = mark(e), w = watching();
   tr.className = [on ? 'on' : '', w && !dl[e.id] ? 'nodl' : ''].join(' ').trim();
   cDl.querySelector('input').checked = on;
@@ -607,6 +626,7 @@ function fill(tr, e) {
     s.className = 'sub'; s.lang = 'ja'; s.textContent = e.ja; cJa.append(s);
   }
   const sub = (cell, text) => { const s = document.createElement('span'); s.className = 'sub'; s.textContent = text; cell.append(s) };
+  cSc.textContent = e.sc ? e.sc.toFixed(1) : ''; if (e.sc) sub(cSc, e.sf);
   cD0.textContent = showDate(e.d0) || e.yr || '';
   const nx = nextAt(e);
   if (nx) {
@@ -622,6 +642,11 @@ function fill(tr, e) {
   cEp.textContent = e.air && e.ea !== undefined ? (e.ep ? `${e.ea} of ${e.ep}` : `${e.ea} so far`) : e.ep || '';
   cRt.textContent = e.rt ? showTime(e.rt) : '';
   cG.textContent = (e.g || []).join(', ');
+  cDr.textContent = '';
+  if (e.ty === 'movie' && !dl[e.id] && e.da) {
+    cDr.textContent = e.dr ? showDate(e.dr) : 'No date listed';
+    if (e.dr) sub(cDr, (e.dr <= isoDay(Date.now()) ? 'Out now' : daysAway(e.dr)) + (e.dc ? ` (${countryName(e.dc)})` : ''));
+  }
   if (e.added) cSt.replaceChildren(ownControls(e)); else cSt.textContent = e.st;
 }
 // Entries added by hand or from Plex are not in the XML, so their status and type are edited here
@@ -639,7 +664,7 @@ function ownControls(e) {
   pick('Type', [...(cat(e) ? [] : [['', 'Unknown type']]), ...Object.entries(CATS)], cat(e), v => {
     e.ty = v === 'movie' || v === 'film' ? 'movie' : v ? 'show' : '';
     if (v === 'tv' || v === 'film') e.k = 'other'; else delete e.k;
-    for (const k of [...INFO, 'src', 'at', 'mt', 'tm']) delete e[k];         // look it up again as the new type
+    for (const k of [...INFO, 'src', 'at', 'mt', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa']) delete e[k];         // look it up again as the new type
     setTimeout(lookup);
   });
   return d;
@@ -678,8 +703,8 @@ function removeFromList(e, tr) {
 }
 function makeRow(e) {
   const tr = document.createElement('tr');
-  for (let i = 0; i < 12; i++) tr.insertCell();
-  tr.cells[0].className = 'dl'; tr.cells[4].className = tr.cells[5].className = 'date';
+  for (let i = 0; i < 14; i++) tr.insertCell();
+  tr.cells[0].className = 'dl'; tr.cells[5].className = tr.cells[6].className = 'date';
   const lab = document.createElement('label'), box = document.createElement('input');
   box.type = 'checkbox'; lab.append(box); tr.cells[0].append(lab);
   box.addEventListener('change', () => {
@@ -691,6 +716,7 @@ function makeRow(e) {
     dl = read(K.dl, dl);                       // pick up ticks made in another tab
     if (box.checked) dl[e.id] = 1; else delete dl[e.id];
     write(K.dl, dl);
+    fill(tr, e); if (!box.checked) extras();
     if (box.checked && closeFinished()) drawRequests();
     tr.className = box.checked ? 'on' : '';    // row stays put, so a mis-click is easy to undo
     count();
@@ -698,7 +724,7 @@ function makeRow(e) {
   const del = document.createElement('button');
   del.className = 'del';
   del.onclick = () => watching() ? removeFromList(e, tr) : deleteEntry(e, tr);
-  tr.cells[11].append(del);
+  tr.cells[13].append(del);
   fill(tr, e);
   return tr;
 }
@@ -706,12 +732,15 @@ const sortVal = {
   dl:e => mark(e) ? 0 : 1, img:e => e.img ? 0 : 1, en:enName, ja:jaName,
   d0:e => e.d0 || (e.yr ? String(e.yr) : ''), d1:e => nextAt(e) ? new Date(e.nx).toISOString() : lastDate(e),
   sn:e => e.sn, ep:e => e.ep || e.ea, rt:e => e.rt, g:e => (e.g || []).join(', '),
-  st:e => { const i = STATUSES.indexOf(e.st); return i < 0 ? 9 : i }
+  st:e => { const i = STATUSES.indexOf(e.st); return i < 0 ? 9 : i },
+  sc:e => e.sc,
+  dr:e => dl[e.id] ? '' : e.dr || ''
 };
 // columns each tab leaves out; their filters and sorting are ignored there
-const HIDE = {'':['d1','sn','ep','rt'], show:['rt'], movie:['d1','sn','ep'], tv:['ja','rt'], film:['ja','d1','sn','ep']};
+const HIDE = {'':['d1','sn','ep','rt','dr'], show:['rt','dr'], movie:['d1','sn','ep'], tv:['ja','rt','dr'], film:['ja','d1','sn','ep']};
 const hiddenOn = (page, tab) => page === 'watch' ? [...HIDE[tab].filter(k => k !== 'rt'), 'st'] : HIDE[tab];
-const hid = k => hiddenOn(views.page, ui.tab).includes(k);
+const hasDigital = () => !!tmdbKey || list.some(e => e.da);          // the digital release column needs TMDB
+const hid = k => hiddenOn(views.page, ui.tab).includes(k) || k === 'dr' && !hasDigital() || k === 'sc' && !prio();
 document.head.append(Object.assign(document.createElement('style'), {textContent:['downloads','watch'].flatMap(p => Object.keys(HIDE).flatMap(t =>
   hiddenOn(p, t).map(k => `table[data-page=${p}][data-tab="${t}"] tr>:nth-child(${FILTERS.indexOf(k) + 1}){display:none}`))).join('')}));
 const inTab = e => !ui.tab || cat(e) === ui.tab;
@@ -719,15 +748,16 @@ const NOGENRE = 'No genre listed';
 function matches(e) {
   const f = k => hid(k) ? '' : (ui.f[k] || '').trim(), picked = ui.f.g;
   if (!inTab(e)) return false;
-  for (const k of ['sn','ep','rt']) { const t = numFilter(f(k)); if (t && !(sortVal[k](e) && t(sortVal[k](e)))) return false }
-  return (!f('dl') || (f('dl') === '1') === mark(e))
+  for (const k of ['sn','ep','rt','sc']) { const t = numFilter(f(k)); if (t && !(sortVal[k](e) && t(sortVal[k](e)))) return false }
+  return (!f('dl') || prio() || (f('dl') === '1') === mark(e))
     && (!f('img') || (f('img') === '1') === !!e.img)
     && (!f('en') || fold(enName(e)).includes(fold(f('en'))))
     && (!f('ja') || fold([jaName(e), e.ja].join(' ')).includes(fold(f('ja'))))
     && (!f('d0') || fold(`${sortVal.d0(e)} ${showDate(e.d0)}`).includes(fold(f('d0'))))
     && (!f('d1') || (f('d1') === 'next' ? !!nextAt(e) : f('d1') === 'air' ? e.air === 1 : !e.air && !!e.d1))
     && (!picked || (e.g?.length ? e.g : [NOGENRE]).some(g => picked.includes(g)))
-    && (!f('st') || e.st === f('st'));
+    && (!f('st') || e.st === f('st'))
+    && (!f('dr') || !dl[e.id] && !!e.da && (f('dr') === 'none' ? !e.dr : !!e.dr && (e.dr <= isoDay(Date.now())) === (f('dr') === 'out')));
 }
 // The genre filter: '' shows everything, otherwise a list of the ticked genres (an empty list shows nothing)
 let genreList = [];
@@ -791,12 +821,14 @@ function render() {
     return count();
   }
   const w = watching(), rows = base(), has = rows.length > 0;
-  $('empty').hidden = w || has; $('wrap').hidden = !w && !has; $('actions').hidden = !w && !has;
+  const pr = prio(), any = w || list.length > 0;
+  $('empty').hidden = any; $('wrap').hidden = !any; $('actions').hidden = !any;
   document.querySelector('#wrap table').hidden = $('tabs').hidden = !has;
+  $('prio').hidden = w || !list.length; $('prio').setAttribute('aria-pressed', pr); $('f-dl').disabled = pr;
   $('load').hidden = $('plex').hidden = $('tmdb').hidden = w; $('wrow').hidden = !w; $('add').hidden = w && !curList();
   $('h1').textContent = w ? 'Watch' : 'Downloads';
   for (const b of $('pages').children) b.setAttribute('aria-pressed', b.dataset.p === views.page);
-  document.querySelector('table').dataset.page = views.page;
+  document.querySelector('table').dataset.page = views.page; document.querySelector('table').toggleAttribute('data-nodr', !hasDigital()); document.querySelector('table').toggleAttribute('data-prio', pr);
   drawLists(); $('wspin').hidden = !has;
   $('heads').querySelector('[data-k=dl] button').textContent = w ? 'Watched' : 'Downloaded';
   $('f-dl').setAttribute('aria-label', w ? 'Filter by watched' : 'Filter by downloaded');
@@ -811,8 +843,8 @@ function render() {
     if (!tr) rowOf.set(e.id, tr = makeRow(e)); else fill(tr, e);
     return tr;
   }));
-  $('none').hidden = w ? shown > 0 : !has || shown > 0;
-  $('none').textContent = has && ui.f.g && !ui.f.g.length ? 'No genres are ticked. Pick one or more in the Genre box.' : has ? 'Nothing to show here. Try another tab or clear the filters.' : curList() ? 'This watchlist is empty. Use “Add title” to put something on it.'
+  $('none').hidden = shown > 0;
+  $('none').textContent = has && ui.f.g && !ui.f.g.length ? 'No genres are ticked. Pick one or more in the Genre box.' : has ? 'Nothing to show here. Try another tab or clear the filters.' : pr ? 'Everything in your list is downloaded.' : curList() ? 'This watchlist is empty. Use “Add title” to put something on it.'
     : (allProfiles().length > 1 ? `${curProfile().name} has no watchlists yet.` : 'You have no watchlists yet.') + ' Use “New watchlist” to make one.';
   const active = FILTERS.filter(f => ui.f[f] && !hid(f)).length;
   $('clear').hidden = !has || !active; $('fopen').textContent = 'Sort and filter' + (active ? ` (${active})` : '');
@@ -838,6 +870,7 @@ function count() {
   if (!all.length) return void ($('count').textContent = '');
   const tab = all.filter(inTab), n = tab.filter(e => dl[e.id]).length;
   if (watching()) $('count').textContent = `${tab.length} title${tab.length === 1 ? '' : 's'}` + (n < tab.length ? `, ${tab.length - n} not downloaded (in italics)` : '') + (shown < tab.length ? `, showing ${shown}` : '');
+  else if (prio()) $('count').textContent = `${tab.length} ${{show:'anime shows ', movie:'anime movies ', tv:'TV shows ', film:'movies '}[ui.tab] || ''}not downloaded` + (shown < tab.length ? `, showing ${shown}` : '');
   else $('count').textContent = `${n} of ${tab.length} ${{show:'anime shows ', movie:'anime movies ', tv:'TV shows ', film:'movies '}[ui.tab] || ''}downloaded` + (shown < tab.length ? `, showing ${shown}` : '');
   for (const b of $('tabs').children) {
     b.setAttribute('aria-pressed', b.dataset.t === ui.tab);
@@ -864,7 +897,8 @@ $('tform').addEventListener('submit', async ev => {
     let n = 0;
     for (const e of list) if (unmatched(e) || e.k && hasGaps(e) && e.at) { e.at = 0; n++ }
     $('tmsgk').textContent = n ? `Connected. Checking ${n} title${n > 1 ? 's' : ''} with missing details.` : 'Connected. Nothing is missing right now.';
-    if (n) lookup();
+    render(); for (const e of list) if (!e.sc) delete e.sa;                 // TMDB may have the ratings the others lacked
+    if (n) lookup(); else extras();
   } catch (err) { $('tmsgk').textContent = /401/.test(err.message) ? 'TMDB did not accept that key. Check that you copied all of it.' : 'TMDB could not be reached. Check your connection and try again.' }
   $('tsave').disabled = false;
 });
@@ -1034,7 +1068,7 @@ async function runSync() {
       };
       try {
         if (!sendT) done('titles', rt.sha);
-        else if (!looking || setChanged || older || Date.now() - lastTitles > 120e3) {
+        else if (!looking && !dating || setChanged || older || Date.now() - lastTitles > 120e3) {
           done('titles', await pushFile(FILES.list, sentT, rt?.sha)); lastTitles = Date.now();
           const d = read(K.drop, {}); for (const i in dropped) delete d[i]; write(K.drop, d);
         } else cloudSoon(60e3);
@@ -1276,8 +1310,13 @@ async function shareLibrary() {
 const syncFilters = () => { genreOptions(); for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '' };
 $('pages').addEventListener('click', ev => {
   const p = ev.target.closest('button')?.dataset.p; if (!p || p === views.page) return;
-  views.page = p; ui = views[p]; write(K.ui, views); hideToast(); syncFilters(); render(); toTop();
+  views.page = p; ui = view(); write(K.ui, views); hideToast(); syncFilters(); render(); toTop();
 });
+$('prio').onclick = () => {
+  const tab = ui.tab;
+  views.prioOn = !views.prioOn; ui = view(); ui.tab = tab;                  // stay on the same type of title
+  write(K.ui, views); hideToast(); syncFilters(); render(); toTop(); extras();
+};
 function drawLists() {
   const cur = curList();
   $('prof').replaceChildren(...allProfiles().map(p => new Option(p.name, p.id))); $('prof').value = curProfile().id;
@@ -1435,7 +1474,7 @@ $('tabs').addEventListener('click', ev => {
 $('heads').addEventListener('click', ev => {
   if (!ev.target.closest('button')) return;
   const k = ev.target.closest('th').dataset.k;
-  if (ui.key === k || hid(ui.key) && k === 'en') { ui.key = k; ui.dir *= -1 } else { ui.key = k; ui.dir = 1 }
+  if (ui.key === k || hid(ui.key) && k === 'en') { ui.key = k; ui.dir *= -1 } else { ui.key = k; ui.dir = k === 'sc' ? -1 : 1 }
   write(K.ui, views); render();
 });
 for (const f of FILTERS) $('f-'+f).addEventListener('input', () => {
@@ -1547,7 +1586,7 @@ async function openFile(file) {
       });
       list = fresh.map(e => {
         const o = old.get(e.id);
-        return o ? {...Object.fromEntries([...INFO, 'at', 'v', 'tm'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
+        return o ? {...Object.fromEntries([...INFO, 'at', 'v', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
           ...(o.mt === 2 ? {k:o.k, ty:o.ty, src:o.src, en:o.en, ro:o.ro, ja:o.ja, img:o.img} : {})} : e;
       }).concat(mine);
     }
@@ -1707,12 +1746,108 @@ async function tmdbInfo(ty, id, mine) {
 }
 const hasGaps = e => !e.img || !e.g || !e.d0 || !e.rt && e.air !== 2;
 const wantsTmdb = e => unmatched(e) || e.tm || !!e.k && (hasGaps(e) || needsLookup(e));
+async function tmdbHit(e, name, mine) {          // the TMDB title that is clearly the same as entry e
+  const mineNames = uniq([e.title, e.en, e.ro, e.ja].map(t => norm(bare(t || ''))));
+  return (await findTmdb(e.ty === 'movie' ? 'movie' : 'show', bare(name), mine)).find(m => (e.k || m.drawn) && yearOK(e.yr, m.startDate.year) && m.names.some(n => mineNames.includes(norm(bare(n)))));
+}
+/* Digital release dates, for movies that are not downloaded.   dr the date, dc its country when it is not yours, da when it was looked up, tid TMDB id */
+const REGION = (() => { try { return new Intl.Locale(navigator.language).region || 'US' } catch { return 'US' } })();
+const countryName = c => { try { return new Intl.DisplayNames(undefined, {type:'region'}).of(c) } catch { return c } };
+function daysAway(day) {
+  const [y, m, d] = day.split('-').map(Number), now = new Date(), n = Math.round((new Date(y, m - 1, d) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  return n === 1 ? 'Tomorrow' : `In ${n} days`;
+}
+function wantsDigital(e) {
+  if (e.ty !== 'movie' || dl[e.id] || needsLookup(e)) return false;
+  if (!e.da) return true;
+  const days = (Date.now() - e.da) / 864e5, today = isoDay(Date.now());
+  if (e.dr) return e.dr > today ? days > 2 : e.dc ? days > 14 : false;     // coming dates can move; past ones are settled
+  return days > (new Date().getFullYear() - (e.yr || 0) > 2 ? 60 : 3);     // nothing listed yet: recent movies are checked often
+}
+/* Ratings out of 10, from the source each title came from: AniList for anime, TVmaze for TV shows, TMDB for movies and as the backup.
+   Looked up for titles that are not downloaded, while Prioritize downloads is on.   sc the rating, sf its source, sa when it was looked up */
+async function extras() { await digitalDates(); await ratings() }
+function wantsRating(e) {
+  if (dl[e.id] || needsLookup(e)) return false;
+  return !e.sa || (Date.now() - e.sa) / 864e5 > (e.air || new Date().getFullYear() - (e.yr || 0) < 2 ? 7 : 60);
+}
+async function ratings() {
+  if (!prio() || dating || looking) return;
+  const todo = list.filter(wantsRating);
+  if (!todo.length) return;
+  dating = true;
+  const set = (e, n, from) => {
+    delete e.sc; delete e.sf;
+    if (n > 0) { e.sc = Math.round(n * 10) / 10; e.sf = from }
+    e.sa = Date.now();
+    const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+  };
+  const go = () => prio() && !looking;                                     // a lookup starts this again when it ends
+  let misses = 0, n = 0;
+  try {
+    const anime = todo.filter(e => !e.k && (e.al || e.mal)), byAl = anime.filter(e => e.al), byMal = anime.filter(e => !e.al);
+    for (const [group, key, arg] of [[byAl, 'al', 'id_in'], [byMal, 'mal', 'idMal_in']]) for (let i = 0; i < group.length && go() && misses < 3; i += 50) {
+      const part = group.slice(i, i + 50);
+      try {
+        const got = new Map((await anilist(`query($al:[Int]){Page(perPage:50){media(${arg}:$al,type:ANIME){id idMal averageScore meanScore}}}`, {al:part.map(e => e[key])})).map(m => [key === 'al' ? m.id : m.idMal, m]));
+        for (const e of part) { const m = got.get(e[key]); set(e, (m?.averageScore || m?.meanScore || 0) / 10, 'AniList'); n++ }
+        misses = 0;
+      } catch { misses++ }
+      await sleep(GAP.anilist);
+    }
+    misses = 0;
+    for (const e of todo.filter(e => !anime.includes(e))) {
+      if (!go() || misses >= 3) break;
+      if (!wantsRating(e) || !list.includes(e)) continue;
+      try {
+        let score = 0, from = '';
+        if (e.k && e.ty !== 'movie' && e.src) { score = (await request('https://api.tvmaze.com/shows/' + e.src, {}))?.rating?.average || 0; from = 'TVmaze'; await sleep(GAP.other) }
+        if (!score && tmdbKey) {
+          const id = e.tm || e.tid || (await tmdbHit(e, enName(e)))?.tm;
+          const x = id && await tmdb(`${e.ty === 'movie' ? 'movie' : 'tv'}/${id}`, {});
+          if (x && x.vote_count >= 5) { score = x.vote_average; from = 'TMDB' }                 // a handful of votes says little
+          if (id && !e.tm) e.tid = id;
+          await sleep(GAP.tmdb);
+        }
+        set(e, score, from); n++; misses = 0;
+        if (n % 20 === 0) write(K.list, list);
+      } catch (err) { misses++; if (/401/.test(err.message)) break }
+    }
+  } finally { dating = false }
+  if (n) { write(K.list, list); render() }
+}
+async function digitalDates() {
+  if (!tmdbKey || dating || looking) return;
+  const todo = list.filter(wantsDigital);
+  if (!todo.length) return;
+  dating = true;
+  let misses = 0, n = 0;
+  try {
+    for (const e of todo) {
+      if (looking || !tmdbKey) break;                                      // a lookup starts this again when it ends
+      if (!wantsDigital(e) || !list.includes(e)) continue;
+      try {
+        const id = e.tm || e.tid || (await tmdbHit(e, enName(e)))?.tm;
+        const found = id ? (await tmdb(`movie/${id}/release_dates`, {}))?.results || [] : [];
+        const digital = found.map(c => ({c:c.iso_3166_1, d:(c.release_dates || []).filter(x => x.type === 4 && x.release_date).map(x => x.release_date.slice(0, 10)).sort()[0]})).filter(x => x.d);
+        const best = digital.find(x => x.c === REGION) || digital.sort((a, b) => a.d < b.d ? -1 : 1)[0];
+        for (const k of ['dr', 'dc']) delete e[k];
+        if (id && !e.tm) e.tid = id;
+        if (best) { e.dr = best.d; if (best.c !== REGION) e.dc = best.c }
+        e.da = Date.now(); misses = 0;
+        const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+      } catch (err) { if (/401/.test(err.message) || ++misses >= 3) break }
+      if (++n % 20 === 0) write(K.list, list);
+      await sleep(GAP.tmdb);
+    }
+  } finally { dating = false }
+  if (n) { write(K.list, list); render() }
+}
 async function fillFromTmdb(e, mine) {
   const main = unmatched(e) || e.tm || needsLookup(e);         // nothing else had it, so take everything from TMDB
   let id = e.tm;
   if (!id) {
-    const mineNames = uniq([e.title, e.en, e.ro].map(t => norm(bare(t || ''))));
-    const hit = (await findTmdb(e.ty === 'movie' ? 'movie' : 'show', bare(e.title), mine)).find(m => (e.k || m.drawn) && yearOK(e.yr, m.startDate.year) && m.names.some(n => mineNames.includes(norm(bare(n)))));
+    const hit = await tmdbHit(e, e.title, mine);
     if (!hit) return false;
     id = hit.tm;
     if (main && !e.k) { e.en ||= hit.title.english; e.ja ||= hit.title.native || '' }
@@ -1734,7 +1869,7 @@ function stale(e) {                                         // things that chang
   return e.air ? age > 72 * HOUR : !e.k && e.ty === 'show' && age > 720 * HOUR;
 }
 const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 2 || stale(e);
-const lookup = () => { looking++; return runLookup().finally(() => looking--) };
+const lookup = () => { looking++; return runLookup().finally(() => { looking--; extras() }) };
 async function runLookup() {
   const mine = ++run, todo = list.filter(needsLookup);
   if (!todo.length) {                                        // nothing left; clear the message of any lookup this one replaced
@@ -2039,7 +2174,7 @@ function openMatch(e) {
 }
 function useMatch(e, m) {
   const before = structuredClone(e), was = enName(e), t = m.title;
-  for (const k of [...INFO, 'src', 'at', 'v', 'k', 'tm']) delete e[k];
+  for (const k of [...INFO, 'src', 'at', 'v', 'k', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa']) delete e[k];
   Object.assign(e, {mt:2, done:1, en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', yr:m.startDate?.year || 0});
   if (m.tm) { e.tm = m.tm; e.ty = m.ty; if (m.other) e.k = 'other' }
   else if (m.other) { e.k = 'other'; e.ty = m.other; if (m.src) e.src = m.src }
