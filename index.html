@@ -100,6 +100,11 @@ table[data-page=watch] .c-del{width:166px}
 #rform{display:grid;gap:14px;padding:20px}#rform h2,#rform p{margin:0}#rform h2{font-size:20px}
 #rform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 #rform div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}#rform .say{font-size:15px;font-weight:600}#rform .say:empty{display:none}#rform .fine{color:var(--dim);font-size:13px}
+#qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 20px 10px;background:var(--bar)}#qbar .btn{min-height:36px;font-size:15px}
+#qbody{flex:1;overflow:auto;padding:4px 20px 20px}#qbody h3{margin:16px 0 2px;font-size:17px}#qbody p{margin:0 0 8px;color:var(--dim);font-size:15px}
+#qbody ul{list-style:none;margin:8px 0 0;padding:0}#qbody li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#qbody .pic{flex:none;width:42px;height:60px}#qbody .names{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+.duo{display:flex;flex-wrap:wrap;gap:8px}.duo .btn{min-height:38px;font-size:15px}
 #tdlg{height:fit-content;width:min(520px,calc(100vw - 24px))}
 #tform{display:grid;gap:14px;padding:20px}
 #tform h2,#tform p,#tform ol{margin:0}#tform h2{font-size:20px}#tform ol{padding-left:22px;display:grid;gap:4px}
@@ -215,7 +220,7 @@ header{position:relative;padding:10px 14px;gap:8px 12px}
 #more{display:block}#more.bad{border-color:light-dark(#a3231b,#ff9c92);color:light-dark(#a3231b,#ff9c92)}
 #extra{display:none;position:absolute;z-index:5;right:14px;top:112px;width:min(280px,calc(100vw - 28px));padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);box-shadow:0 8px 28px #0005}
 header.menu #extra{display:grid;gap:8px}#extra .actions:not([hidden]){display:grid}#extra .btn{min-height:46px;text-align:left}
-#wrow{flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 8px}#wprof{border:0;padding:0}#wprof label{flex:1;display:flex;align-items:center;gap:8px}#wprof select{flex:1;max-width:none;min-height:42px}#wprof .btn{min-height:42px}
+#qbar{padding:0 14px 8px}#wrow{flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 8px}#wprof{border:0;padding:0}#wprof label{flex:1;display:flex;align-items:center;gap:8px}#wprof select{flex:1;max-width:none;min-height:42px}#wprof .btn{min-height:42px}
 #wbar{flex:none;gap:8px}#wlists{display:flex;gap:8px;flex:0 0 100%;overflow-x:auto;padding:2px}#wlists:empty{display:none}#wlists button{flex:none;min-height:42px;border-radius:21px}
 #wbar{gap:8px 6px}#wmanage{gap:6px}#wbar .btn{min-height:42px;padding:0 9px;font-size:14px}#wmanage{margin:0}.lg{display:none}
 #tabrow{position:sticky;top:0;z-index:3;flex-wrap:wrap;gap:8px;padding:0 14px 8px;border-bottom:1px solid var(--line)}
@@ -268,7 +273,7 @@ tbody td:nth-child(14){order:1;margin:5px 0 0 auto}.del,.match{min-height:42px}
 table[data-page=watch] tbody td:nth-child(11){flex:1 1 90px}
 @media(min-width:600px){#pages{flex:0 0 auto}#extra{top:58px}#tabrow{flex-wrap:nowrap}#tabs{flex:1 1 auto}#count,#prog{flex:1 1 0}#count{order:0}.hr{order:5}}
 /* windows that need the room fill the screen */
-#dlg,#pdlg,#sdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+#dlg,#pdlg,#sdlg,#qdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
 #toast{bottom:max(16px,env(safe-area-inset-bottom));width:calc(100vw - 24px);justify-content:space-between}
 }
 </style>
@@ -301,6 +306,7 @@ table[data-page=watch] tbody td:nth-child(11){flex:1 1 90px}
   <button class="btn" id="wspin">Spin a wheel</button>
   <div id="wmanage"><button class="btn" id="wren">Edit</button><button class="btn" id="wdel">Delete <span class="lg">watch</span>list</button></div>
 </div></div>
+<div id="qbar" hidden><span id="qsay"></span><button class="btn" id="qopen">Review</button></div>
 <div id="tabrow"><nav id="tabs" aria-label="Type" hidden>
   <button data-t="">All<span></span></button>
   <button data-t="show">Anime shows<span></span></button>
@@ -387,6 +393,11 @@ table[data-page=watch] tbody td:nth-child(11){flex:1 1 90px}
     <div><button type="button" class="btn" id="rclose">Close</button><button class="btn main" id="rgo">Save</button></div>
     <p class="fine">These are kept in your private repository, so your other devices get them too.</p>
   </form>
+</dialog>
+
+<dialog id="qdlg" aria-labelledby="qh">
+  <div class="dtop" style="padding-bottom:4px"><div><h2 id="qh">Plex updates</h2><button class="btn" id="qclose">Close</button></div></div>
+  <div id="qbody"></div>
 </dialog>
 
 <dialog id="tdlg" aria-labelledby="th">
@@ -481,12 +492,12 @@ const $ = id => document.getElementById(id);
 const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
 const FILTERS = ['dl','img','en','ja','sc','d0','d1','sn','ep','rt','g','st','dr'];
-const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', reqs:'animeTracker.requests', rops:'animeTracker.requestChanges', rname:'animeTracker.requestName', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped'};
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', reqs:'animeTracker.requests', rops:'animeTracker.requestChanges', rname:'animeTracker.requestName', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', links:'animeTracker.plexLinks', nas:'animeTracker.plexNas'};
 let storageOK = true;
 let looking = 0, dating = false;
 let cloud = null, applying = false, cloudTimer = 0, cloudDue = Infinity;      // cloud = {token, repo} once connected
 function cloudChanged(k) {
-  if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch, K.profiles].includes(k)) return;
+  if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch, K.profiles, K.links].includes(k)) return;
   cloudSoon(k === K.list && (looking || dating) ? 60e3 : 4e3);                           // details still loading can wait
 }
 function cloudSoon(ms) {
@@ -811,7 +822,7 @@ addEventListener('scroll', placeGenres, {passive:true});
 addEventListener('resize', placeGenres);
 let shown = 0;
 function render() {
-  closeFinished();
+  closeFinished(); drawPlexBar();
   const r = requesting(); $('requested').hidden = !r; drawRequests();
   $('tabrow').hidden = r;
   if (r) {
@@ -910,7 +921,7 @@ $('tform').addEventListener('submit', async ev => {
 // FORMAT goes up whenever the cloud copy starts holding something older versions of this app would drop. A device that finds a
 // higher number than its own stops and asks to be updated. Versions from before this check look for `data`, which format 2 on
 // calls `body`, so they stop too ("could not be read, so nothing was changed").
-const FORMAT = 2;
+const FORMAT = 3;                                // 3: links between entries and Plex titles
 const FILES = {list:'titles.json.gz', marks:'marks.json.gz'};
 const b64 = buf => { let t = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 32768) t += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(t) };
 const unb64 = t => Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0));
@@ -949,11 +960,13 @@ function hash(t) {
 }
 const EDITED = ['st','ty','k'];                               // the parts of an entry a person can change by hand
 const digest = e => [hash(canon(e)), ...EDITED.map(k => e[k] ?? '')];
-// ticks and watchlists as one flat table:  d ticked, g deleted, p profile name, q which profile a list is in, w list name, i on list, s watched, h on wheel
+// ticks and watchlists as one flat table:  d ticked, g deleted, p profile name, q which profile a list is in, l Plex title an entry goes with, n Plex title turned down for an entry, w list name, i on list, s watched, h on wheel
 function flatMarks() {
   const o = {};
   for (const i in dl) o['d|' + i] = '1';
   for (const i in gone) o['g|' + i] = '1';
+  for (const i in links.on) o['l|' + i] = links.on[i];
+  for (const i in links.no) o['n|' + i] = links.no[i];
   for (const p of profiles) o['p|' + p.id] = p.name;
   for (const l of lists) {
     o['w|' + l.id] = l.name; o['q|' + l.id] = profileOf(l);
@@ -964,13 +977,14 @@ function flatMarks() {
   return o;
 }
 function unflatMarks(o) {
-  const out = {dl:{}, gone:{}, lists:new Map(), profiles:[]};
+  const out = {dl:{}, gone:{}, lists:new Map(), profiles:[], links:{on:{}, no:{}}};
   for (const k in o) if (k.startsWith('p|')) out.profiles.push({id:k.slice(2), name:o[k]});
   out.profiles.sort((a, b) => (b.id === 'main') - (a.id === 'main') || (a.id < b.id ? -1 : 1));
   for (const k in o) if (k.startsWith('w|')) out.lists.set(k.slice(2), {id:k.slice(2), name:o[k], p:o['q|' + k.slice(2)], items:[], seen:{}, wheel:[]});
   for (const k in o) {
     const t = k[0], rest = k.slice(2);
     if (t === 'd') out.dl[rest] = 1; else if (t === 'g') out.gone[rest] = 1;
+    else if (t === 'l') out.links.on[rest] = o[k]; else if (t === 'n') out.links.no[rest] = o[k];
     else if (!'wpq'.includes(t)) {
       const at = rest.indexOf('|'), l = out.lists.get(rest.slice(0, at)), id = rest.slice(at + 1);
       if (l) t === 'i' ? l.items.push(id) : t === 's' ? l.seen[id] = 1 : l.wheel.push(id);
@@ -1012,8 +1026,8 @@ function applyMerged(titles, marks) {
   }
   list = [...list.filter(e => titles.has(e.id)), ...[...titles].filter(([i]) => !known.has(i)).map(([, e]) => ({...e}))];
   for (const i of rowOf.keys()) if (!titles.has(i)) rowOf.delete(i);
-  const m = unflatMarks(marks); dl = m.dl; gone = m.gone; lists = m.lists; profiles = m.profiles;
-  applying = true; write(K.list, list); write(K.dl, dl); write(K.gone, gone); write(K.watch, lists); write(K.profiles, profiles); applying = false;
+  const m = unflatMarks(marks); dl = m.dl; gone = m.gone; lists = m.lists; profiles = m.profiles; links = m.links;
+  applying = true; write(K.list, list); write(K.dl, dl); write(K.gone, gone); write(K.watch, lists); write(K.profiles, profiles); write(K.links, links); applying = false;
   render();
   if (!looking && list.some(needsLookup)) lookup();
 }
@@ -1029,7 +1043,7 @@ function cloudSay(state = cloudState, why = '') {
   $('csetup').hidden = !!cloud && state !== 'bad'; $('csetup').style.display = $('csetup').hidden ? 'none' : 'grid';
   $('cgo').hidden = $('csetup').hidden; $('coff').hidden = $('cnow').hidden = !cloud;
   if (cloud && $('cdlg').open) $('csay').textContent = why || {busy:'Syncing…', off:'GitHub could not be reached. Changes are kept here and saved when you are back online.'}[state]
-    || (cloudAt ? `Connected to ${cloud.repo}. Last synced at ${new Date(cloudAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}.` : '');
+    || (cloudAt ? `Connected to ${cloud.repo}. Last synced at ${new Date(cloudAt).toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}.` + (nas.at ? ` Plex list from your NAS: ${nas.items.length} titles, sent ${new Date(nas.at).toLocaleString([], {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}.` : '') : '');
 }
 function syncNow() {
   if (!cloud) return Promise.resolve();
@@ -1080,6 +1094,8 @@ async function runSync() {
       }
       await syncRequests();
       if (cloud !== c) return;
+      await pullPlex();
+      if (cloud !== c) return;
       cloudAt = Date.now();
       return cloudSay('ok');
     }
@@ -1102,6 +1118,7 @@ $('cupd').onclick = async () => {                               // fetch the pag
   location.reload();
 };
 $('coff').onclick = () => {
+  nas = {sha:'', at:0, items:[], old:[]}; plexAsk = {check:[], removed:[]}; plexSeen = ''; try { localStorage.removeItem(K.nas) } catch {}
   reqs = {items:[], relay:null, old:[]}; rops = []; for (const k of [K.reqs, K.rops]) try { localStorage.removeItem(k) } catch {}
   cloud = null; clearTimeout(cloudTimer); cloudDue = Infinity;
   try { localStorage.removeItem(K.cloud); localStorage.removeItem(K.cbase); localStorage.removeItem(K.drop) } catch {}
@@ -1486,6 +1503,7 @@ $('clear').addEventListener('click', () => {
 });
 addEventListener('storage', ev => {
   if (ev.key === K.watch) { lists = read(K.watch, []); render() }
+  if (ev.key === K.links) links = {on:{}, no:{}, ...read(K.links, {})};
   if (ev.key === K.profiles) { profiles = read(K.profiles, []); render() }
   if (ev.key === K.list && !looking) { list = read(K.list, []); rowOf = new Map(); render() }
   if (ev.key === K.reqs || ev.key === K.rops) { reqs = {items:[], relay:null, old:[], ...read(K.reqs, {})}; rops = read(K.rops, []); render() }
@@ -1563,7 +1581,7 @@ async function openFile(file) {
       const b = JSON.parse(text);
       if (b.app !== 'anime-tracker' || !Array.isArray(b.list)) throw Error('That is not a backup from this app, so nothing was loaded.');
       if (list.length && !confirm('Replace your current downloads, ticks and watchlists with this backup?')) return;
-      list = b.list; dl = b.downloaded || {}; gone = b.deleted || {}; lists = Array.isArray(b.watchlists) ? b.watchlists : lists;
+      list = b.list; dl = b.downloaded || {}; gone = b.deleted || {}; links = {on:{}, no:{}, ...b.plexLinks}; write(K.links, links); lists = Array.isArray(b.watchlists) ? b.watchlists : lists;
       if (Array.isArray(b.profiles) && b.profiles.length) { profiles = b.profiles; saveProfiles() }
       write(K.gone, gone);
       write(K.dl, dl);
@@ -1581,6 +1599,7 @@ async function openFile(file) {
         e.added = 1;                                               // also what is on a watchlist but no longer in the XML
         if (!e.mal || !mals.has(e.mal)) return true;
         for (const l of lists) { l.items = l.items.map(i => i === e.id ? 'm' + e.mal : i); if (l.seen?.[e.id]) l.seen['m' + e.mal] = 1; l.wheel = l.wheel?.map(i => i === e.id ? 'm' + e.mal : i) }
+        if (links.on[e.id]) { links.on['m' + e.mal] ||= links.on[e.id]; delete links.on[e.id]; write(K.links, links) }
         if (dl[e.id]) { dl['m' + e.mal] = 1; delete dl[e.id]; write(K.dl, dl) }
         return false;                                              // same anime is in the XML under its own number
       });
@@ -1605,7 +1624,7 @@ addEventListener('drop', ev => { ev.preventDefault(); document.body.classList.re
   const fs = [...ev.dataTransfer.files]; fs.length > 1 ? openPlex(fs) : openFile(fs[0]) });
 $('backup').onclick = () => {
   const a = document.createElement('a'), d = new Date();
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists, profiles})], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists, profiles, plexLinks:links})], {type:'application/json'}));
   a.download = `anime-tracker-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
@@ -1869,7 +1888,7 @@ function stale(e) {                                         // things that chang
   return e.air ? age > 72 * HOUR : !e.k && e.ty === 'show' && age > 720 * HOUR;
 }
 const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 2 || stale(e);
-const lookup = () => { looking++; return runLookup().finally(() => { looking--; extras() }) };
+const lookup = () => { looking++; return runLookup().finally(() => { looking--; lookedOnce = true; followPlex(); extras() }) };
 async function runLookup() {
   const mine = ++run, todo = list.filter(needsLookup);
   if (!todo.length) {                                        // nothing left; clear the message of any lookup this one replaced
@@ -2059,7 +2078,7 @@ const plexName = x => x.names[0] + (x.yr && !x.names[0].endsWith(`(${x.yr})`) ? 
 function plexRow({e, x, why}, on) {
   const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input');
   const pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div');
-  box.type = 'checkbox'; box.checked = on; box.dataset.id = e.id;
+  box.type = 'checkbox'; box.checked = on; box.dataset.id = e.id; box.with = x;
   pic.className = 'pic'; if (e.img) { pic.loading = 'lazy'; pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
   names.className = 'names'; names.textContent = enName(e) + (e.yr ? ` (${e.yr})` : '');
   for (const t of [`Plex: ${plexName(x)}${x.seasons ? `, ${x.seasons} season${x.seasons > 1 ? 's' : ''}` : ''}`, why]) if (t) {
@@ -2068,6 +2087,139 @@ function plexRow({e, x, why}, on) {
   lab.append(box, pic, names); li.append(lab);
   return li;
 }
+function comparePlex(items) {
+  // regular shows and movies already in the list
+  const have = new Map(), known = [], left = [];
+  for (const e of list) if (e.k) for (const t of uniq([norm(e.title), norm(e.en)])) { const k = e.ty + '|' + t; have.set(k, [...(have.get(k) || []), e]) }
+  for (const x of items) {
+    const e = x.names.flatMap(n => have.get(x.ty + '|' + norm(n)) || []).find(e => yearOK(e.yr, x.yr));
+    if (e) { known.push({e, x}); for (const k of ['d0','rt','g']) if (!e[k] && x[k]?.length !== 0 && x[k]) e[k] = x[k] } else left.push(x);
+  }
+  const m = matchPlex(left);
+  m.sure.push(...known);
+  return m;
+}
+function entryFromPlex(x, anime) {
+  const title = x.names[0].replace(/\s*\((19|20)\d\d\)$/, '');
+  return {id:otherId(x.ty, title, x.yr), mal:0, title, en:anime ? '' : title, ro:'', ja:x.names[1] && x.names[1] !== title ? x.names[1] : '', img:'',
+    st:x.st, ty:x.ty, yr:x.yr || 0, added:1, ...(x.d0 ? {d0:x.d0} : {}), ...(x.rt ? {rt:x.rt} : {}), ...(x.g?.length ? {g:x.g} : {}), ...(anime ? {} : {k:'other'})};
+}
+
+/* ---------- Plex from the NAS ----------
+   A program on the NAS saves what is in Plex to plex.json.gz. Every device follows it:
+     clear match, not ticked        -> ticked
+     in Plex, not in the list       -> added and ticked
+     possible match                 -> waits for a yes or no
+     ticked because of Plex, gone   -> asks before unticking
+   links.on  entry id -> the Plex title it goes with, or 'keep' when the tick should stay without Plex.
+             It also stops a title that was unticked or deleted by hand from coming straight back.
+   links.no  entry id -> a Plex title turned down for it. Asked again if that show gets another season. */
+let links = {on:{}, no:{}, ...read(K.links, {})}, nas = {sha:'', at:0, items:[], old:[], ...read(K.nas, {})}, lookedOnce = false, plexSeen = '';
+let plexAsk = {check:[], removed:[]};
+const plexKey = x => `${x.ty}|${norm(x.names[0])}|${x.yr || 0}`, plexTurn = x => `${plexKey(x)}|${x.seasons || 0}`;
+async function pullPlex() {
+  const f = await github(`repos/${cloud.repo}/contents/plex.json.gz`);
+  if (f && f.sha !== nas.sha && !nas.old.includes(f.sha)) {
+    const {data} = await pullFile('plex.json.gz') || {};
+    if (data) { nas = {sha:f.sha, at:data.at, items:data.items || [], old:[...nas.old, ...(nas.sha ? [nas.sha] : [])].slice(-20)}; write(K.nas, nas) }
+  }
+  followPlex();
+}
+const nasItems = () => nas.items.map(i => ({ty:i.ty, names:[i.t, i.o || ''], yr:i.y || 0, seasons:i.c || 0, st:i.st || 'Plan to watch', lib:i.lib, anime:!!i.an, d0:i.d0 || '', rt:i.rt || 0, g:genres(i.g || [])}));
+function followPlex() {
+  if (!cloud || !nas.items.length || looking) return drawPlexBar();
+  if (!lookedOnce && list.some(e => !e.k && !e.done)) return;              // names are still loading, and matching needs them
+  dl = read(K.dl, dl);
+  const merged = mergePlexDoubles();
+  const stamp = nas.sha + hash(list.map(e => e.id + (dl[e.id] ? 1 : 0)).join()) + hash(JSON.stringify(links));
+  if (stamp === plexSeen) return;
+  const m = comparePlex(nasItems()), keys = new Set(nas.items.map(i => plexKey({ty:i.ty, names:[i.t], yr:i.y})));
+  const taken = new Set(Object.values(links.on)), byId = new Map(list.map(e => [e.id, e])), waiting = new Set();
+  let ticked = 0, added = 0, changed = false;
+  const link = (id, k) => { if (links.on[id] !== k) { links.on[id] = k; changed = true } taken.add(k) };
+  for (const {e, x} of m.sure) {
+    if (!links.on[e.id] && !dl[e.id]) { dl[e.id] = 1; ticked++ }
+    if (links.on[e.id] !== 'keep' || dl[e.id]) link(e.id, plexKey(x));
+  }
+  const check = m.check.filter(({e, x}) => {
+    if (dl[e.id] || links.on[e.id]) { waiting.add(x); return false }         // already settled, so this Plex title is accounted for
+    if (links.no[e.id] === plexTurn(x)) return false;
+    waiting.add(x); return true;
+  });
+  for (const x of m.unused) {
+    const k = plexKey(x), e = entryFromPlex(x, x.anime);
+    if (taken.has(k) || waiting.has(x)) continue;
+    if (byId.has(e.id)) { if (!links.on[e.id] && !dl[e.id]) { dl[e.id] = 1; ticked++ } link(e.id, k); continue }
+    if (gone[e.id]) continue;
+    e.px = 1; list.push(e); byId.set(e.id, e); dl[e.id] = 1; link(e.id, k); added++;
+  }
+  const removed = [];
+  for (const id in links.on) {
+    const k = links.on[id]; if (k === 'keep' || keys.has(k)) continue;
+    if (byId.has(id) && dl[id]) removed.push(byId.get(id)); else { delete links.on[id]; changed = true }       // forget it, so it ticks again if it comes back
+  }
+  plexAsk = {check, removed};
+  if (ticked || added || merged) { write(K.dl, dl); write(K.list, list) }
+  if (changed) write(K.links, links);
+  plexSeen = nas.sha + hash(list.map(e => e.id + (dl[e.id] ? 1 : 0)).join()) + hash(JSON.stringify(links));
+  if (ticked || added || merged) { render(); toast(`From Plex: ${[ticked && `${ticked} ticked`, added && `${added} added`].filter(Boolean).join(', ') || 'list tidied'}`) }
+  drawPlexBar(); drawPlexAsk();
+  if (added) lookup();
+}
+// An anime added from Plex can turn out to be one already in the list under another name. Then the two become one.
+function mergePlexDoubles() {
+  const mine = list.filter(e => e.px && (e.al || e.mal)); if (!mine.length) return 0;
+  const by = new Map(); for (const e of list) if (!e.px && !e.k) { if (e.al) by.set('a' + e.al, e); if (e.mal) by.set('m' + e.mal, e) }
+  const d = read(K.drop, {}); let n = 0;
+  for (const e of mine) {
+    const o = e.al && by.get('a' + e.al) || e.mal && by.get('m' + e.mal); if (!o) continue;
+    if (dl[e.id]) dl[o.id] = 1; delete dl[e.id];
+    links.on[o.id] = links.on[e.id]; delete links.on[e.id]; d[e.id] = 1;
+    for (const l of lists) { l.items = l.items.map(i => i === e.id ? o.id : i); if (l.seen?.[e.id]) l.seen[o.id] = 1; l.wheel = l.wheel?.map(i => i === e.id ? o.id : i) }
+    list = list.filter(x => x !== e); rowOf.delete(e.id); n++;
+  }
+  if (n) { write(K.drop, d); write(K.list, list); write(K.dl, dl); write(K.links, links); saveLists() }
+  return n;
+}
+function drawPlexBar() {
+  const n = plexAsk.check.length, m = plexAsk.removed.length, days = nas.at ? Math.floor((Date.now() - nas.at) / 864e5) : 0, quiet = !!cloud && days >= 3;
+  $('qbar').hidden = views.page !== 'downloads' || !cloud || !(n || m || quiet); $('qopen').hidden = !(n || m);
+  $('qsay').textContent = [n && `${n} possible Plex match${n > 1 ? 'es' : ''} to check`, m && `${m} title${m > 1 ? 's' : ''} no longer in Plex`, quiet && `Your NAS has not sent an update for ${days} days`].filter(Boolean).join('. ') + '.';
+}
+function drawPlexAsk() {
+  if (!$('qdlg').open) return;
+  const body = $('qbody'), at = body.scrollTop, add = (tag, text) => { const x = document.createElement(tag); x.textContent = text; body.append(x); return x };
+  body.replaceChildren();
+  const button = (text, f, name) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = text; if (name) b.setAttribute('aria-label', `${text}: ${name}`); b.onclick = f; return b };
+  const duo = (...b) => { const d = document.createElement('div'); d.className = 'duo'; d.append(...b); return d };
+  const section = (title, text, rows, all) => {
+    if (!rows.length) return;
+    add('h3', `${title} (${rows.length})`); add('p', text); if (rows.length > 1) body.append(duo(...all));
+    const u = document.createElement('ul'); u.append(...rows); body.append(u);
+  };
+  const row = (e, lines, ...b) => {
+    const li = document.createElement('li'), pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div');
+    pic.className = 'pic'; if (e.img) { pic.alt = ''; pic.loading = 'lazy'; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
+    names.className = 'names'; names.textContent = enName(e) + (e.yr ? ` (${e.yr})` : '');
+    for (const t of lines) { const s = document.createElement('span'); s.className = 'sub'; s.textContent = t; names.append(s) }
+    li.append(pic, names, duo(...b)); return li;
+  };
+  const settle = f => { f(); write(K.dl, dl); write(K.links, links); render(); followPlex(); drawPlexBar(); drawPlexAsk() };
+  const yes = o => { dl[o.e.id] = 1; links.on[o.e.id] = plexKey(o.x); delete links.no[o.e.id] }, no = o => { links.no[o.e.id] = plexTurn(o.x) };
+  const off = e => { delete dl[e.id]; delete links.on[e.id] }, keep = e => { links.on[e.id] = 'keep' };
+  const {check, removed} = plexAsk;
+  const sorted = [...check].sort((a, b) => coll.compare(a.x.names[0], b.x.names[0]) || (a.e.yr || 0) - (b.e.yr || 0) || coll.compare(enName(a.e), enName(b.e)));
+  section('Do you have these?', 'Plex keeps all seasons under one show, so say yes only to the ones you have.',
+    sorted.map(o => row(o.e, [`Plex: ${plexName(o.x)}${o.x.seasons ? `, ${o.x.seasons} season${o.x.seasons > 1 ? 's' : ''}` : ''}`, o.why], button('Yes, downloaded', () => settle(() => yes(o)), enName(o.e)), button('No', () => settle(() => no(o)), enName(o.e)))),
+    [button('Yes to all', () => settle(() => check.forEach(yes))), button('No to all', () => settle(() => check.forEach(no)))]);
+  section('No longer in Plex', 'Remove the downloaded tick from these?',
+    removed.map(e => row(e, [CATS[cat(e)] || ''], button('Remove tick', () => settle(() => off(e)), enName(e)), button('Keep it', () => settle(() => keep(e)), enName(e)))),
+    [button('Remove all ticks', () => settle(() => removed.forEach(off))), button('Keep all', () => settle(() => removed.forEach(keep)))]);
+  if (!check.length && !removed.length) add('p', 'Nothing left to check.');
+  body.scrollTop = at;
+}
+$('qopen').onclick = () => { $('qdlg').showModal(); drawPlexAsk(); $('qbody').scrollTop = 0 };
+$('qclose').onclick = () => $('qdlg').close();
 // a Plex title that can be added to the list
 function newRow(x) {
   const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), names = document.createElement('div');
@@ -2084,15 +2236,7 @@ async function openPlex(files) {
     const items = new Map();
     for (const f of files) for (const [k, v] of parsePlex(readXML(await f.text()), f.name)) items.set(k, v);
     dl = read(K.dl, dl);
-    // regular shows and movies already in the list
-    const have = new Map(), known = [], left = [];
-    for (const e of list) if (e.k) for (const t of uniq([norm(e.title), norm(e.en)])) { const k = e.ty + '|' + t; have.set(k, [...(have.get(k) || []), e]) }
-    for (const x of items.values()) {
-      const e = x.names.flatMap(n => have.get(x.ty + '|' + norm(n)) || []).find(e => yearOK(e.yr, x.yr));
-      if (e) { known.push({e, x}); for (const k of ['d0','rt','g']) if (!e[k] && x[k]?.length !== 0 && x[k]) e[k] = x[k] } else left.push(x);
-    }
-    const m = matchPlex(left), fresh = o => !dl[o.e.id];
-    m.sure.push(...known);
+    const m = comparePlex(items.values()), fresh = o => !dl[o.e.id];
     const sure = m.sure.filter(fresh), check = m.check.filter(fresh), already = m.sure.length - sure.length;
     const byPlex = (a, b) => coll.compare(a.x.names[0], b.x.names[0]) || (a.e.yr || 0) - (b.e.yr || 0) || coll.compare(enName(a.e), enName(b.e));
     const body = $('pbody'), pending = list.filter(e => !e.k && (!e.done || e.yr === undefined)).length;
@@ -2144,16 +2288,15 @@ $('papply').onclick = () => {
   let marked = 0, added = 0;
   dl = read(K.dl, dl);
   for (const b of boxes) {
-    if (!b.plex) { dl[b.dataset.id] = 1; marked++; continue }
+    if (!b.plex) { dl[b.dataset.id] = 1; links.on[b.dataset.id] = plexKey(b.with); marked++; continue }
     const x = b.plex, anime = b.closest('details').querySelector('select').value === 'anime';
-    const title = x.names[0].replace(/\s*\((19|20)\d\d\)$/, ''), id = otherId(x.ty, title, x.yr);
-    dl[id] = 1; delete gone[id];
+    const e = entryFromPlex(x, anime), id = e.id;
+    dl[id] = 1; links.on[id] = plexKey(x); delete gone[id];
     if (have.has(id)) continue;
     have.add(id); added++;
-    list.push({id, mal:0, title, en:anime ? '' : title, ro:'', ja:x.names[1] && x.names[1] !== title ? x.names[1] : '', img:'',
-      st:x.st, ty:x.ty, yr:x.yr || 0, added:1, ...(x.d0 ? {d0:x.d0} : {}), ...(x.rt ? {rt:x.rt} : {}), ...(x.g?.length ? {g:x.g} : {}), ...(anime ? {} : {k:'other'})});
+    list.push(e);
   }
-  write(K.gone, gone); write(K.list, list); write(K.dl, dl); $('pdlg').close(); render();
+  write(K.gone, gone); write(K.list, list); write(K.dl, dl); write(K.links, links); $('pdlg').close(); render();
   note([marked ? `Marked ${marked} as downloaded.` : '', added ? `Added ${added}.` : ''].join(' ').trim());
   if (added) lookup();
 };
@@ -2250,6 +2393,7 @@ function addEntry(m, st) {
   } else list.push({id:m.idMal ? 'm' + m.idMal : m.tm ? `tm${m.ty}${m.tm}` : 'a' + m.id, ...(m.tm ? {tm:m.tm, mt:2} : {}), mal:m.idMal || 0, title:t.romaji || t.english || t.native,
     en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', st, ty:m.ty || typeOf(m.format), yr:m.startDate?.year || 0, done:1, added:1});
   delete gone[list.at(-1).id]; write(K.gone, gone);
+  delete links.on[list.at(-1).id]; write(K.links, links);
   write(K.list, list);
   return list.at(-1);
 }
