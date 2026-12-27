@@ -1075,7 +1075,7 @@ $('tform').addEventListener('submit', async ev => {
 // FORMAT goes up whenever the cloud copy starts holding something older versions of this app would drop. A device that finds a
 // higher number than its own stops and asks to be updated. Versions from before this check look for `data`, which format 2 on
 // calls `body`, so they stop too ("could not be read, so nothing was changed").
-const FORMAT = 4;                                // 3: links between entries and Plex titles; 4: ticks per season
+const FORMAT = 5;                                // 3: links between entries and Plex titles; 4: ticks per season; 5: keeps versions out that took anime movies for their show
 const FILES = {list:'titles.json.gz', marks:'marks.json.gz'};
 const b64 = buf => { let t = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 32768) t += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(t) };
 const unb64 = t => Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0));
@@ -1747,11 +1747,11 @@ async function openFile(file) {
       const all = parseXML(doc);
       if (!list.length) { gone = {}; write(K.gone, gone) }          // empty list: start over with everything
       const fresh = all.filter(e => !gone[e.id]), inXML = new Set(fresh.map(e => e.id));
-      const mals = new Set(fresh.map(e => e.mal).filter(Boolean));
+      const mals = new Map(fresh.filter(e => e.mal).map(e => [e.mal, e]));
       const mine = list.filter(e => {                              // keep what was added by hand or from Plex
         if (inXML.has(e.id) || !e.added && !onWatch(e.id)) return false;
         e.added = 1;                                               // also what is on a watchlist but no longer in the XML
-        if (!e.mal || !mals.has(e.mal)) return true;
+        if (!e.mal || !mals.has(e.mal) || e.ty && mals.get(e.mal).ty && e.ty !== mals.get(e.mal).ty) return true;
         for (const l of lists) { l.items = l.items.map(i => i === e.id ? 'm' + e.mal : i); if (l.seen?.[e.id]) l.seen['m' + e.mal] = 1; l.wheel = l.wheel?.map(i => i === e.id ? 'm' + e.mal : i) }
         if (links.on[e.id]) { links.on['m' + e.mal] ||= links.on[e.id]; delete links.on[e.id]; write(K.links, links) }
         if (dl[e.id]) { dl['m' + e.mal] = 1; delete dl[e.id]; write(K.dl, dl) }
@@ -1906,6 +1906,36 @@ async function movieInfo(id, mine) {
   return {rt:per ? Math.round(+len.amount * per) : 0, d0:day, g:[...votes].sort((a, b) => b[1] - a[1]).slice(0, 4).map(v => v[0])};
 }
 const applyAni = (e, m) => { e.mt ||= 1; setInfo(e, aniInfo(m)); addNode(m); if (!e.mal && e.added) e.mal = m.idMal || 0; apply(e, m.title.english, m.title.romaji, m.title.native, m.coverImage?.medium, m.format, m.startDate?.year) };
+
+// The search puts popular titles first, so for a movie the first result is often its TV show. Type and year have to fit too.
+function pickAni(e, media) {
+  const names = uniq([e.title, e.en, e.ro, e.ja].map(t => norm(t || ''))), called = m => [m.title.english, m.title.romaji, m.title.native].some(t => t && names.includes(norm(t)));
+  const one = m => m.format === 'MOVIE' || !/^TV/.test(m.format) && m.episodes === 1;                 // Plex may hold a one-part special as a movie
+  const fits = media.filter(m => (!e.ty || (e.ty === 'movie' ? one(m) : m.format !== 'MOVIE')) && yearOK(e.yr, m.startDate?.year));
+  return fits.find(called) || (e.yr ? fits.find(m => e.ty !== 'movie' || m.format === 'MOVIE') : !e.ty && fits[0]) || null;
+}
+/* Undo what the earlier, looser search did: entries that took on the details of another title, and Plex titles tied to the wrong entry.
+   The id of an entry that came from a file or Plex still holds the type and year it had there. */
+function repairMatches() {
+  let changed = false;
+  for (const e of list) {
+    const [, ty, name, yr] = /^x\|(movie|show)\|(.*)\|(\d+)$/.exec(e.id) || [];
+    if (!ty || e.k || e.mt === 2 || e.ty !== ty || !(e.al || e.mal) || yearOK(+yr, e.yr) && !(ty === 'movie' && e.ep > 1)) continue;
+    for (const k of [...INFO, 'at', 'v', 'mt', 'tid', 'sc', 'sf', 'sa', 'sep']) delete e[k];
+    Object.assign(e, {mal:0, en:'', ro:'', ja:'', img:'', yr:+yr, done:0}); changed = true;
+  }
+  const byId = new Map(list.map(e => [e.id, e]));
+  for (const id in links.on) {
+    const e = byId.get(id), [, ty, name, yr] = /^(movie|show)\|(.*)\|(\d+)(?:#\d+)?$/.exec(links.on[id]) || [];
+    if (!e || !ty || !e.ty || e.k) continue;
+    if (e.ty === ty && yearOK(+yr, e.yr) || [e.title, e.en, e.ro, e.ja].some(t => t && norm(t) === name)) continue;
+    if (e.ty === 'show' && ty === 'show') continue;                    // a later season under its show's name and year
+    if (dl[id]) links.on[id] = `${e.ty}|~|0`; else delete links.on[id];    // not a Plex title, so unless Plex really has this one, the tick is asked about
+    changed = true;
+  }
+  if (changed) { write(K.list, list); write(K.links, links) }
+  return changed;
+}
 
 // Regular shows and movies, returned in the same shape as AniList results
 async function findOther(ty, q, yr, mine) {
@@ -2078,6 +2108,7 @@ function stale(e) {                                         // things that chang
 const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 3 || stale(e);
 const lookup = () => { looking++; return runLookup().finally(() => { looking--; lookedOnce = true; followPlex(); extras() }) };
 async function runLookup() {
+  repairMatches();
   const mine = ++run, todo = list.filter(needsLookup);
   if (!todo.length) {                                        // nothing left; clear the message of any lookup this one replaced
     if (looking > 1) note('');
@@ -2122,7 +2153,7 @@ async function runLookup() {
     try {
       const al = e.al || +/^a(\d+)$/.exec(e.id)?.[1];
       const [m] = al ? await anilist(`query($id:Int){Page(perPage:1){media(id:$id,type:ANIME){${DETAIL}}}}`, {id:al}, mine)
-        : await anilist(`query($q:String){Page(perPage:1){media(search:$q,type:ANIME){${DETAIL}}}}`, {q:e.title}, mine);
+        : [pickAni(e, await anilist(`query($q:String){Page(perPage:25){media(search:$q,type:ANIME){${DETAIL}}}}`, {q:e.title}, mine))];
       if (m) applyAni(e, m); else { e.done = 1; e.yr ||= 0; e.at = Date.now(); e.v = 3 }
       misses = 0; left--;
     } catch { if (mine !== run) return; misses++; failed++ }
@@ -2414,9 +2445,10 @@ function mergePlexDoubles() {
   const by = new Map(); for (const e of list) if (!e.px && !e.k) { if (e.al) by.set('a' + e.al, e); if (e.mal) by.set('m' + e.mal, e) }
   const d = read(K.drop, {}); let n = 0;
   for (const e of mine) {
-    const o = e.al && by.get('a' + e.al) || e.mal && by.get('m' + e.mal); if (!o) continue;
+    const o = e.al && by.get('a' + e.al) || e.mal && by.get('m' + e.mal), k = links.on[e.id], tied = o && links.on[o.id];
+    if (!o || o.ty !== e.ty || !yearOK(o.yr, e.yr) || tied && k && entryId(tied) !== entryId(k)) continue;      // never two Plex titles in one entry
     if (dl[e.id]) dl[o.id] = 1; delete dl[e.id];
-    links.on[o.id] = links.on[e.id]; delete links.on[e.id]; d[e.id] = 1;
+    if (k) links.on[o.id] = k; delete links.on[e.id]; d[e.id] = 1;
     for (const l of lists) { l.items = l.items.map(i => i === e.id ? o.id : i); if (l.seen?.[e.id]) l.seen[o.id] = 1; l.wheel = l.wheel?.map(i => i === e.id ? o.id : i) }
     list = list.filter(x => x !== e); rowOf.delete(e.id); n++;
   }
@@ -2426,7 +2458,7 @@ function mergePlexDoubles() {
 function drawPlexBar() {
   const n = plexAsk.check.length, m = plexAsk.removed.length, days = nas.at ? Math.floor((Date.now() - nas.at) / 864e5) : 0, quiet = !!cloud && days >= 3;
   $('qbar').hidden = views.page !== 'downloads' || !cloud || !(n || m || quiet); $('qopen').hidden = !(n || m);
-  $('qsay').textContent = [n && `${n} possible Plex match${n > 1 ? 'es' : ''} to check`, m && `${m} title${m > 1 ? 's' : ''} no longer in Plex`, quiet && `Your NAS has not sent an update for ${days} days`].filter(Boolean).join('. ') + '.';
+  $('qsay').textContent = [n && `${n} possible Plex match${n > 1 ? 'es' : ''} to check`, m && `${m} title${m > 1 ? 's' : ''} not in Plex`, quiet && `Your NAS has not sent an update for ${days} days`].filter(Boolean).join('. ') + '.';
 }
 function drawPlexAsk() {
   if (!$('qdlg').open) return;
@@ -2454,7 +2486,7 @@ function drawPlexAsk() {
   section('Do you have these?', 'Plex keeps all seasons under one show, so say yes only to the ones you have.',
     sorted.map(o => row(o.e, [`Plex: ${plexName(o.x)}${o.x.seasons ? `, ${o.x.seasons} season${o.x.seasons > 1 ? 's' : ''}` : ''}`, o.why], button('Yes, downloaded', () => settle(() => yes(o)), enName(o.e)), button('No', () => settle(() => no(o)), enName(o.e)))),
     [button('Yes to all', () => settle(() => check.forEach(yes))), button('No to all', () => settle(() => check.forEach(no)))]);
-  section('No longer in Plex', 'Remove the downloaded tick from these?',
+  section('Not in Plex', 'These are ticked as downloaded, but Plex does not have them. Remove the tick?',
     removed.map(o => row(o.e, [o.ids[0].includes('#') ? `Season${o.ids.length > 1 ? 's' : ''} ${o.ids.map(i => i.split('#')[1]).join(', ')}` : CATS[cat(o.e)] || ''], button('Remove tick', () => settle(() => off(o)), enName(o.e)), button('Keep it', () => settle(() => keep(o)), enName(o.e)))),
     [button('Remove all ticks', () => settle(() => removed.forEach(off))), button('Keep all', () => settle(() => removed.forEach(keep)))]);
   if (!check.length && !removed.length) add('p', 'Nothing left to check.');
