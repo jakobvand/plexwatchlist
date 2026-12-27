@@ -100,6 +100,15 @@ table[data-page=watch] .c-del{width:166px}
 #rform{display:grid;gap:14px;padding:20px}#rform h2,#rform p{margin:0}#rform h2{font-size:20px}
 #rform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 #rform div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}#rform .say{font-size:15px;font-weight:600}#rform .say:empty{display:none}#rform .fine{color:var(--dim);font-size:13px}
+.open{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;overflow-wrap:anywhere}.open::after{content:"›";margin-left:7px;color:var(--dim);font-weight:600}tr.on .open::after{color:var(--on-dim)}
+.open:hover{text-decoration:underline;text-underline-offset:3px}.open:focus-visible{outline:3px solid var(--tick);outline-offset:2px;border-radius:2px}
+td .sub{font-style:normal;font-weight:400}td.go{cursor:pointer}
+#shdlg .dtop{padding-bottom:12px}#shdlg .dtop div{margin-bottom:0;gap:12px;align-items:flex-start}#shdlg h2{overflow-wrap:anywhere}#shsay{margin:4px 0 0;color:var(--dim)}
+#shbody{flex:1;overflow:auto;padding:0 0 16px}#shbody h3{margin:18px 20px 6px;font-size:16px}#shbody ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+#shbody li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 20px 0 0;border-bottom:1px solid var(--line)}#shbody li.on{background:var(--on);border-color:var(--on-line)}#shbody li.on .sub{color:var(--on-dim)}
+#shdlg{width:min(860px,calc(100vw - 24px))}#shbody label{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:14px;padding:9px 0 9px 20px;cursor:pointer}#shbody label input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--tick)}
+#shbody .pic{flex:none;width:42px;height:60px}#shbody .names{min-width:0;overflow-wrap:anywhere}#shbody .nodl b{font-style:italic}#shbody b{font-weight:600}
+#shbody .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0;margin-left:auto}#shbody .acts select{width:auto}#shbody .acts .btn,#shbody .acts select,#shbody .acts .del{min-height:36px;font-size:15px}#shbody select{padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 #qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 20px 10px;background:var(--bar)}#qbar .btn{min-height:36px;font-size:15px}
 #qbody{flex:1;overflow:auto;padding:4px 20px 20px}#qbody h3{margin:16px 0 2px;font-size:17px}#qbody p{margin:0 0 8px;color:var(--dim);font-size:15px}
 #qbody ul{list-style:none;margin:8px 0 0;padding:0}#qbody li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -256,7 +265,7 @@ tbody tr:hover td,tbody tr.on td,tbody td{background:none;border:0;padding:0}
 tbody tr.on{background:var(--on);border-color:var(--on-line)}
 tbody td{flex:none;max-width:100%;font-size:15px}tbody td:empty{display:none}
 tbody td:nth-child(1){position:absolute;left:0;top:0;bottom:0;width:58px}td.dl label{height:100%;align-items:flex-start;padding:36px 0 0 15px}td.dl input{width:28px;height:28px}
-tbody td:nth-child(2){position:absolute;left:58px;top:10px}
+tbody td:nth-child(2){position:absolute;left:58px;top:10px}#shbody li{padding-right:12px;gap:0}#shbody label{flex-basis:100%}#shbody .acts{flex:1 0 100%;margin:0;padding:0 0 10px 60px}#shbody .acts .btn,#shbody .acts .del{padding:0 9px}#shbody .acts .sub{margin-right:4px}#shbody .acts:empty{display:none}
 tbody td:nth-child(3){flex:1 0 100%;font-size:17px;font-weight:600;line-height:1.3}
 tbody td:nth-child(4){flex:1 0 100%;color:var(--dim)}tbody tr.on td:nth-child(4){color:var(--on-dim)}
 tbody td:nth-child(n+4) .sub{display:inline;margin-left:6px}
@@ -273,7 +282,7 @@ tbody td:nth-child(14){order:1;margin:5px 0 0 auto}.del,.match{min-height:42px}
 table[data-page=watch] tbody td:nth-child(11){flex:1 1 90px}
 @media(min-width:600px){#pages{flex:0 0 auto}#extra{top:58px}#tabrow{flex-wrap:nowrap}#tabs{flex:1 1 auto}#count,#prog{flex:1 1 0}#count{order:0}.hr{order:5}}
 /* windows that need the room fill the screen */
-#dlg,#pdlg,#sdlg,#qdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
+#dlg,#pdlg,#sdlg,#qdlg,#shdlg{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
 #toast{bottom:max(16px,env(safe-area-inset-bottom));width:calc(100vw - 24px);justify-content:space-between}
 }
 </style>
@@ -393,6 +402,11 @@ table[data-page=watch] tbody td:nth-child(11){flex:1 1 90px}
     <div><button type="button" class="btn" id="rclose">Close</button><button class="btn main" id="rgo">Save</button></div>
     <p class="fine">These are kept in your private repository, so your other devices get them too.</p>
   </form>
+</dialog>
+
+<dialog id="shdlg" aria-labelledby="shh">
+  <div class="dtop"><div><h2 id="shh"></h2><button class="btn" id="shclose">Close</button></div><p id="shsay"></p></div>
+  <div id="shbody"></div>
 </dialog>
 
 <dialog id="qdlg" aria-labelledby="qh">
@@ -537,19 +551,94 @@ const curList = () => { const mine = myLists(); return mine.find(l => l.id === v
 function openList(l) { views.profile = profileOf(l); views.list = l.id; (views.last ||= {})[views.profile] = l.id; write(K.ui, views) }
 function saveProfiles() { if (!profiles.length) profiles = [{...DEFAULT}]; write(K.profiles, profiles) }
 const seen = e => !!curList()?.seen?.[e.id];           // watched is kept per watchlist
-const mark = e => watching() ? seen(e) : !!dl[e.id];     // what the first column's checkbox means on this page
+/* One row per show. The list itself still holds every anime season as its own entry, as AniList and MyAnimeList do, and a regular show
+   as one entry with its seasons in e.ss. Ticks and watched marks belong to seasons: the entry's id for anime, `id#2` for season 2 of a regular show.
+   A row is an entry, or for anime with several seasons an object made by combine() with the entries in `members`.
+   fam: which anime belong together;  sp 1: a special, not a season;  sep 1: shown on its own by choice;  auto 1: a season found online, not added by hand
+   ss: [number, episodes, aired so far, minutes, first date, last date] for each season */
+const isTV = e => !!e.k && e.ty === 'show', entryId = i => i.split('#')[0];
+const unitsOf = e => isTV(e) && e.ss?.length ? e.ss.map(([n, ep, ea, rt, d0, d1]) => ({id:`${e.id}#${n}`, of:e, n, en:`Season ${n}`, ep, ea, rt, d0, d1, img:e.img, air:!ea ? 2 : ea < ep ? 1 : 0})) : [e];
+const parts = x => x.members || unitsOf(x), entries = x => x.members || [x];
+const seasons = x => { const all = parts(x), main = all.filter(u => !u.sp); return main.length ? main : all };      // what has to be ticked for the row to count as complete
+const specials = x => { const all = parts(x); return all.some(u => !u.sp) ? all.filter(u => u.sp) : [] };
+const isOut = u => u.air !== 2;
+const rowKey = e => e.fam && !e.k && e.ty === 'show' && !e.sep ? 'f' + e.fam : e.id;
+const startOf = e => e.d0 || (e.yr ? String(e.yr) : '9999');
+function rowsOf(es) {
+  const by = new Map();
+  for (const e of es) { const k = rowKey(e); if (by.has(k)) by.get(k).push(e); else by.set(k, [e]) }
+  return [...by].map(([k, ms]) => ms.length > 1 ? combine(k, ms) : ms[0]);
+}
+const MIXED = ['Watching','On hold','Plan to watch','Completed','Dropped'];                 // seasons that differ: the first of these that occurs
+function combine(id, ms) {
+  ms = [...ms].sort((a, b) => coll.compare(startOf(a), startOf(b)) || coll.compare(enName(a), enName(b)));
+  const main = ms.filter(e => !e.sp), of = main.length ? main : ms, lead = of[0], next = of.filter(nextAt).sort((a, b) => a.nx - b.nx)[0], airing = of.some(e => e.air === 1);
+  const own = ms.filter(e => !e.auto), sts = (own.length ? own : ms).map(e => e.st), rated = of.filter(e => e.sc), total = k => of.reduce((n, e) => n + (e[k] || 0), 0);
+  return {id, members:ms, lead, title:lead.title, en:lead.en, ro:lead.ro, ja:lead.ja, img:lead.img || of.find(e => e.img)?.img || '', ty:'show', yr:lead.yr, d0:lead.d0,
+    ...(next ? {nx:next.nx, nn:next.nn, nd:next.nd} : {}), d1:of.map(lastDate).sort().at(-1), air:airing ? 1 : of.every(e => e.air === 2) ? 2 : 0,
+    ep:of.every(e => e.ep || e.air === 2) ? total('ep') : 0, ea:airing ? of.reduce((n, e) => n + (e.air ? e.ea || 0 : e.ep || 0), 0) : undefined, rt:ms.reduce((n, e) => n + (e.rt || 0), 0),
+    g:of.find(e => e.g?.length)?.g, st:MIXED.find(x => sts.includes(x)) || sts[0], sf:rated[0]?.sf, sc:rated.length ? Math.round(rated.reduce((n, e) => n + e.sc, 0) / rated.length * 10) / 10 : undefined};
+}
+const ticked = u => watching() ? seen(u) : !!dl[u.id];
+const mark = x => seasons(x).every(ticked);              // what the first column's checkbox means on this page
+const anyDl = x => parts(x).some(u => dl[u.id]);         // on Watch, a title is in italics when none of it is downloaded
+const got = e => { const us = unitsOf(e), out = us.filter(isOut); return (out.length ? out : us).every(u => dl[u.id]) };       // everything that is out so far
+const hasMember = (x, ids) => entries(x).some(e => ids.has(e.id)), leadId = x => (x.lead || x).id;
+const rowFor = e => { const k = rowKey(e), ms = k === e.id ? [e] : list.filter(o => rowKey(o) === k); return ms.length > 1 ? combine(k, ms) : e };
+function howMuch(x) {                                    // "2 of 4 seasons"
+  if (x.ty !== 'show') return '';
+  const main = seasons(x), extra = specials(x), say = (us, word) => {
+    const n = us.filter(ticked).length, all = us.length;
+    return n === all && all > 1 ? `All ${all} ${word}s` : `${n} of ${all} ${word}${all > 1 ? 's' : ''}`;
+  };
+  if (main.length < 2 && !extra.length) return '';
+  return [say(main, main[0].sp ? 'special' : 'season'), extra.length && say(extra, 'special')].filter(Boolean).join(', ') + (watching() ? ' watched' : '');
+}
+function redraw(e) {                                     // after details of e came in
+  const tr = rowOf.get(rowKey(e)) || rowOf.get(e.id);
+  if (tr) fill(tr, tr.row.members ? combine(tr.row.id, tr.row.members) : tr.row);
+}
+// Ticks from before seasons had their own, or from before the seasons were known, move to the seasons they stand for
+function settleSeasons() {
+  let changed = false, plex;
+  for (const e of list) {
+    if (!isTV(e) || !e.ss?.length) continue;
+    const us = unitsOf(e), out = us.filter(isOut), old = out.length ? out : us, k = links.on[e.id];
+    if (dl[e.id] || k) {
+      plex ||= new Map(nas.items.map(i => [plexKey({ty:i.ty, names:[i.t], yr:i.y}), i]));
+      const nums = plex.get(k)?.s?.map(x => x[0]), exact = nums && us.filter(u => nums.includes(u.n));
+      for (const u of exact?.length ? exact : e.pc && e.pc < old.length ? old.slice(0, e.pc) : old) {
+        if (dl[e.id]) dl[u.id] = 1;
+        if (k) links.on[u.id] = k === 'keep' ? k : `${k}#${u.n}`;
+      }
+      delete dl[e.id]; delete links.on[e.id]; delete e.pc; changed = true;
+    }
+    for (const l of lists) if (l.seen?.[e.id]) { for (const u of old) l.seen[u.id] = 1; delete l.seen[e.id]; changed = true }
+  }
+  if (changed) { write(K.dl, dl); write(K.links, links); write(K.list, list); saveLists() }
+}
+// The other way round, for an entry that stops being a regular show
+function flattenSeasons(e, was) {
+  if (isTV(e)) return;
+  for (const i of Object.keys(dl)) if (i.startsWith(e.id + '#')) delete dl[i];
+  for (const i of Object.keys(links.on)) if (i.startsWith(e.id + '#')) delete links.on[i];
+  if (was) dl[e.id] = 1;
+  write(K.dl, dl); write(K.links, links);
+}
 const onWatch = id => lists.some(l => l.items.includes(id));
 function base() {                               // the entries this page shows
-  if (!watching()) return prio() ? list.filter(e => !dl[e.id]) : list;
+  const rows = rowsOf(list);
+  if (!watching()) return prio() ? rows.filter(x => !mark(x)) : rows;
   const ids = new Set(curList()?.items);
-  return list.filter(e => ids.has(e.id));
+  return rows.filter(x => hasMember(x, ids));                            // any season on the list puts the whole show on it
 }
 function saveLists() {
-  const ids = new Set(list.map(e => e.id));
+  const keyOf = new Map(list.map(e => [e.id, rowKey(e)]));
   for (const l of lists) {
-    l.items = uniq(l.items).filter(i => ids.has(i));
-    l.wheel = (l.wheel || []).filter(i => l.items.includes(i));
-    l.seen = Object.fromEntries(l.items.filter(i => l.seen?.[i]).map(i => [i, 1]));
+    l.items = uniq(l.items).filter(i => keyOf.has(i));
+    const on = new Set(l.items.map(i => keyOf.get(i))), here = i => on.has(keyOf.get(entryId(i)));
+    l.wheel = (l.wheel || []).filter(here);
+    l.seen = Object.fromEntries(Object.keys(l.seen || {}).filter(here).map(i => [i, 1]));
   }
   if (lists.length && !profiles.length) saveProfiles();
   write(K.watch, lists);
@@ -568,13 +657,13 @@ const coll = new Intl.Collator(undefined, {numeric:true, sensitivity:'base'});
 
 /* ---------- dates, episodes, genres ----------
    d0 first aired, d1 last aired (YYYY, YYYY-MM or YYYY-MM-DD); nx next episode (ms), nn its number, nd 1 = day known but not time;
-   ep episodes, ea aired so far; sn seasons, si which season this is; rt minutes (for shows, all episodes out so far); v 2 = looked up since shows got a runtime; g genres; air 1 = still airing, 2 = not out yet;
+   ep episodes, ea aired so far; sn seasons, si which season this is; rt minutes (for shows, all episodes out so far); v 3 = looked up since shows got their seasons; g genres; air 1 = still airing, 2 = not out yet;
    at when this was looked up; al AniList id; src TVmaze or Wikidata id; tm TMDB id, when TMDB is where the details came from */
-const INFO = ['g','d0','d1','nx','nn','nd','ep','ea','sn','si','rt','air','al'];
+const INFO = ['g','d0','d1','nx','nn','nd','ep','ea','sn','si','rt','air','al','ss','fam','sp'];
 function setInfo(e, info) {
   for (const k of ['nx','nn','nd','ea','air']) delete e[k];
   for (const k of INFO) { const v = info[k]; if (v || k === 'ea' && v === 0) if (!Array.isArray(v) || v.length) e[k] = v }
-  e.at = Date.now(); e.v = 2;
+  e.at = Date.now(); e.v = 3;
 }
 // looked up, but none of the online sources had it   (mt: 1 = matched by itself, 2 = matched by hand)
 const unmatched = e => !!(e.done && e.at) && !e.mt && !e.src && !e.al && !e.tm && !(e.k ? e.img : e.mal && e.d0);
@@ -611,9 +700,10 @@ function note(text, retry) {
 /* ---------- table ---------- */
 function fill(tr, e) {
   const [cDl, cImg, cEn, cJa, cSc, cD0, cD1, cSn, cEp, cRt, cG, cSt, cDr, cDel] = tr.cells;
-  const on = mark(e), w = watching();
-  tr.className = [on ? 'on' : '', w && !dl[e.id] ? 'nodl' : ''].join(' ').trim();
-  cDl.querySelector('input').checked = on;
+  const on = mark(e), w = watching(), show = e.ty === 'show';
+  tr.row = e;
+  tr.className = [on ? 'on' : '', w && !anyDl(e) ? 'nodl' : ''].join(' ').trim();
+  cDl.querySelector('input').checked = on; cDl.querySelector('input').indeterminate = !on && show && seasons(e).some(ticked);
   cDl.querySelector('input').setAttribute('aria-label', (w ? 'Watched: ' : 'Downloaded: ') + enName(e));
   const old = cImg.firstChild;
   if (!old || (old.getAttribute('src') || '') !== (e.img || '')) {
@@ -622,12 +712,15 @@ function fill(tr, e) {
     if (e.img) { p.loading = 'lazy'; p.alt = ''; p.referrerPolicy = 'no-referrer'; p.src = e.img }
     cImg.replaceChildren(p);
   }
-  cEn.textContent = enName(e);
+  const name = document.createElement(show ? 'button' : 'span'); name.textContent = enName(e);
+  if (show) { name.className = 'open'; name.setAttribute('aria-haspopup', 'dialog'); name.onclick = () => openShow(e) }
+  cImg.className = show ? 'go' : ''; cImg.onclick = show ? () => openShow(e) : null;
+  cEn.replaceChildren(name);
   if (unmatched(e)) {
-    const d = document.createElement('div'), n = document.createElement('span'), b = document.createElement('button');
-    d.className = 'nm'; n.textContent = enName(e); b.className = 'match'; b.textContent = 'Find match';
+    const d = document.createElement('div'), b = document.createElement('button');
+    d.className = 'nm'; b.className = 'match'; b.textContent = 'Find match';
     b.setAttribute('aria-label', 'Find a match for ' + enName(e)); b.onclick = () => openMatch(e);
-    d.append(n, b); cEn.replaceChildren(d);
+    d.append(name, b); cEn.replaceChildren(d);
   }
   const act = watching() ? 'Remove from list' : 'Delete entry';
   cDel.firstChild.textContent = act; cDel.firstChild.setAttribute('aria-label', `${act}: ${enName(e)}`);
@@ -637,6 +730,7 @@ function fill(tr, e) {
     s.className = 'sub'; s.lang = 'ja'; s.textContent = e.ja; cJa.append(s);
   }
   const sub = (cell, text) => { const s = document.createElement('span'); s.className = 'sub'; s.textContent = text; cell.append(s) };
+  if (howMuch(e)) sub(cEn, howMuch(e));
   cSc.textContent = e.sc ? e.sc.toFixed(1) : ''; if (e.sc) sub(cSc, e.sf);
   cD0.textContent = showDate(e.d0) || e.yr || '';
   const nx = nextAt(e);
@@ -649,7 +743,7 @@ function fill(tr, e) {
     cD1.textContent = showDate(lastDate(e));
     if (e.air && !lastDate(e)) sub(cD1, e.air === 2 ? 'Not out yet' : 'Next episode not scheduled');
   }
-  cSn.textContent = e.si && e.sn > 1 ? `${e.si} of ${e.sn}` : e.sn || '';
+  cSn.textContent = sortVal.sn(e) || '';
   cEp.textContent = e.air && e.ea !== undefined ? (e.ep ? `${e.ea} of ${e.ep}` : `${e.ea} so far`) : e.ep || '';
   cRt.textContent = e.rt ? showTime(e.rt) : '';
   cG.textContent = (e.g || []).join(', ');
@@ -658,10 +752,10 @@ function fill(tr, e) {
     cDr.textContent = e.dr ? showDate(e.dr) : 'No date listed';
     if (e.dr) sub(cDr, (e.dr <= isoDay(Date.now()) ? 'Out now' : daysAway(e.dr)) + (e.dc ? ` (${countryName(e.dc)})` : ''));
   }
-  if (e.added) cSt.replaceChildren(ownControls(e)); else cSt.textContent = e.st;
+  if (entries(e).every(x => x.added)) cSt.replaceChildren(ownControls(e)); else cSt.textContent = e.st;
 }
 // Entries added by hand or from Plex are not in the XML, so their status and type are edited here
-function ownControls(e) {
+function ownControls(e, justStatus) {
   const d = document.createElement('div');
   d.className = 'own';
   const pick = (label, opts, val, set) => {
@@ -671,11 +765,14 @@ function ownControls(e) {
     s.onchange = () => { set(s.value); write(K.list, list); count() };
     d.append(s);
   };
-  pick('Watch status', STATUSES.map(s => [s, s]), e.st, v => { e.st = v });
+  pick('Watch status', STATUSES.map(s => [s, s]), e.st, v => { e.st = v; for (const x of entries(e)) { x.st = v; delete x.auto } });
+  if (e.members || justStatus) return d;
   pick('Type', [...(cat(e) ? [] : [['', 'Unknown type']]), ...Object.entries(CATS)], cat(e), v => {
+    const had = got(e);
     e.ty = v === 'movie' || v === 'film' ? 'movie' : v ? 'show' : '';
     if (v === 'tv' || v === 'film') e.k = 'other'; else delete e.k;
     for (const k of [...INFO, 'src', 'at', 'mt', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa']) delete e[k];         // look it up again as the new type
+    delete e.sep; flattenSeasons(e, had);
     setTimeout(lookup);
   });
   return d;
@@ -692,26 +789,85 @@ function dropRow(tr) {
   tr.remove(); shown--;
   if (shown) { count(); next.querySelector('.del').focus({preventScroll:true}) } else render();
 }
-function deleteEntry(e, tr) {
+const ownTicks = e => Object.keys(dl).filter(i => entryId(i) === e.id);
+function deleteEntry(x, tr) {                    // x: a row, so for anime with several seasons all of them go
   dl = read(K.dl, dl);
-  const at = list.indexOf(e), ticked = dl[e.id], was = lists.filter(l => l.items.includes(e.id)), sawIn = was.filter(l => l.seen?.[e.id]);
-  list = list.filter(o => o !== e); delete dl[e.id]; gone[e.id] = 1;
+  const es = [...entries(x)], ids = new Set(es.map(e => e.id)), before = list, marks = es.flatMap(ownTicks), name = enName(x);
+  const was = lists.filter(l => l.items.some(i => ids.has(i))).map(l => ({l, items:[...l.items], seen:{...l.seen}, wheel:[...l.wheel || []]}));
+  list = list.filter(o => !ids.has(o.id));
+  for (const i of marks) delete dl[i]; for (const i of ids) gone[i] = 1;
+  for (const {l} of was) { const next = before.find(o => !ids.has(o.id) && es.some(e => rowKey(e) === rowKey(o))); if (next) l.items.push(next.id) }      // the rest of the show stays on the watchlist
   write(K.gone, gone); write(K.dl, dl); write(K.list, list); saveLists();
-  rowOf.delete(e.id); dropRow(tr);
-  toast(`Deleted ${enName(e)}` + (was.length ? `, also from ${was.length > 1 ? was.length + ' watchlists' : `“${was[0].name}”`}` : ''), () => {
-    dl = read(K.dl, dl); delete gone[e.id];
-    if (!list.some(o => o.id === e.id)) list.splice(at, 0, e);
-    if (ticked) dl[e.id] = 1;
-    for (const l of was) l.items.push(e.id);
-    for (const l of sawIn) l.seen[e.id] = 1;
+  const left = was.filter(({l}) => !l.items.length || !before.some(o => !ids.has(o.id) && es.some(e => rowKey(e) === rowKey(o))));
+  for (const i of ids) rowOf.delete(i);
+  if (tr) { rowOf.delete(x.id); dropRow(tr) } else render();
+  toast(`Deleted ${name}` + (es.length > 1 ? ` and its ${es.length} seasons and specials` : '') + (left.length ? `, also from ${left.length > 1 ? left.length + ' watchlists' : `“${left[0].l.name}”`}` : ''), () => {
+    dl = read(K.dl, dl);
+    for (const i of ids) delete gone[i]; for (const i of marks) dl[i] = 1;
+    for (const e of es) if (!list.some(o => o.id === e.id)) list.splice(Math.min(before.indexOf(e), list.length), 0, e);
+    for (const {l, items, seen, wheel} of was) { l.items = uniq([...items, ...l.items]); l.seen = {...l.seen, ...seen}; l.wheel = uniq([...wheel, ...(l.wheel || [])]) }
     write(K.gone, gone); write(K.dl, dl); write(K.list, list); saveLists();
   });
 }
-function removeFromList(e, tr) {
-  const l = curList(), saw = seen(e);
-  l.items = l.items.filter(i => i !== e.id); saveLists(); dropRow(tr); drawLists();
-  toast(`Removed ${enName(e)} from “${l.name}”`, () => { l.items.push(e.id); if (saw) l.seen[e.id] = 1; saveLists() });
+function removeFromList(x, tr) {
+  const l = curList(), ids = new Set(entries(x).map(e => e.id)), items = l.items.filter(i => ids.has(i)), saw = Object.keys(l.seen || {}).filter(i => ids.has(entryId(i)));
+  l.items = l.items.filter(i => !ids.has(i)); saveLists(); dropRow(tr); drawLists();
+  toast(`Removed ${enName(x)} from “${l.name}”`, () => { l.items.push(...items); for (const i of saw) l.seen[i] = 1; saveLists() });
 }
+function setTicks(us, on) {                      // us: seasons, on whichever page is open
+  if (watching()) { const l = curList(); l.seen ||= {}; for (const u of us) if (on) l.seen[u.id] = 1; else delete l.seen[u.id]; return saveLists() }
+  dl = read(K.dl, dl);                           // pick up ticks made in another tab
+  for (const u of us) if (on) dl[u.id] = 1; else delete dl[u.id];
+  write(K.dl, dl);
+  if (!on) extras(); else if (closeFinished()) drawRequests();
+}
+
+/* ---------- one show, opened ---------- */
+let opened = null;                               // an entry of the show in the window
+function openShow(x) { opened = leadId(x); drawShow(); $('shdlg').showModal(); $('shbody').scrollTop = 0 }
+function drawShow() {
+  const e0 = list.find(e => e.id === opened);
+  if (!e0) return $('shdlg').close();
+  const x = rowFor(e0), w = watching(), main = seasons(x), extra = specials(x), at = $('shbody').scrollTop;
+  const say = () => { $('shsay').textContent = howMuch(x) || (mark(x) ? '' : 'Not ') + (w ? 'watched' : 'downloaded').replace(/^./, c => mark(x) ? c.toUpperCase() : c) };
+  $('shh').textContent = enName(x); say();
+  const row = u => {
+    const e = u.of || u, li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), pic = document.createElement(u.img ? 'img' : 'span'), names = document.createElement('div'), b = document.createElement('b'), acts = document.createElement('div');
+    const name = u === e && isTV(e) ? 'All seasons' : enName(u);
+    const look = () => { li.className = [ticked(u) ? 'on' : '', w && !dl[u.id] ? 'nodl' : ''].join(' ').trim(); box.checked = ticked(u) };
+    box.type = 'checkbox'; box.setAttribute('aria-label', `${w ? 'Watched' : 'Downloaded'}: ${name}`);
+    box.onchange = () => { setTicks([u], box.checked); look(); say(); redraw(e); count() };
+    pic.className = 'pic'; if (u.img) { pic.alt = ''; pic.loading = 'lazy'; pic.referrerPolicy = 'no-referrer'; pic.src = u.img }
+    names.className = 'names'; b.textContent = name; names.append(b);
+    const line = t => { if (t) { const s = document.createElement('span'); s.className = 'sub'; s.textContent = t; names.append(s) } };
+    const from = showDate(u.d0) || u.yr || '', to = showDate(lastDate(u)), nx = nextAt(u);
+    line([from && to && from !== to ? `${from} to ${to}` : from, u.air === 2 ? 'not out yet' : u.air && u.ea !== undefined && u.ea !== u.ep ? (u.ep ? `${u.ea} of ${u.ep} episodes out` : `${u.ea} episodes so far`) : u.ep ? `${u.ep} episode${u.ep > 1 ? 's' : ''}` : '', u.rt && showTime(u.rt)].filter(Boolean).join(', '));
+    if (nx) line(`Next episode: ${new Date(nx).toLocaleString(undefined, {weekday:'short', month:'short', day:'numeric', ...(u.nd ? {} : {hour:'numeric', minute:'2-digit'})})}`);
+    line([u.sc && !dl[u.id] && `Rated ${u.sc.toFixed(1)} on ${u.sf}`, w && !dl[u.id] && 'Not downloaded'].filter(Boolean).join(', '));
+    lab.append(box, pic, names); li.append(lab, acts); acts.className = 'acts'; look();
+    if (!w && u === e && !e.k) {
+      const act = (t, cls, f) => { const y = document.createElement('button'); y.className = cls; y.textContent = t; y.setAttribute('aria-label', `${t}: ${name}`); y.onclick = f; acts.append(y) };
+      if (x.members) {
+        if (e.added) acts.append(ownControls(e, true)); else { const st = document.createElement('span'); st.className = 'sub'; st.textContent = e.st; acts.append(st) }
+        act('Show separately', 'btn', () => split(e, true)); act('Delete', 'del', () => { if (opened === e.id) opened = entries(x).find(o => o !== e).id; deleteEntry(e) });
+      } else if (e.sep) act('Put back with its show', 'btn', () => split(e, false));
+    }
+    return li;
+  };
+  const body = $('shbody'), list_ = us => { const u = document.createElement('ul'); u.append(...us.map(row)); return u }, head = t => { const h = document.createElement('h3'); h.textContent = t; return h };
+  body.replaceChildren(list_(main), ...(extra.length ? [head('Specials'), list_(extra)] : []));
+  body.scrollTop = at;
+}
+function split(e, on) {                          // AniList sometimes links shows a person sees as different ones
+  const was = lists.filter(l => hasMember(rowFor(e), new Set(l.items)));
+  if (on) { e.sep = 1; if (opened === e.id) opened = list.find(o => o !== e && !o.k && o.fam === e.fam && !o.sep)?.id || e.id } else delete e.sep;
+  for (const l of was) if (!l.items.includes(e.id)) l.items.push(e.id);
+  if (on) for (const l of was) { const rest = list.find(o => rowKey(o) === 'f' + e.fam); if (rest && !l.items.some(i => rowKey(list.find(o => o.id === i) || e) === 'f' + e.fam)) l.items.push(rest.id) }
+  write(K.list, list); saveLists(); render();
+  toast(on ? `${enName(e)} now has its own row` : `${enName(e)} is back with its show`);
+}
+$('shclose').onclick = () => $('shdlg').close();
+$('shdlg').addEventListener('click', ev => { if (ev.target === $('shdlg')) $('shdlg').close() });
 function makeRow(e) {
   const tr = document.createElement('tr');
   for (let i = 0; i < 14; i++) tr.insertCell();
@@ -719,30 +875,26 @@ function makeRow(e) {
   const lab = document.createElement('label'), box = document.createElement('input');
   box.type = 'checkbox'; lab.append(box); tr.cells[0].append(lab);
   box.addEventListener('change', () => {
-    if (watching()) {
-      const l = curList(); l.seen ||= {};
-      if (box.checked) l.seen[e.id] = 1; else delete l.seen[e.id];
-      saveLists(); tr.classList.toggle('on', box.checked); return count();
-    }
-    dl = read(K.dl, dl);                       // pick up ticks made in another tab
-    if (box.checked) dl[e.id] = 1; else delete dl[e.id];
-    write(K.dl, dl);
-    fill(tr, e); if (!box.checked) extras();
-    if (box.checked && closeFinished()) drawRequests();
-    tr.className = box.checked ? 'on' : '';    // row stays put, so a mis-click is easy to undo
-    count();
+    const x = tr.row, us = seasons(x), out = us.filter(isOut), on = box.checked, all = !on ? parts(x) : out.length ? out : us, before = all.filter(ticked), page = views.page, l = curList(), later = on ? us.length - all.length : 0;
+    setTicks(all, on); fill(tr, x); count();       // the row stays put, so a mis-click is easy to undo
+    const wait = later ? `${later} more ${later > 1 ? 'are' : 'is'} not out yet.` : '';
+    if (on && before.length === all.length) toast(`Every season of ${enName(x)} that is out is already ticked. ${wait} To change one, open the show.`);
+    else if (all.length > 1 || later) toast([`${on ? 'Ticked' : 'Unticked'} ${all.length} season${all.length > 1 ? 's' : ''} of ${enName(x)}`, wait].filter(Boolean).join('. '), () => {
+      if (views.page !== page || watching() && curList() !== l) return;
+      setTicks(all, false); setTicks(before, true);
+    });
   });
   const del = document.createElement('button');
   del.className = 'del';
-  del.onclick = () => watching() ? removeFromList(e, tr) : deleteEntry(e, tr);
+  del.onclick = () => watching() ? removeFromList(tr.row, tr) : deleteEntry(tr.row, tr);
   tr.cells[13].append(del);
   fill(tr, e);
   return tr;
 }
 const sortVal = {
-  dl:e => mark(e) ? 0 : 1, img:e => e.img ? 0 : 1, en:enName, ja:jaName,
+  dl:e => mark(e) ? 0 : seasons(e).some(ticked) ? 1 : 2, img:e => e.img ? 0 : 1, en:enName, ja:jaName,
   d0:e => e.d0 || (e.yr ? String(e.yr) : ''), d1:e => nextAt(e) ? new Date(e.nx).toISOString() : lastDate(e),
-  sn:e => e.sn, ep:e => e.ep || e.ea, rt:e => e.rt, g:e => (e.g || []).join(', '),
+  sn:e => e.ty !== 'show' ? 0 : isTV(e) && !e.ss?.length ? e.sn : e.members || !e.sp ? seasons(e).length : 0, ep:e => e.ep || e.ea, rt:e => e.rt, g:e => (e.g || []).join(', '),
   st:e => { const i = STATUSES.indexOf(e.st); return i < 0 ? 9 : i },
   sc:e => e.sc,
   dr:e => dl[e.id] ? '' : e.dr || ''
@@ -762,8 +914,8 @@ function matches(e) {
   for (const k of ['sn','ep','rt','sc']) { const t = numFilter(f(k)); if (t && !(sortVal[k](e) && t(sortVal[k](e)))) return false }
   return (!f('dl') || prio() || (f('dl') === '1') === mark(e))
     && (!f('img') || (f('img') === '1') === !!e.img)
-    && (!f('en') || fold(enName(e)).includes(fold(f('en'))))
-    && (!f('ja') || fold([jaName(e), e.ja].join(' ')).includes(fold(f('ja'))))
+    && (!f('en') || entries(e).some(x => fold(enName(x)).includes(fold(f('en')))))
+    && (!f('ja') || entries(e).some(x => fold([jaName(x), x.ja].join(' ')).includes(fold(f('ja')))))
     && (!f('d0') || fold(`${sortVal.d0(e)} ${showDate(e.d0)}`).includes(fold(f('d0'))))
     && (!f('d1') || (f('d1') === 'next' ? !!nextAt(e) : f('d1') === 'air' ? e.air === 1 : !e.air && !!e.d1))
     && (!picked || (e.g?.length ? e.g : [NOGENRE]).some(g => picked.includes(g)))
@@ -822,7 +974,9 @@ addEventListener('scroll', placeGenres, {passive:true});
 addEventListener('resize', placeGenres);
 let shown = 0;
 function render() {
-  closeFinished(); drawPlexBar();
+  settleSeasons(); closeFinished(); drawPlexBar();
+  { const now = new Set(rowsOf(list).map(x => x.id)); for (const i of rowOf.keys()) if (!now.has(i)) rowOf.delete(i) }
+  if ($('shdlg').open) drawShow();
   const r = requesting(); $('requested').hidden = !r; drawRequests();
   $('tabrow').hidden = r;
   if (r) {
@@ -863,12 +1017,12 @@ function render() {
     th.setAttribute('aria-sort', th.dataset.k !== key ? 'none' : ui.dir > 0 ? 'ascending' : 'descending');
   count();
 }
-const sum = es => es.reduce((n, e) => n + (e.rt || 0), 0);
+const sum = us => us.reduce((n, u) => n + (u.rt || 0), 0);
 function progress() {
   const all = watching() ? base() : [], show = all.length > 0;
   $('prog').hidden = !show; document.querySelector('header').classList.toggle('mid', show);
   if (!show) return;
-  const total = sum(all), done = sum(all.filter(seen)), pct = total ? Math.floor(done / total * 100) : 0, unknown = all.filter(e => !e.rt).length;
+  const every = all.flatMap(parts), total = sum(every), done = sum(every.filter(seen)), pct = total ? Math.floor(done / total * 100) : 0, unknown = all.filter(e => !e.rt).length;
   $('ptext').textContent = total ? `Watched ${showTime(done)} of ${showTime(total)}` : 'Runtime not known yet';
   $('ppct').textContent = total ? pct + '%' : '';
   $('pbarw').setAttribute('aria-valuenow', pct); $('pbarw').firstChild.style.width = (total ? done / total * 100 : 0) + '%';
@@ -879,7 +1033,7 @@ function count() {
   if (requesting()) { const n = openRequests().length; return void ($('count').textContent = n ? `${n} open request${n > 1 ? 's' : ''}` : '') }
   const all = base();
   if (!all.length) return void ($('count').textContent = '');
-  const tab = all.filter(inTab), n = tab.filter(e => dl[e.id]).length;
+  const tab = all.filter(inTab), n = tab.filter(watching() ? anyDl : mark).length;
   if (watching()) $('count').textContent = `${tab.length} title${tab.length === 1 ? '' : 's'}` + (n < tab.length ? `, ${tab.length - n} not downloaded (in italics)` : '') + (shown < tab.length ? `, showing ${shown}` : '');
   else if (prio()) $('count').textContent = `${tab.length} ${{show:'anime shows ', movie:'anime movies ', tv:'TV shows ', film:'movies '}[ui.tab] || ''}not downloaded` + (shown < tab.length ? `, showing ${shown}` : '');
   else $('count').textContent = `${n} of ${tab.length} ${{show:'anime shows ', movie:'anime movies ', tv:'TV shows ', film:'movies '}[ui.tab] || ''}downloaded` + (shown < tab.length ? `, showing ${shown}` : '');
@@ -921,7 +1075,7 @@ $('tform').addEventListener('submit', async ev => {
 // FORMAT goes up whenever the cloud copy starts holding something older versions of this app would drop. A device that finds a
 // higher number than its own stops and asks to be updated. Versions from before this check look for `data`, which format 2 on
 // calls `body`, so they stop too ("could not be read, so nothing was changed").
-const FORMAT = 3;                                // 3: links between entries and Plex titles
+const FORMAT = 4;                                // 3: links between entries and Plex titles; 4: ticks per season
 const FILES = {list:'titles.json.gz', marks:'marks.json.gz'};
 const b64 = buf => { let t = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 32768) t += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(t) };
 const unb64 = t => Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0));
@@ -958,7 +1112,7 @@ function hash(t) {
   a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
 }
-const EDITED = ['st','ty','k'];                               // the parts of an entry a person can change by hand
+const EDITED = ['st','ty','k','sep'];                               // the parts of an entry a person can change by hand
 const digest = e => [hash(canon(e)), ...EDITED.map(k => e[k] ?? '')];
 // ticks and watchlists as one flat table:  d ticked, g deleted, p profile name, q which profile a list is in, l Plex title an entry goes with, n Plex title turned down for an entry, w list name, i on list, s watched, h on wheel
 function flatMarks() {
@@ -1010,7 +1164,7 @@ function mergeTitles(base, mine, theirs, dropped) {
     if (cm === ct || b && hash(ct) === b[0]) { out.set(id, m); continue }
     if (b && hash(cm) === b[0]) { out.set(id, t); continue }
     const e = {...((t.at || 0) >= (m.at || 0) ? t : m)};                             // both changed: newest details, and whichever side was edited by hand
-    EDITED.forEach((k, i) => { const v = (b && (m[k] ?? '') !== b[i + 1] ? m : t)[k]; if (v === undefined) delete e[k]; else e[k] = v });
+    EDITED.forEach((k, i) => { const v = (b && (m[k] ?? '') !== (b[i + 1] ?? '') ? m : t)[k]; if (v === undefined) delete e[k]; else e[k] = v });
     out.set(id, e);
   }
   return out;
@@ -1172,7 +1326,7 @@ function changeRequest(id, change) {
 }
 function closeFinished() {                      // a request is done once its title is ticked as downloaded
   let n = 0;
-  for (const x of openRequests()) { const e = entryFor(x); if (e && dl[e.id]) { changeRequest(x.id, {status:'done', entry:e.id}); n++ } }
+  for (const x of openRequests()) { const e = entryFor(x); if (e && got(e)) { changeRequest(x.id, {status:'done', entry:e.id}); n++ } }
   return n;
 }
 function drawRequests() {
@@ -1242,7 +1396,7 @@ const itemOf = m => {
     al:kind === 'anime' && !m.tm ? m.id : 0, mal:m.idMal || 0, src:m.src || '', tm:m.tm || 0};
 };
 function requestButton(m, e) {
-  if (e) return sayHave(dl[e.id] ? 'Already downloaded' : 'Already in Downloads');
+  if (e && !(e.auto && !got(e))) return sayHave(got(e) ? 'Already downloaded' : 'Already in Downloads');
   const item = itemOf(m), names = [item.title.english, item.title.romaji].filter(Boolean).map(norm);
   if (openRequests().some(x => x.kind === item.kind && (item.al && x.al === item.al || yearOK(x.year, item.year) && (!x.ty || !item.ty || x.ty === item.ty) && [x.title.english, x.title.romaji].some(t => t && names.includes(norm(t)))))) return sayHave('Already requested');
   const b = document.createElement('button');
@@ -1314,7 +1468,7 @@ async function syncRequests() {
 }
 async function shareLibrary() {
   if (!relayInfo()) return;
-  const text = JSON.stringify({app:'anime-tracker', kind:'library', titles:list.map(e => [cat(e), e.yr || 0, e.mal || 0, e.al || 0, dl[e.id] ? 1 : 0, ...uniq([e.en, e.ro, e.ja, e.title].map(t => t && norm(t)))])});
+  const text = JSON.stringify({app:'anime-tracker', kind:'library', titles:list.filter(e => !e.auto || got(e)).map(e => [cat(e), e.yr || 0, e.mal || 0, e.al || 0, got(e) ? 1 : 0, ...uniq([e.en, e.ro, e.ja, e.title].map(t => t && norm(t)))])});
   const h = hash(text), base = read(K.cbase, {});
   if (base.lib === h || base.lib && (looking || Date.now() - base.libAt < 10 * 60e3)) return;     // at most every ten minutes, to keep the repository small
   const f = await github(`repos/${cloud.repo}/contents/library.json`);
@@ -1339,7 +1493,7 @@ function drawLists() {
   $('prof').replaceChildren(...allProfiles().map(p => new Option(p.name, p.id))); $('prof').value = curProfile().id;
   $('wlists').replaceChildren(...myLists().map(l => {
     const b = document.createElement('button'), n = document.createElement('span');
-    b.textContent = l.name; b.title = l.name; n.textContent = l.items.length; b.append(n);
+    b.textContent = l.name; b.title = l.name; { const ids = new Set(l.items); n.textContent = new Set(list.filter(e => ids.has(e.id)).map(rowKey)).size } b.append(n);
     b.setAttribute('aria-pressed', l === cur);
     b.onclick = () => { openList(l); hideToast(); render(); toTop(); $('wlists').querySelector('[aria-pressed=true]').focus() };
     return b;
@@ -1349,7 +1503,7 @@ function drawLists() {
 /* ---------- wheel ---------- */
 const COLORS = ['#f2b134','#4fb286','#ee7a66','#7ba4f4','#cf8fdc','#7cc4d8','#f39a5f','#a9c94f'];
 let turn = 0, spinTimer = 0;                    // degrees turned so far; the pointer sits at 0 degrees, on the right
-const onWheel = () => { const ids = new Set(curList()?.wheel); return base().filter(e => ids.has(e.id)).sort((a, b) => coll.compare(enName(a), enName(b))) };
+const onWheel = () => { const ids = new Set(curList()?.wheel); return base().filter(e => hasMember(e, ids)).sort((a, b) => coll.compare(enName(a), enName(b))) };
 function svg(tag, attrs, text) {
   const x = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const k in attrs) x.setAttribute(k, attrs[k]);
@@ -1363,7 +1517,7 @@ function drawWheel() {
   $('disc').replaceChildren(...(n ? es.map((e, i) => {
     const g = svg('g', {}), c = i === n - 1 && n > 1 && i % 8 === 0 ? 3 : i % 8, name = enName(e);    // neighbours never share a colour
     g.append(n === 1 ? svg('circle', {r:100, fill:COLORS[0]}) : svg('path', {fill:COLORS[c], d:`M0 0 L${at(i * step, 100)} A100 100 0 0 1 ${at((i + 1) * step, 100)} Z`}));
-    if (size > 3.4) g.append(svg('text', {x:88, 'text-anchor':'end', 'dominant-baseline':'central', 'font-size':size.toFixed(2), 'font-style':dl[e.id] ? 'normal' : 'italic', transform:`rotate(${(i + .5) * step})`},
+    if (size > 3.4) g.append(svg('text', {x:88, 'text-anchor':'end', 'dominant-baseline':'central', 'font-size':size.toFixed(2), 'font-style':anyDl(e) ? 'normal' : 'italic', transform:`rotate(${(i + .5) * step})`},
       name.length > room ? name.slice(0, room - 1).trim() + '…' : name));
     return g;
   }) : [svg('circle', {r:100, fill:'var(--line)'})]));
@@ -1374,22 +1528,22 @@ function drawWheel() {
 }
 function drawPicks() {
   const q = fold($('sq').value.trim()), on = new Set(curList().wheel);
-  const hits = base().filter(e => !q || fold([enName(e), jaName(e), e.ja].join(' ')).includes(q)).sort((a, b) => coll.compare(enName(a), enName(b)));
+  const hits = base().filter(x => !q || entries(x).some(e => fold([enName(e), jaName(e), e.ja].join(' ')).includes(q))).sort((a, b) => coll.compare(enName(a), enName(b)));
   $('spick').replaceChildren(...hits.map(e => {
-    const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), names = document.createElement('span'), t = document.createElement(dl[e.id] ? 'span' : 'em'), sub = document.createElement('span');
-    box.type = 'checkbox'; box.checked = on.has(e.id);
-    box.onchange = () => { const l = curList(); setWheel(box.checked ? [...(l.wheel || []), e.id] : l.wheel.filter(i => i !== e.id)) };
+    const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input'), names = document.createElement('span'), t = document.createElement(anyDl(e) ? 'span' : 'em'), sub = document.createElement('span');
+    box.type = 'checkbox'; box.checked = hasMember(e, on);
+    box.onchange = () => { const l = curList(); setWheel(box.checked ? [...(l.wheel || []), leadId(e)] : l.wheel.filter(i => !hasMember(e, new Set([i])))) };
     names.className = 'names'; t.textContent = enName(e);
-    sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.rt && showTime(e.rt), seen(e) && 'watched'].filter(Boolean).join(', ');
+    sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.rt && showTime(e.rt), mark(e) && 'watched'].filter(Boolean).join(', ');
     names.append(t, sub); lab.append(box, names); li.append(lab);
     return li;
   }));
   if (!hits.length) { const p = document.createElement('p'); p.textContent = 'No title on this watchlist matches.'; $('spick').append(p) }
 }
-function setWheel(ids) { curList().wheel = uniq(ids); saveLists(); drawWheel() }
+function setWheel(ids) { const by = new Map(list.map(e => [e.id, rowKey(e)])); curList().wheel = [...new Map(ids.map(i => [by.get(i), i])).values()]; saveLists(); drawWheel() }
 $('wspin').onclick = () => { $('sh').textContent = `Spin “${curList().name}”`; $('sq').value = ''; drawPicks(); drawWheel(); $('sdlg').showModal() };
 $('sq').addEventListener('input', drawPicks);
-$('sall').onclick = () => { setWheel([...(curList().wheel || []), ...base().filter(e => !seen(e)).map(e => e.id)]); drawPicks() };
+$('sall').onclick = () => { setWheel([...(curList().wheel || []), ...base().filter(e => !mark(e)).map(leadId)]); drawPicks() };
 $('snone').onclick = () => { setWheel([]); drawPicks() };
 $('sclose').onclick = () => $('sdlg').close();
 $('sdlg').addEventListener('click', ev => { if (ev.target === $('sdlg')) $('sdlg').close() });
@@ -1417,10 +1571,10 @@ $('spin').onclick = () => {
 function showWinner(e) {
   const pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div'), t = document.createElement('b'), sub = document.createElement('span'), off = document.createElement('button');
   pic.className = 'pic'; if (e.img) { pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
-  names.className = 'names'; t.textContent = enName(e); if (!dl[e.id]) t.style.fontStyle = 'italic';
-  sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.rt && showTime(e.rt), dl[e.id] ? '' : 'not downloaded'].filter(Boolean).join(', ');
+  names.className = 'names'; t.textContent = enName(e); if (!anyDl(e)) t.style.fontStyle = 'italic';
+  sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.rt && showTime(e.rt), howMuch(e), anyDl(e) ? '' : 'not downloaded'].filter(Boolean).join(', ');
   off.className = 'btn'; off.textContent = 'Take off wheel';
-  off.onclick = () => { setWheel(curList().wheel.filter(i => i !== e.id)); drawPicks(); if (!$('spin').disabled) $('spin').focus() };
+  off.onclick = () => { setWheel(curList().wheel.filter(i => !hasMember(e, new Set([i])))); drawPicks(); if (!$('spin').disabled) $('spin').focus() };
   names.append(t, sub); $('won').replaceChildren(pic, names, off);
 }
 
@@ -1605,7 +1759,7 @@ async function openFile(file) {
       });
       list = fresh.map(e => {
         const o = old.get(e.id);
-        return o ? {...Object.fromEntries([...INFO, 'at', 'v', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
+        return o ? {...Object.fromEntries([...INFO, 'at', 'v', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa', 'sep'].filter(k => k in o).map(k => [k, o[k]])), ...e, en:e.en || o.en, ro:o.ro, ja:e.ja || o.ja, img:e.img || o.img, ty:e.ty || o.ty, yr:o.yr, done:o.done, ...(o.mt ? {mt:o.mt} : {}),
           ...(o.mt === 2 ? {k:o.k, ty:o.ty, src:o.src, en:o.en, ro:o.ro, ja:o.ja, img:o.img} : {})} : e;
       }).concat(mine);
     }
@@ -1632,7 +1786,7 @@ $('backup').onclick = () => {
 /* ---------- covers, names and details: AniList first (50 per request), Jikan for anything it lacks ---------- */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FIELDS = 'idMal title{english romaji native} coverImage{medium} format startDate{year}';
-const CHAIN = 'id format status episodes startDate{year month day} relations{edges{relationType node{id}}}';
+const CHAIN = 'id idMal format status episodes startDate{year month day} relations{edges{relationType node{id}}}';
 const DETAIL = `${FIELDS} ${CHAIN} endDate{year month day} duration genres nextAiringEpisode{airingAt episode}`;
 const GAP = {anilist:2200, jikan:1100, other:600, tv:1100, tmdb:300};
 let run = 0;
@@ -1655,7 +1809,7 @@ const anilist = (query, variables, mine) => request('https://graphql.anilist.co'
 function apply(e, en, ro, ja, img, type, year) {
   e.ty ||= typeOf(type); e.yr = year || 0;
   e.en ||= en || ''; e.ro ||= ro || ''; e.ja ||= ja || ''; e.img ||= img || ''; e.done = 1;
-  const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+  redraw(e);
 }
 function aniInfo(m) {
   const air = m.status === 'NOT_YET_RELEASED' ? 2 : /RELEASING|HIATUS/.test(m.status) ? 1 : 0, movie = m.format === 'MOVIE', n = m.nextAiringEpisode;
@@ -1664,9 +1818,11 @@ function aniInfo(m) {
 }
 // AniList lists each season separately, so seasons are counted by following its sequel and prequel links
 const graph = new Map();
-const addNode = m => graph.set(m.id, {
-  season:/^TV/.test(m.format) || m.format === 'ONA' && (m.episodes === null || m.episodes > 3), out:!/NOT_YET|CANCEL/.test(m.status), start:joinDate(m.startDate) || '9999',
-  next:(m.relations?.edges || []).filter(x => /^(SEQUEL|PREQUEL)$/.test(x.relationType)).map(x => x.node.id)});
+const addNode = m => {
+  const season = /^TV/.test(m.format) || m.format === 'ONA' && (m.episodes === null || m.episodes > 3), special = !season && m.format !== 'MOVIE';
+  graph.set(m.id, {season, movie:m.format === 'MOVIE', mal:m.idMal || 0, out:!/NOT_YET|CANCEL/.test(m.status), dead:/CANCEL/.test(m.status), start:joinDate(m.startDate) || '9999',
+    next:(m.relations?.edges || []).filter(x => /^(SEQUEL|PREQUEL)$/.test(x.relationType) || special && x.relationType === 'PARENT').map(x => x.node.id)});     // a special leads to the show it belongs to
+};
 function family(id) {
   const seen = new Set([id]);
   for (const i of seen) for (const n of graph.get(i)?.next || []) seen.add(n);
@@ -1684,14 +1840,38 @@ async function countSeasons(entries, mine) {
       if (mine !== run) throw Error('stopped');
     }
   }
+  const byAl = new Map(list.filter(e => e.al && !e.k && e.ty === 'show').map(e => [e.al, e]));
   for (const e of entries) {
-    delete e.sn; delete e.si;
-    if (!graph.get(e.al)?.season) continue;                          // OVAs and specials are not seasons
-    const all = family(e.al).filter(i => { const g = graph.get(i); return i === e.al || g?.season && g.out })
-      .sort((a, b) => coll.compare(graph.get(a).start, graph.get(b).start));
-    e.sn = all.length; e.si = all.indexOf(e.al) + 1;
-    const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+    delete e.sn; delete e.si; delete e.sp;
+    const me = graph.get(e.al), all = family(e.al), of = all.filter(i => graph.get(i)?.season && !graph.get(i).dead), was = e.fam;
+    e.fam = Math.min(...(of.length ? of : all.filter(i => !graph.get(i)?.movie).concat(e.al)));
+    if (was && was !== e.fam) for (const o of list) if (o.fam === was) o.fam = e.fam;                   // an earlier season turned up
+    if (me?.season) for (const i of of) if (byAl.has(i)) byAl.get(i).fam = e.fam;
+    if (!me?.season) { if (me) e.sp = 1; continue }                  // OVAs and specials are not seasons
+    const aired = all.filter(i => { const g = graph.get(i); return i === e.al || g?.season && g.out }).sort((a, b) => coll.compare(graph.get(a).start, graph.get(b).start));
+    e.sn = aired.length; e.si = aired.indexOf(e.al) + 1;
   }
+}
+// Seasons AniList knows of that are not in the list yet, so a show's row can say how many of them all are here. One deleted by hand stays away.
+async function addSeasons(entries, mine) {
+  const al = new Set(list.map(e => e.al)), mal = new Set(list.map(e => e.mal).filter(Boolean)), want = new Map();
+  for (const e of entries) if (list.includes(e) && !e.sep && graph.get(e.al)?.season) for (const i of family(e.al)) {
+    const g = graph.get(i);
+    if (g?.season && !g.dead && !al.has(i) && !mal.has(g.mal) && !gone['m' + g.mal] && !gone['a' + i]) want.set(i, e.fam);
+  }
+  const ids = [...want.keys()]; let n = 0;
+  for (let i = 0; i < ids.length; i += 50) {
+    for (const m of await anilist(`query($al:[Int]){Page(perPage:50){media(id_in:$al){${DETAIL}}}}`, {al:ids.slice(i, i + 50)}, mine)) {
+      if (list.some(e => e.al === m.id || m.idMal && e.mal === m.idMal)) continue;
+      const e = {id:m.idMal ? 'm' + m.idMal : 'a' + m.id, mal:m.idMal || 0, title:m.title.romaji || m.title.english || m.title.native || '', en:'', ro:'', ja:'', img:'', st:'Plan to watch', ty:'show', added:1, auto:1};
+      if (gone[e.id]) continue;
+      applyAni(e, m); e.fam = want.get(m.id); list.push(e); n++;
+    }
+    write(K.list, list);
+    await sleep(GAP.anilist);
+    if (mine !== run) throw Error('stopped');
+  }
+  return n;
 }
 function jikanInfo(d) {
   const movie = d.type === 'Movie', air = d.status === 'Currently Airing' ? 1 : /not yet/i.test(d.status) ? 2 : 0, t = d.duration || '';
@@ -1704,7 +1884,11 @@ async function tvInfo(id, mine) {
   const now = Date.now(), eps = (x._embedded?.episodes || []).filter(p => p.airstamp || p.airdate).map(p => ({...p, t:Date.parse(p.airstamp || p.airdate)}));
   const past = eps.filter(p => p.t <= now), next = eps.filter(p => p.t > now).sort((a, b) => a.t - b.t)[0];
   const air = x.status === 'Ended' ? 0 : past.length ? 1 : 2;
-  return {g:genres(x.genres?.length ? x.genres : [x.type === 'Scripted' ? '' : x.type]), d0:x.premiered, d1:past.map(p => p.airdate).sort().at(-1), air,
+  const ss = [...new Set(eps.map(p => p.season))].sort((a, b) => a - b).map(n => {
+    const of = eps.filter(p => p.season === n), aired = of.filter(p => p.t <= now), days = of.map(p => p.airdate).filter(Boolean).sort();
+    return [n, of.length, aired.length, aired.reduce((m, p) => m + (p.runtime || x.averageRuntime || x.runtime || 0), 0), days[0] || '', aired.length ? aired.map(p => p.airdate).sort().at(-1) || '' : ''];
+  });
+  return {ss, g:genres(x.genres?.length ? x.genres : [x.type === 'Scripted' ? '' : x.type]), d0:x.premiered, d1:past.map(p => p.airdate).sort().at(-1), air,
     nx:next?.t, nn:next && (next.number ? `S${next.season} E${next.number}` : ''), nd:next && !next.airtime ? 1 : 0, ep:past.length, rt:past.reduce((n, p) => n + (p.runtime || x.averageRuntime || x.runtime || 0), 0), sn:new Set(past.map(p => p.season)).size};
 }
 const wikidata = (ids, props, mine) => request('https://www.wikidata.org/w/api.php?' + new URLSearchParams({action:'wbgetentities', format:'json', origin:'*', props, languages:'en', ids:ids.join('|')}), {}, mine).then(j => j?.entities || {});
@@ -1759,8 +1943,12 @@ async function tmdbInfo(ty, id, mine) {
   if (ty === 'movie') return {...base, d0:x.release_date, rt:x.runtime};
   const last = x.last_episode_to_air, next = x.next_episode_to_air, out = last ? (x.seasons || []).filter(s => s.season_number > 0 && s.season_number <= last.season_number) : [];
   const ep = last ? out.reduce((n, s) => n + (s.season_number < last.season_number ? s.episode_count : 0), 0) + last.episode_number : 0;
+  const each = x.episode_run_time?.[0] || last?.runtime || 0, ss = (x.seasons || []).filter(s => s.season_number > 0 && s.episode_count).map(s => {
+    const n = s.season_number, ea = !last || n > last.season_number ? 0 : n < last.season_number ? s.episode_count : Math.min(last.episode_number, s.episode_count);
+    return [n, s.episode_count, ea, ea * each, s.air_date || '', n === last?.season_number ? last.air_date || '' : ''];
+  });
   const [y, m, d] = (next?.air_date || '').split('-').map(Number);
-  return {...base, d0:x.first_air_date, d1:last?.air_date, air:/^(Ended|Cancell?ed)$/.test(x.status) ? 0 : last ? 1 : 2, ep, sn:out.length, rt:ep * (x.episode_run_time?.[0] || last?.runtime || 0),
+  return {...base, ss, d0:x.first_air_date, d1:last?.air_date, air:/^(Ended|Cancell?ed)$/.test(x.status) ? 0 : last ? 1 : 2, ep, sn:out.length, rt:ep * (x.episode_run_time?.[0] || last?.runtime || 0),
     ...(d ? {nx:new Date(y, m - 1, d, 23, 59).getTime(), nd:1, nn:`S${next.season_number} E${next.episode_number}`} : {})};   // TMDB gives the day, not the time
 }
 const hasGaps = e => !e.img || !e.g || !e.d0 || !e.rt && e.air !== 2;
@@ -1787,7 +1975,7 @@ function wantsDigital(e) {
    Looked up for titles that are not downloaded, while Prioritize downloads is on.   sc the rating, sf its source, sa when it was looked up */
 async function extras() { await digitalDates(); await ratings() }
 function wantsRating(e) {
-  if (dl[e.id] || needsLookup(e)) return false;
+  if (got(e) || needsLookup(e)) return false;
   return !e.sa || (Date.now() - e.sa) / 864e5 > (e.air || new Date().getFullYear() - (e.yr || 0) < 2 ? 7 : 60);
 }
 async function ratings() {
@@ -1799,7 +1987,7 @@ async function ratings() {
     delete e.sc; delete e.sf;
     if (n > 0) { e.sc = Math.round(n * 10) / 10; e.sf = from }
     e.sa = Date.now();
-    const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+    redraw(e);
   };
   const go = () => prio() && !looking;                                     // a lookup starts this again when it ends
   let misses = 0, n = 0;
@@ -1854,7 +2042,7 @@ async function digitalDates() {
         if (id && !e.tm) e.tid = id;
         if (best) { e.dr = best.d; if (best.c !== REGION) e.dc = best.c }
         e.da = Date.now(); misses = 0;
-        const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+        redraw(e);
       } catch (err) { if (/401/.test(err.message) || ++misses >= 3) break }
       if (++n % 20 === 0) write(K.list, list);
       await sleep(GAP.tmdb);
@@ -1876,7 +2064,7 @@ async function fillFromTmdb(e, mine) {
   if (!x) return false;
   e.img ||= x.img;
   if (main) { setInfo(e, {...x, g:e.g || x.g, d0:e.d0 || x.d0, ...(e.ty === 'movie' && e.rt ? {rt:e.rt} : {})}); e.tm = id; e.mt ||= 1; e.done = 1; e.yr ||= parseInt(x.d0) || 0; if (!e.ty) e.ty = 'show' }
-  else for (const k of ['g','d0','rt']) if (!e[k] && x[k] && x[k].length !== 0) e[k] = x[k];
+  else for (const k of ['g','d0','rt','ss']) if (!e[k] && x[k] && x[k].length !== 0) e[k] = x[k];
   return true;
 }
 const bare = t => t.replace(/\s*\((US|UK|AU|CA|NZ)\)$/i, '');
@@ -1887,7 +2075,7 @@ function stale(e) {                                         // things that chang
   if (e.nx && e.nx < now) return e.at < e.nx || age > 6 * HOUR;
   return e.air ? age > 72 * HOUR : !e.k && e.ty === 'show' && age > 720 * HOUR;
 }
-const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 2 || stale(e);
+const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 3 || stale(e);
 const lookup = () => { looking++; return runLookup().finally(() => { looking--; lookedOnce = true; followPlex(); extras() }) };
 async function runLookup() {
   const mine = ++run, todo = list.filter(needsLookup);
@@ -1930,12 +2118,12 @@ async function runLookup() {
   misses = 0;
   for (const e of byName) {
     if (misses >= 3) { failed++; continue }
-    if (e.mt === 2 && e.tm) { e.done = 1; e.at = Date.now(); e.v = 2; left--; continue }     // picked from TMDB by hand
+    if (e.mt === 2 && e.tm) { e.done = 1; e.at = Date.now(); e.v = 3; left--; continue }     // picked from TMDB by hand
     try {
       const al = e.al || +/^a(\d+)$/.exec(e.id)?.[1];
       const [m] = al ? await anilist(`query($id:Int){Page(perPage:1){media(id:$id,type:ANIME){${DETAIL}}}}`, {id:al}, mine)
         : await anilist(`query($q:String){Page(perPage:1){media(search:$q,type:ANIME){${DETAIL}}}}`, {q:e.title}, mine);
-      if (m) applyAni(e, m); else { e.done = 1; e.yr ||= 0; e.at = Date.now(); e.v = 2 }
+      if (m) applyAni(e, m); else { e.done = 1; e.yr ||= 0; e.at = Date.now(); e.v = 3 }
       misses = 0; left--;
     } catch { if (mine !== run) return; misses++; failed++ }
     write(K.list, list); tell();
@@ -1945,7 +2133,11 @@ async function runLookup() {
   const anime = todo.filter(e => !e.k && e.al && e.ty === 'show');
   if (anime.length) {
     note('Counting seasons…');
-    try { await countSeasons(anime, mine) }
+    try {
+      await countSeasons(anime, mine);
+      const n = await addSeasons(anime, mine);
+      if (n) { render(); if ($('toast').hidden) toast(`Found ${n} more season${n > 1 ? 's' : ''} of shows in your list`) }
+    }
     catch { if (mine !== run) return; for (const e of anime) e.at = 0; failed += anime.length }
     write(K.list, list);
   }
@@ -1961,7 +2153,7 @@ async function runLookup() {
         setInfo(e, {g:has.g || more.g, d0:has.d0 || more.d0, rt:has.rt || more.rt});
       }
       e.done = 1; e.yr ||= 0;
-      const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+      redraw(e);
       misses = 0; left--;
     } catch { if (mine !== run) return; misses++; failed++ }
     if (i % 5 === 4 || i === others.length - 1) write(K.list, list);
@@ -1978,7 +2170,7 @@ async function runLookup() {
       const missed = needsLookup(e);
       try {
         if (await fillFromTmdb(e, mine) && missed) failed--;
-        const tr = rowOf.get(e.id); if (tr) fill(tr, e);
+        redraw(e);
         misses = 0;
       } catch (err) {
         if (mine !== run) return;
@@ -2075,10 +2267,11 @@ function matchPlex(items) {
 const k0 = (n, w) => n.keys.some(k => k.startsWith(w + ' '));
 
 const plexName = x => x.names[0] + (x.yr && !x.names[0].endsWith(`(${x.yr})`) ? ` (${x.yr})` : '');
-function plexRow({e, x, why}, on) {
+function plexRow(hit, on) {
+  const {e, x, why} = hit;
   const li = document.createElement('li'), lab = document.createElement('label'), box = document.createElement('input');
   const pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div');
-  box.type = 'checkbox'; box.checked = on; box.dataset.id = e.id; box.with = x;
+  box.type = 'checkbox'; box.checked = on; box.dataset.id = e.id; box.hit = hit;
   pic.className = 'pic'; if (e.img) { pic.loading = 'lazy'; pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
   names.className = 'names'; names.textContent = enName(e) + (e.yr ? ` (${e.yr})` : '');
   for (const t of [`Plex: ${plexName(x)}${x.seasons ? `, ${x.seasons} season${x.seasons > 1 ? 's' : ''}` : ''}`, why]) if (t) {
@@ -2095,14 +2288,60 @@ function comparePlex(items) {
     const e = x.names.flatMap(n => have.get(x.ty + '|' + norm(n)) || []).find(e => yearOK(e.yr, x.yr));
     if (e) { known.push({e, x}); for (const k of ['d0','rt','g']) if (!e[k] && x[k]?.length !== 0 && x[k]) e[k] = x[k] } else left.push(x);
   }
-  const m = matchPlex(left);
-  m.sure.push(...known);
-  return m;
+  // each match becomes {e, x, set}, where set lists the seasons it ticks, each with the Plex title and season it goes with
+  const m = matchPlex(left), sure = [], check = [];
+  for (const {e, x} of known) {
+    const k = plexKey(x), us = unitsOf(e);
+    if (us[0] === e) { sure.push({e, x, set:[[e.id, k]]}); continue }                            // a movie, or a show whose seasons are not known
+    const out = us.filter(isOut), nums = x.s?.map(n => n[0]).filter(n => n > 0), hit = nums ? us.filter(u => nums.includes(u.n)) : [];
+    const set = us => us.map(u => [u.id, `${k}#${u.n}`]);
+    if (hit.length) sure.push({e, x, set:set(hit)});
+    else if (!nums && x.seasons >= out.length) sure.push({e, x, set:set(out)});
+    else if (out.length) check.push(!nums && x.seasons ? {e, x, set:set(out.slice(0, x.seasons)), why:`You have ${x.seasons} of ${out.length} seasons. Yes ticks the first ${x.seasons > 1 ? x.seasons : 'one'}`}
+      : {e, x, set:set(out), why:nums ? 'Plex numbers the seasons differently. Yes ticks all of them' : 'Plex did not say which seasons you have. Yes ticks all of them'});
+  }
+  // Anime: Plex has seasons 1, 2, 3 under one show, and here each is an entry. Episode counts tell which is which.
+  const byId = new Map(m.sure.map(o => [o.e.id, o])), fitted = new Map(), absent = new Map(), unsure = new Map();
+  for (const r of rowsOf(list.filter(e => !e.k && e.ty === 'show'))) {
+    const of = seasons(r), extra = specials(r);
+    of.forEach((e, i) => {
+      const x = byId.get(e.id)?.x; if (!x?.s?.length || e.sp) return;
+      const k = plexKey(x), after = of.findIndex((o, j) => j > i && byId.has(o.id) && byId.get(o.id).x !== x), run = of.slice(i, after < 0 ? undefined : after);
+      if (!x.s.some(n => n[0] === 1)) { if (x.s.some(n => n[0] > 0)) unsure.set(e.id, {e, x, set:[[e.id, k]], why:'Plex does not have a season 1 of this'}); return }
+      const f = fitSeasons(x.s, run);
+      for (const [o, n] of f.out) if (!byId.has(o.id) || o === e) fitted.set(o.id, {e:o, x, set:[[o.id, n ? `${k}#${n}` : k]]});
+      if (f.all) for (const o of run) if (!f.out.has(o)) absent.set(o.id, x);
+      if (!x.s.some(n => n[0] === 0)) for (const o of extra) absent.set(o.id, x);
+    });
+  }
+  sure.push(...m.sure.filter(o => !fitted.has(o.e.id) && !unsure.has(o.e.id)).map(o => ({...o, set:[[o.e.id, plexKey(o.x)]]})), ...fitted.values());
+  check.push(...m.check.filter(o => !fitted.has(o.e.id) && absent.get(o.e.id) !== o.x).map(o => ({...o, set:[[o.e.id, plexKey(o.x)]]})), ...unsure.values());
+  return {sure, check, unused:m.unused};
+}
+// Lays the entries of an anime along Plex's seasons. An entry can be half a Plex season ("Part 2"), or cover several.
+function fitSeasons(s, run) {
+  const nums = s.filter(n => n[0] > 0).sort((a, b) => a[0] - b[0]), size = e => (e.air === 1 ? e.ea : e.air ? 0 : e.ep) || 0, out = new Map();
+  let i = 0, exact = true;
+  for (const [j, [n, count]] of nums.entries()) {
+    const from = i; let sum = 0;
+    while (i < run.length && sum < count && size(run[i])) sum += size(run[i++]);
+    if (n !== j + 1 || !count || sum !== count) { exact = false; break }
+    for (const e of run.slice(from, i)) out.set(e, n);
+  }
+  if (exact) return {out, all:true};
+  const total = nums.reduce((n, x) => n + x[1], 0); let sum = 0;
+  for (const [j, e] of run.entries()) {
+    if (!size(e)) break;
+    if ((sum += size(e)) === total) return {out:new Map(run.slice(0, j + 1).map(e => [e, 0])), all:true};
+    if (sum > total) break;
+  }
+  if (run.length === 1 && nums.length === 1) out.set(run[0], 1);
+  return {out, all:run.length === 1 && nums.length === 1};
 }
 function entryFromPlex(x, anime) {
   const title = x.names[0].replace(/\s*\((19|20)\d\d\)$/, '');
   return {id:otherId(x.ty, title, x.yr), mal:0, title, en:anime ? '' : title, ro:'', ja:x.names[1] && x.names[1] !== title ? x.names[1] : '', img:'',
-    st:x.st, ty:x.ty, yr:x.yr || 0, added:1, ...(x.d0 ? {d0:x.d0} : {}), ...(x.rt ? {rt:x.rt} : {}), ...(x.g?.length ? {g:x.g} : {}), ...(anime ? {} : {k:'other'})};
+    st:x.st, ty:x.ty, yr:x.yr || 0, added:1, ...(x.d0 ? {d0:x.d0} : {}), ...(x.rt ? {rt:x.rt} : {}), ...(x.g?.length ? {g:x.g} : {}), ...(anime ? {} : {k:'other', ...(x.ty === 'show' && x.seasons ? {pc:x.seasons} : {})})};
 }
 
 /* ---------- Plex from the NAS ----------
@@ -2125,24 +2364,26 @@ async function pullPlex() {
   }
   followPlex();
 }
-const nasItems = () => nas.items.map(i => ({ty:i.ty, names:[i.t, i.o || ''], yr:i.y || 0, seasons:i.c || 0, st:i.st || 'Plan to watch', lib:i.lib, anime:!!i.an, d0:i.d0 || '', rt:i.rt || 0, g:genres(i.g || [])}));
+const nasItems = () => nas.items.map(i => ({ty:i.ty, names:[i.t, i.o || ''], yr:i.y || 0, seasons:i.s ? i.s.filter(n => n[0] > 0).length : i.c || 0, s:i.s, st:i.st || 'Plan to watch', lib:i.lib, anime:!!i.an, d0:i.d0 || '', rt:i.rt || 0, g:genres(i.g || [])}));
 function followPlex() {
   if (!cloud || !nas.items.length || looking) return drawPlexBar();
-  if (!lookedOnce && list.some(e => !e.k && !e.done)) return;              // names are still loading, and matching needs them
+  if (!lookedOnce && list.some(e => e.ty !== 'movie' && (!e.done || e.v !== 3))) return;              // names are still loading, and matching needs them
   dl = read(K.dl, dl);
   const merged = mergePlexDoubles();
-  const stamp = nas.sha + hash(list.map(e => e.id + (dl[e.id] ? 1 : 0)).join()) + hash(JSON.stringify(links));
-  if (stamp === plexSeen) return;
-  const m = comparePlex(nasItems()), keys = new Set(nas.items.map(i => plexKey({ty:i.ty, names:[i.t], yr:i.y})));
-  const taken = new Set(Object.values(links.on)), byId = new Map(list.map(e => [e.id, e])), waiting = new Set();
+  settleSeasons();
+  const stampOf = () => nas.sha + hash(list.map(e => e.id + (e.fam || '') + (e.ss || '').length).join()) + hash(Object.keys(dl).join()) + hash(JSON.stringify(links));
+  if (stampOf() === plexSeen) return;
+  const m = comparePlex(nasItems()), keys = new Map(nas.items.map(i => [plexKey({ty:i.ty, names:[i.t], yr:i.y}), i.s?.map(n => n[0])]));
+  const inPlex = k => { const [t, n] = k.split('#'); return keys.has(t) && (!n || !keys.get(t) || keys.get(t).includes(+n)) };
+  const taken = new Set(Object.values(links.on).map(entryId)), byId = new Map(list.map(e => [e.id, e])), waiting = new Set();
   let ticked = 0, added = 0, changed = false;
-  const link = (id, k) => { if (links.on[id] !== k) { links.on[id] = k; changed = true } taken.add(k) };
-  for (const {e, x} of m.sure) {
-    if (!links.on[e.id] && !dl[e.id]) { dl[e.id] = 1; ticked++ }
-    if (links.on[e.id] !== 'keep' || dl[e.id]) link(e.id, plexKey(x));
+  const link = (id, k) => { if (links.on[id] !== k) { links.on[id] = k; changed = true } taken.add(entryId(k)) };
+  for (const {set} of m.sure) for (const [id, k] of set) {
+    if (!links.on[id] && !dl[id]) { dl[id] = 1; ticked++ }
+    if (links.on[id] !== 'keep' || dl[id]) link(id, k);
   }
-  const check = m.check.filter(({e, x}) => {
-    if (dl[e.id] || links.on[e.id]) { waiting.add(x); return false }         // already settled, so this Plex title is accounted for
+  const check = m.check.filter(({e, x, set}) => {
+    if (set.some(([id]) => dl[id] || links.on[id])) { waiting.add(x); return false }         // already settled, so this Plex title is accounted for
     if (links.no[e.id] === plexTurn(x)) return false;
     waiting.add(x); return true;
   });
@@ -2153,15 +2394,16 @@ function followPlex() {
     if (gone[e.id]) continue;
     e.px = 1; list.push(e); byId.set(e.id, e); dl[e.id] = 1; link(e.id, k); added++;
   }
-  const removed = [];
+  const away = new Map();
   for (const id in links.on) {
-    const k = links.on[id]; if (k === 'keep' || keys.has(k)) continue;
-    if (byId.has(id) && dl[id]) removed.push(byId.get(id)); else { delete links.on[id]; changed = true }       // forget it, so it ticks again if it comes back
+    const k = links.on[id], e = byId.get(entryId(id)); if (k === 'keep' || inPlex(k)) continue;
+    if (e && dl[id]) { if (away.has(e)) away.get(e).push(id); else away.set(e, [id]) } else { delete links.on[id]; changed = true }       // forget it, so it ticks again if it comes back
   }
+  const removed = [...away].map(([e, ids]) => ({e, ids}));
   plexAsk = {check, removed};
   if (ticked || added || merged) { write(K.dl, dl); write(K.list, list) }
   if (changed) write(K.links, links);
-  plexSeen = nas.sha + hash(list.map(e => e.id + (dl[e.id] ? 1 : 0)).join()) + hash(JSON.stringify(links));
+  plexSeen = stampOf();
   if (ticked || added || merged) { render(); toast(`From Plex: ${[ticked && `${ticked} ticked`, added && `${added} added`].filter(Boolean).join(', ') || 'list tidied'}`) }
   drawPlexBar(); drawPlexAsk();
   if (added) lookup();
@@ -2205,15 +2447,15 @@ function drawPlexAsk() {
     li.append(pic, names, duo(...b)); return li;
   };
   const settle = f => { f(); write(K.dl, dl); write(K.links, links); render(); followPlex(); drawPlexBar(); drawPlexAsk() };
-  const yes = o => { dl[o.e.id] = 1; links.on[o.e.id] = plexKey(o.x); delete links.no[o.e.id] }, no = o => { links.no[o.e.id] = plexTurn(o.x) };
-  const off = e => { delete dl[e.id]; delete links.on[e.id] }, keep = e => { links.on[e.id] = 'keep' };
+  const yes = o => { for (const [id, k] of o.set) { dl[id] = 1; links.on[id] = k } delete links.no[o.e.id] }, no = o => { links.no[o.e.id] = plexTurn(o.x) };
+  const off = o => { for (const i of o.ids) { delete dl[i]; delete links.on[i] } }, keep = o => { for (const i of o.ids) links.on[i] = 'keep' };
   const {check, removed} = plexAsk;
   const sorted = [...check].sort((a, b) => coll.compare(a.x.names[0], b.x.names[0]) || (a.e.yr || 0) - (b.e.yr || 0) || coll.compare(enName(a.e), enName(b.e)));
   section('Do you have these?', 'Plex keeps all seasons under one show, so say yes only to the ones you have.',
     sorted.map(o => row(o.e, [`Plex: ${plexName(o.x)}${o.x.seasons ? `, ${o.x.seasons} season${o.x.seasons > 1 ? 's' : ''}` : ''}`, o.why], button('Yes, downloaded', () => settle(() => yes(o)), enName(o.e)), button('No', () => settle(() => no(o)), enName(o.e)))),
     [button('Yes to all', () => settle(() => check.forEach(yes))), button('No to all', () => settle(() => check.forEach(no)))]);
   section('No longer in Plex', 'Remove the downloaded tick from these?',
-    removed.map(e => row(e, [CATS[cat(e)] || ''], button('Remove tick', () => settle(() => off(e)), enName(e)), button('Keep it', () => settle(() => keep(e)), enName(e)))),
+    removed.map(o => row(o.e, [o.ids[0].includes('#') ? `Season${o.ids.length > 1 ? 's' : ''} ${o.ids.map(i => i.split('#')[1]).join(', ')}` : CATS[cat(o.e)] || ''], button('Remove tick', () => settle(() => off(o)), enName(o.e)), button('Keep it', () => settle(() => keep(o)), enName(o.e)))),
     [button('Remove all ticks', () => settle(() => removed.forEach(off))), button('Keep all', () => settle(() => removed.forEach(keep)))]);
   if (!check.length && !removed.length) add('p', 'Nothing left to check.');
   body.scrollTop = at;
@@ -2236,7 +2478,7 @@ async function openPlex(files) {
     const items = new Map();
     for (const f of files) for (const [k, v] of parsePlex(readXML(await f.text()), f.name)) items.set(k, v);
     dl = read(K.dl, dl);
-    const m = comparePlex(items.values()), fresh = o => !dl[o.e.id];
+    const m = comparePlex(items.values()), fresh = o => o.set.some(([id]) => !dl[id]);
     const sure = m.sure.filter(fresh), check = m.check.filter(fresh), already = m.sure.length - sure.length;
     const byPlex = (a, b) => coll.compare(a.x.names[0], b.x.names[0]) || (a.e.yr || 0) - (b.e.yr || 0) || coll.compare(enName(a.e), enName(b.e));
     const body = $('pbody'), pending = list.filter(e => !e.k && (!e.done || e.yr === undefined)).length;
@@ -2288,7 +2530,7 @@ $('papply').onclick = () => {
   let marked = 0, added = 0;
   dl = read(K.dl, dl);
   for (const b of boxes) {
-    if (!b.plex) { dl[b.dataset.id] = 1; links.on[b.dataset.id] = plexKey(b.with); marked++; continue }
+    if (!b.plex) { for (const [id, k] of b.hit.set) { dl[id] = 1; links.on[id] = k } marked++; continue }
     const x = b.plex, anime = b.closest('details').querySelector('select').value === 'anime';
     const e = entryFromPlex(x, anime), id = e.id;
     dl[id] = 1; links.on[id] = plexKey(x); delete gone[id];
@@ -2316,16 +2558,16 @@ function openMatch(e) {
   $('dlg').showModal(); $('q').focus(); $('q').select(); $('sform').requestSubmit();
 }
 function useMatch(e, m) {
-  const before = structuredClone(e), was = enName(e), t = m.title;
-  for (const k of [...INFO, 'src', 'at', 'v', 'k', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa']) delete e[k];
+  const before = structuredClone(e), was = enName(e), t = m.title, had = got(e), ticks = ownTicks(e);
+  for (const k of [...INFO, 'src', 'at', 'v', 'k', 'tm', 'dr', 'dc', 'da', 'tid', 'sc', 'sf', 'sa', 'sep']) delete e[k];
   Object.assign(e, {mt:2, done:1, en:t.english || '', ro:t.romaji || '', ja:t.native || '', img:m.coverImage?.medium || '', yr:m.startDate?.year || 0});
   if (m.tm) { e.tm = m.tm; e.ty = m.ty; if (m.other) e.k = 'other' }
   else if (m.other) { e.k = 'other'; e.ty = m.other; if (m.src) e.src = m.src }
   else { e.al = m.id; e.ty = typeOf(m.format); if (e.added || !e.mal) e.mal = m.idMal || 0 }
-  write(K.list, list); $('dlg').close(); render(); lookup();
+  flattenSeasons(e, had); write(K.list, list); $('dlg').close(); render(); lookup();
   toast(`Matched ${was} to ${enName(e)}`, () => {
     for (const k in e) delete e[k];
-    Object.assign(e, before); write(K.list, list); lookup();       // restarting also drops any lookup still running for it
+    Object.assign(e, before); for (const i of ownTicks(e)) delete dl[i]; for (const i of ticks) dl[i] = 1; write(K.dl, dl); write(K.list, list); lookup();       // restarting also drops any lookup still running for it
   });
 }
 $('add').onclick = () => {
@@ -2342,19 +2584,19 @@ const sayHave = text => { const s = document.createElement('span'); s.className 
 // a button that puts entry e on the current watchlist
 function linkButton(e) {
   const l = curList();
-  if (l.items.includes(e.id)) return sayHave('On this watchlist');
+  if (hasMember(rowFor(e.lead || e), new Set(l.items))) return sayHave('On this watchlist');
   const b = document.createElement('button');
   b.className = 'btn'; b.textContent = 'Add'; b.setAttribute('aria-label', 'Add ' + enName(e));
-  b.onclick = () => { l.items.push(e.id); saveLists(); render(); const s = sayHave('Added'); b.replaceWith(s); s.focus() };
+  b.onclick = () => { l.items.push(leadId(e)); saveLists(); render(); const s = sayHave('Added'); b.replaceWith(s); s.focus() };
   return b;
 }
 function drawLibrary() {
-  const q = fold($('q').value.trim()), hits = list.filter(e => !q || fold([enName(e), jaName(e), e.ja].join(' ')).includes(q)).sort((a, b) => coll.compare(enName(a), enName(b)));
+  const q = fold($('q').value.trim()), hits = rowsOf(list).filter(x => !q || entries(x).some(e => fold([enName(e), jaName(e), e.ja].join(' ')).includes(q))).sort((a, b) => coll.compare(enName(a), enName(b)));
   $('lib').replaceChildren(...hits.slice(0, 50).map(e => {
     const li = document.createElement('li'), pic = document.createElement(e.img ? 'img' : 'span'), names = document.createElement('div'), sub = document.createElement('span');
     pic.className = 'pic'; if (e.img) { pic.loading = 'lazy'; pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.src = e.img }
-    names.className = 'names'; const t = document.createElement(dl[e.id] ? 'span' : 'em'); t.textContent = enName(e);
-    sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.yr, dl[e.id] ? '' : 'not downloaded'].filter(Boolean).join(', ');
+    names.className = 'names'; const t = document.createElement(anyDl(e) ? 'span' : 'em'); t.textContent = enName(e);
+    sub.className = 'sub'; sub.textContent = [CATS[cat(e)], e.yr, sortVal.sn(e) > 1 && `${sortVal.sn(e)} seasons`, anyDl(e) ? '' : 'not downloaded'].filter(Boolean).join(', ');
     names.append(t, sub); li.append(pic, names, linkButton(e));
     return li;
   }));
