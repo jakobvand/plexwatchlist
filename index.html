@@ -107,7 +107,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 .opt summary{display:grid;place-items:center;min-height:40px;padding:0 10px;color:var(--dim);font-size:15px;cursor:pointer;list-style:none}.opt summary::-webkit-details-marker{display:none}.opt summary:hover{color:var(--ink)}.opt[open]{flex:1 0 100%;order:1;padding:0 20px 10px 60px}.opt[open] summary{display:none}
 #shbody{padding:0}#shbody h3{margin:18px 20px 6px;font-size:16px}#shbody ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 #shbody li{display:flex;flex-wrap:wrap;align-items:center;padding:0 10px 0 0;border-bottom:1px solid var(--line)}#shbody li.on{background:var(--on);border-color:var(--on-line)}#shbody li.on .sub{color:var(--on-dim)}
-#shdlg{width:min(480px,100vw)}#shbody label{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:14px;padding:9px 0 9px 20px;cursor:pointer}#shbody label input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--tick)}
+#shdlg{width:min(480px,100vw)}#shbody .lab{display:flex;align-items:center;gap:14px;min-width:0;padding:9px 0 9px 20px}#shbody label,#shbody .lab{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:14px;padding:9px 0 9px 20px;cursor:pointer}#shbody label input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--tick)}
 #shbody .pic{flex:none;width:42px;height:60px}#shbody .names{min-width:0;overflow-wrap:anywhere}#shbody .nodl b{font-style:italic}#shbody b{font-weight:600}
 #shbody .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px}#shbody .acts select{width:auto}#shbody .acts .btn,#shbody .acts select,#shbody .acts .del{min-height:36px;font-size:15px}#shbody select{padding:0 6px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 #qbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 20px 10px;background:var(--bar)}#qbar .btn{min-height:36px;font-size:15px}
@@ -550,9 +550,12 @@ const seen = e => !!curList()?.seen?.[e.id];           // watched is kept per wa
 const isTV = e => !!e.k && e.ty === 'show', entryId = i => i.split('#')[0];
 const unitsOf = e => isTV(e) && e.ss?.length ? e.ss.map(([n, ep, ea, rt, d0, d1]) => ({id:`${e.id}#${n}`, of:e, n, en:`Season ${n}`, ep, ea, rt, d0, d1, img:e.img, air:!ea ? 2 : ea < ep ? 1 : 0})) : [e];
 const parts = x => x.members || unitsOf(x), entries = x => x.members || [x];
-const seasons = x => { const all = parts(x), main = all.filter(u => !u.sp); return main.length ? main : all };      // what has to be ticked for the row to count as complete
-const specials = x => { const all = parts(x); return all.some(u => !u.sp) ? all.filter(u => u.sp) : [] };
-const isOut = u => u.air !== 2;
+const isOut = u => u.air !== 2 || !!u.nx && u.nx <= Date.now();
+const started = us => { const out = us.filter(isOut); return out.length ? out : us };                 // a show with nothing out yet keeps all it has
+const seasons = x => { const all = parts(x), main = all.filter(u => !u.sp); return started(main.length ? main : all) };      // what has to be ticked for the row to count as complete
+const specials = x => { const all = parts(x); return all.some(u => !u.sp) ? all.filter(u => u.sp && isOut(u)) : [] };
+const counted = x => [...seasons(x), ...specials(x)];
+const upcoming = x => { const now = new Set(counted(x).map(u => u.id)); return parts(x).filter(u => !now.has(u.id)) };      // listed in the show's window only
 const rowKey = e => e.fam && !e.k && e.ty === 'show' && !e.sep ? 'f' + e.fam : e.id;
 const startOf = e => e.d0 || (e.yr ? String(e.yr) : '9999');
 function rowsOf(es) {
@@ -567,7 +570,7 @@ function combine(id, ms) {
   const own = ms.filter(e => !e.auto), sts = (own.length ? own : ms).map(e => e.st), rated = of.filter(e => e.sc), total = k => of.reduce((n, e) => n + (e[k] || 0), 0);
   return {id, members:ms, lead, title:lead.title, en:lead.en, ro:lead.ro, ja:lead.ja, img:lead.img || of.find(e => e.img)?.img || '', ty:'show', yr:lead.yr, d0:lead.d0,
     ...(next ? {nx:next.nx, nn:next.nn, nd:next.nd} : {}), d1:of.map(lastDate).sort().at(-1), air:airing ? 1 : of.every(e => e.air === 2) ? 2 : 0,
-    ep:of.every(e => e.ep || e.air === 2) ? total('ep') : 0, ea:airing ? of.reduce((n, e) => n + (e.air ? e.ea || 0 : e.ep || 0), 0) : undefined, rt:ms.reduce((n, e) => n + (e.rt || 0), 0),
+    ep:of.every(e => e.ep || e.air === 2) ? total('ep') : 0, ea:airing ? of.reduce((n, e) => n + (e.air ? e.ea || 0 : e.ep || 0), 0) : undefined, rt:started(ms).reduce((n, e) => n + (e.rt || 0), 0),
     g:of.find(e => e.g?.length)?.g, st:MIXED.find(x => sts.includes(x)) || sts[0], sf:rated[0]?.sf, sc:rated.length ? Math.round(rated.reduce((n, e) => n + e.sc, 0) / rated.length * 10) / 10 : undefined};
 }
 const ticked = u => watching() ? seen(u) : !!dl[u.id];
@@ -826,7 +829,7 @@ function openShow(x) { opened = leadId(x); drawShow(); $('shdlg').showModal(); $
 function drawShow() {
   const e0 = list.find(e => e.id === opened);
   if (!e0) return $('shdlg').close();
-  const x = rowFor(e0), w = watching(), show = x.ty === 'show', main = seasons(x), extra = specials(x), at = $('shdlg').scrollTop, facts = el('div'), shut = el('button', 'btn');
+  const x = rowFor(e0), w = watching(), show = x.ty === 'show', main = seasons(x), extra = specials(x), later = upcoming(x), at = $('shdlg').scrollTop, facts = el('div'), shut = el('button', 'btn');
   const say = () => { $('shsay').textContent = haveText(x) };
   const title = el('h2', '', enName(x)); title.id = 'shh'; shut.id = 'shclose'; shut.setAttribute('aria-label', 'Close'); shut.onclick = () => $('shdlg').close();
   shut.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>';
@@ -838,8 +841,8 @@ function drawShow() {
   // status and type can be changed for titles that did not come from the anime file, which would put them back
   $('shctl').replaceChildren(...(w ? [] : entries(x).every(e => e.added) ? [ownControls(x)] : [el('span', '', `Watch status: ${x.st}`)]));
   say();
-  const row = u => {
-    const e = u.of || u, li = el('li'), lab = el('label'), box = el('input'), text = el('div', 'names');
+  const row = (u, soon) => {
+    const e = u.of || u, li = el('li'), lab = el(soon ? 'div' : 'label', soon ? 'lab' : ''), box = el('input'), text = el('div', 'names');
     const name = !show ? (w ? 'Watched' : 'Downloaded') : u === e && isTV(e) ? 'All seasons' : enName(u);
     const look = () => { li.className = [ticked(u) ? 'on' : '', w && !dl[u.id] ? 'nodl' : ''].join(' ').trim(); box.checked = ticked(u) };
     box.type = 'checkbox'; box.setAttribute('aria-label', `${w ? 'Watched' : 'Downloaded'}: ${show ? name : enName(x)}`);
@@ -848,11 +851,11 @@ function drawShow() {
     const line = t => { if (t) text.append(el('span', 'sub', t)) };
     if (show) {
       const from = showDate(u.d0) || u.yr || '', to = showDate(lastDate(u));
-      line([from && to && from !== to ? `${from} to ${to}` : from, u.air === 2 ? 'not out yet' : epText(u), u.rt && showTime(u.rt)].filter(Boolean).join(', '));
+      line([from && to && from !== to ? `${from} to ${to}` : from, u.air === 2 ? '' : epText(u), u.rt && showTime(u.rt)].filter(Boolean).join(', '));
       if (x.members) line(nextText(u));
-      line([x.members && u.sc && !dl[u.id] && `Rated ${u.sc.toFixed(1)} on ${u.sf}`, w && !dl[u.id] && 'Not downloaded'].filter(Boolean).join(', '));
+      line([x.members && u.sc && !dl[u.id] && `Rated ${u.sc.toFixed(1)} on ${u.sf}`, w && !soon && !dl[u.id] && 'Not downloaded'].filter(Boolean).join(', '));
     } else if (w && !dl[u.id]) line('Not downloaded');
-    lab.append(box, ...(x.members ? [cover(u)] : []), text); li.append(lab); look();
+    lab.append(...(soon ? [] : [box]), ...(x.members ? [cover(u)] : []), text); li.append(lab); if (!soon) look();
     if (!w && u === e && !e.k && (x.members || e.sep)) {
       const opt = el('details', 'opt'), sum = el('summary', '', 'Options'), acts = el('div', 'acts'); sum.setAttribute('aria-label', 'Options: ' + name);
       const act = (t, cls, f) => { const y = el('button', cls, t); y.setAttribute('aria-label', `${t}: ${name}`); y.onclick = f; acts.append(y) };
@@ -864,8 +867,8 @@ function drawShow() {
     }
     return li;
   };
-  const ul = us => { const u = el('ul'); u.append(...us.map(row)); return u };
-  $('shbody').replaceChildren(ul(main), ...(extra.length ? [el('h3', '', 'Specials'), ul(extra)] : []));
+  const ul = (us, soon) => { const u = el('ul'); u.append(...us.map(u => row(u, soon))); return u };
+  $('shbody').replaceChildren(ul(main), ...(extra.length ? [el('h3', '', 'Specials'), ul(extra)] : []), ...(later.length ? [el('h3', '', 'Not out yet'), ul(later, true)] : []));
   const end = el('button', 'del', w ? `Remove from “${curList()?.name || ''}”` : 'Delete from my list'); end.id = 'shdel';
   end.onclick = () => { const tr = [...$('rows').children].find(t => t.row.id === x.id); $('shdlg').close(); if (w) removeFromList(x, tr); else deleteEntry(x, tr) };
   const more = []; if (!x.members && unmatched(x)) { const b = el('button', 'btn', 'Find match'); b.onclick = () => { $('shdlg').close(); openMatch(x) }; more.push(b) }
@@ -1037,7 +1040,7 @@ function progress() {
   const all = watching() ? base() : [], show = all.length > 0;
   $('prog').hidden = !show; document.querySelector('header').classList.toggle('mid', show);
   if (!show) return;
-  const every = all.flatMap(parts), total = sum(every), done = sum(every.filter(seen)), pct = total ? Math.floor(done / total * 100) : 0, unknown = all.filter(e => !e.rt).length;
+  const every = all.flatMap(counted), total = sum(every), done = sum(every.filter(seen)), pct = total ? Math.floor(done / total * 100) : 0, unknown = all.filter(e => !e.rt).length;
   $('ptext').textContent = total ? `Watched ${showTime(done)} of ${showTime(total)}` : 'Runtime not known yet';
   $('ppct').textContent = total ? pct + '%' : '';
   $('pbarw').setAttribute('aria-valuenow', pct); $('pbarw').firstChild.style.width = (total ? done / total * 100 : 0) + '%';
@@ -2360,23 +2363,70 @@ function comparePlex(items) {
     else if (out.length) check.push(!nums && x.seasons ? {e, x, set:set(out.slice(0, x.seasons)), why:`You have ${x.seasons} of ${out.length} seasons. Yes ticks the first ${x.seasons > 1 ? x.seasons : 'one'}`}
       : {e, x, set:set(out), why:nums ? 'Plex numbers the seasons differently. Yes ticks all of them' : 'Plex did not say which seasons you have. Yes ticks all of them'});
   }
-  // Anime: Plex has seasons 1, 2, 3 under one show, and here each is an entry. Episode counts tell which is which.
+  // Anime: Plex has seasons 1, 2, 3 under one show, and here each is an entry. Air dates tell which is which, or else episode counts.
   const byId = new Map(m.sure.map(o => [o.e.id, o])), fitted = new Map(), absent = new Map(), unsure = new Map();
+  const dated = new Set(), missing = new Set();              // settled by date; and those that Plex turns out not to have
+  const maybe = new Map(); for (const o of m.check) if (o.x.s) maybe.set(o.e.id, o.x);
   for (const r of rowsOf(list.filter(e => !e.k && e.ty === 'show'))) {
-    const of = seasons(r), extra = specials(r);
+    const of = seasons(r), extra = specials(r), named = uniq([...of, ...extra].map(e => byId.get(e.id)?.x).filter(x => x?.s));
+    const tries = named.length ? named : uniq([...of, ...extra].map(e => maybe.get(e.id)).filter(Boolean));
+    const fits = tries.map(x => ({x, f:fitDates(x, of, extra)})).filter(({f}) => f && (named.length || f.sound));      // a name that is only similar needs dates that agree
+    if (fits.length && fits.length === tries.length) {
+      for (const e of [...of, ...extra]) {
+        const best = fits.map(({x, f}) => ({x, ...f.has.get(e)})).filter(o => o.n).sort((a, b) => b.n - a.n)[0], own = byId.get(e.id);
+        if (own && !tries.includes(own.x)) continue;                                                       // in Plex under a title of its own
+        if (best && best.n >= best.of / 2) fitted.set(e.id, {e, x:best.x, set:[[e.id, `${plexKey(best.x)}#${best.season}`]]});
+        else if (best) unsure.set(e.id, {e, x:best.x, set:[[e.id, `${plexKey(best.x)}#${best.season}`]], why:`Plex has ${best.n} of its ${best.of} episodes`});
+        else if (!/^\d{4}-\d\d-\d\d$/.test(e.d0 || '') || !fits.every(({f}) => e.sp ? f.specials : f.whole)) continue;
+        else missing.add(e.id);
+        dated.add(e.id);
+      }
+      for (const {x} of fits) x.exact = true;
+      if (of.every(e => dated.has(e.id))) continue;
+    }
     of.forEach((e, i) => {
-      const x = byId.get(e.id)?.x; if (!x?.s?.length || e.sp) return;
+      const x = byId.get(e.id)?.x; if (!x?.s?.length || e.sp || dated.has(e.id)) return;
       const k = plexKey(x), after = of.findIndex((o, j) => j > i && byId.has(o.id) && byId.get(o.id).x !== x), run = of.slice(i, after < 0 ? undefined : after);
       if (!x.s.some(n => n[0] === 1)) { if (x.s.some(n => n[0] > 0)) unsure.set(e.id, {e, x, set:[[e.id, k]], why:'Plex does not have a season 1 of this'}); return }
       const f = fitSeasons(x.s, run);
-      for (const [o, n] of f.out) if (!byId.has(o.id) || o === e) fitted.set(o.id, {e:o, x, set:[[o.id, n ? `${k}#${n}` : k]]});
+      for (const [o, n] of f.out) if (!dated.has(o.id) && (!byId.has(o.id) || o === e)) fitted.set(o.id, {e:o, x, set:[[o.id, n ? `${k}#${n}` : k]]});
       if (f.all) for (const o of run) if (!f.out.has(o)) absent.set(o.id, x);
       if (!x.s.some(n => n[0] === 0)) for (const o of extra) absent.set(o.id, x);
     });
   }
-  sure.push(...m.sure.filter(o => !fitted.has(o.e.id) && !unsure.has(o.e.id)).map(o => ({...o, set:[[o.e.id, plexKey(o.x)]]})), ...fitted.values());
-  check.push(...m.check.filter(o => !fitted.has(o.e.id) && absent.get(o.e.id) !== o.x).map(o => ({...o, set:[[o.e.id, plexKey(o.x)]]})), ...unsure.values());
-  return {sure, check, unused:m.unused};
+  const open = o => !fitted.has(o.e.id) && !unsure.has(o.e.id) && !missing.has(o.e.id) && (o.e.ty !== 'show' || isOut(o.e));       // nothing to match for a season that has not started
+  sure.push(...m.sure.filter(open).map(o => ({...o, set:[[o.e.id, plexKey(o.x)]]})), ...fitted.values());
+  check.push(...m.check.filter(o => open(o) && absent.get(o.e.id) !== o.x).map(o => ({...o, set:[[o.e.id, plexKey(o.x)]]})), ...unsure.values());
+  return {sure, check, missing, unused:m.unused.filter(x => !x.exact)};
+}
+/* Which seasons Plex has, going by when its episodes aired. x.s holds [season, episodes, [day of the first, days to the next, ...]].
+   has: entry -> {n episodes found, of how many, season in Plex};  whole: nearly every date found a place, so a season without any is not in Plex
+   sound: the dates agree well enough to trust a title whose name only looks similar;  specials: Plex's specials have dates too */
+function fitDates(x, of, extra) {
+  const day = t => /^\d{4}-\d\d-\d\d$/.test(t || '') ? Math.round(Date.parse(t) / 864e5) : 0, today = Math.floor(Date.now() / 864e5);
+  const air = (s, n) => { let d = 0; return (s[2] || []).map(v => ({d:d += v, n:s[0]})) }, main = x.s.filter(s => s[0] > 0), zero = x.s.filter(s => s[0] === 0);
+  const eps = main.flatMap(air), all = main.reduce((n, s) => n + s[1], 0);
+  if (!all || eps.length < all * .8) return null;                                                          // too few dates to go by
+  const size = e => (e.air === 1 ? e.ea : e.ep) || 0;
+  const span = e => { const a = day(e.d0), b = day(e.d1); return a && {e, a, b:e.air === 1 ? today : b >= a ? b : a + Math.max(0, size(e) - 1) * 7} };
+  const has = new Map(), spans = of.map(span).filter(Boolean);
+  const place = (list, spans, slack) => {
+    let lost = 0;
+    for (const {d, n} of list) {
+      let best = null, gap = slack + 1;
+      for (const w of spans) { const g = d < w.a ? w.a - d : d > w.b ? d - w.b : 0; if (g < gap) { best = w; gap = g } }
+      if (!best) { lost++; continue }
+      const h = has.get(best.e) || {n:0, seasons:{}}; h.n++; h.seasons[n] = (h.seasons[n] || 0) + 1; has.set(best.e, h);
+    }
+    return lost;
+  };
+  if (!spans.length) return null;
+  const lost = place(eps, spans, 10), special = zero.flatMap(air);
+  place(special, extra.map(span).filter(Boolean), 3);
+  for (const [e, h] of has) { h.of = Math.max(1, size(e) || h.n); h.season = +Object.entries(h.seasons).sort((a, b) => b[1] - a[1])[0][0] }
+  const first = Math.min(...eps.map(p => p.d));
+  return {has, whole:lost <= eps.length * .25, sound:lost <= eps.length * .1 && spans.some(w => Math.abs(w.a - first) <= 4) && [...has].some(([e, h]) => !e.sp && h.n >= h.of / 2),
+    specials:!zero.length || special.length >= zero[0][1] * .8};
 }
 // Lays the entries of an anime along Plex's seasons. An entry can be half a Plex season ("Part 2"), or cover several.
 function fitSeasons(s, run) {
@@ -2438,7 +2488,8 @@ function followPlex() {
   const taken = new Set(Object.values(links.on).map(entryId)), byId = new Map(list.map(e => [e.id, e])), waiting = new Set();
   let ticked = 0, added = 0, changed = false;
   const link = (id, k) => { if (links.on[id] !== k) { links.on[id] = k; changed = true } taken.add(entryId(k)) };
-  for (const {set} of m.sure) for (const [id, k] of set) {
+  for (const {x, set} of m.sure) for (const [id, k] of set) {
+    if (!dl[id] && !links.on[id] && links.no[id] === plexTurn(x)) continue;                  // turned down by hand
     if (!links.on[id] && !dl[id]) { dl[id] = 1; ticked++ }
     if (links.on[id] !== 'keep' || dl[id]) link(id, k);
   }
@@ -2456,7 +2507,7 @@ function followPlex() {
   }
   const away = new Map();
   for (const id in links.on) {
-    const k = links.on[id], e = byId.get(entryId(id)); if (k === 'keep' || inPlex(k)) continue;
+    const k = links.on[id], e = byId.get(entryId(id)); if (k === 'keep' || inPlex(k) && !m.missing.has(id)) continue;
     if (e && dl[id]) { if (away.has(e)) away.get(e).push(id); else away.set(e, [id]) } else { delete links.on[id]; changed = true }       // forget it, so it ticks again if it comes back
   }
   const removed = [...away].map(([e, ids]) => ({e, ids}));
