@@ -84,19 +84,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 #cform div.b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #csay{font-weight:600}#csay:empty{display:none}#cform .fine{color:var(--dim);font-size:13px}
 #cloud.bad{border-color:light-dark(#a3231b,#ff9c92);color:light-dark(#a3231b,#ff9c92)}
-#pages span{margin-left:6px;padding:1px 8px;border-radius:10px;background:var(--tick);color:var(--bg);font-size:14px}
-#requested{flex:1;overflow:auto;padding:16px 20px 40px}
-#rtop{display:flex;flex-wrap:wrap;gap:8px}
-#rsay{margin:14px 0 4px;color:var(--dim);max-width:70ch}#rsay:empty{display:none}
-#requested ul{list-style:none;margin:0;padding:0}
-#requested li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
-#requested .pic{flex:none}#requested .names{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}#requested .names b{font-size:17px}
-#requested .note{display:block;margin-top:3px}
-#requested .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#requested .acts span{color:var(--dim);font-size:15px}
-#rclosed{margin-top:22px}#rclosed summary{cursor:pointer;padding:10px 0;font-weight:600}
-.dtop .askf input{height:36px;width:150px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--field)}.dtop .askf #rnote{width:210px}
-#rdlg{height:fit-content;width:min(520px,calc(100vw - 24px))}
-#rform{display:grid;gap:14px;padding:20px}#rform h2,#rform p{margin:0}#rform h2{font-size:20px}
+
 #rform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
 #rform div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}#rform .say{font-size:15px;font-weight:600}#rform .say:empty{display:none}#rform .fine{color:var(--dim);font-size:13px}
 #shdlg{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;max-height:none;border:0;border-radius:0;overflow:auto}#shdlg[open]{display:block}
@@ -249,7 +237,7 @@ body.drag #empty,body.drag .wrap{outline:3px dashed var(--tick);outline-offset:-
 @media (max-width:820px),(max-height:520px) and (pointer:coarse){
 body{height:auto;min-height:100dvh}
 header{position:relative;padding:10px 14px;gap:8px 12px}
-#pages{flex:1 0 100%;order:3}#pages button{flex:1 1 auto;padding:0 8px;font-size:17px}.hl{display:contents}#requested{overflow:visible;padding:14px 14px 40px}
+#pages{flex:1 0 100%;order:3}#pages button{flex:1 1 auto;padding:0 8px;font-size:17px}.hl{display:contents}
 #findbox{flex:1 1 0;max-width:none}.hr{flex:none;margin-left:auto}#prog{flex:1 0 100%;order:4}.lg{display:none}#more{width:46px;padding:0;justify-content:center}
 #extra .srow{min-height:50px}
 #qbar{padding:0 14px 8px}#wrow{flex-direction:column;align-items:stretch;gap:8px;padding:0 14px 8px}#wprof{border:0;padding:0}#wprof label{flex:1;display:flex;align-items:center;gap:8px}#wprof select{flex:1;max-width:none;min-height:42px}#wprof .btn{min-height:42px}
@@ -279,7 +267,7 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
 <body>
 <header>
   <h1 id="h1">Downloads</h1>
-  <div class="hl"><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button><button data-p="requested">Requested<span id="rnum" hidden></span></button></nav></div>
+  <div class="hl"><nav id="pages" aria-label="Page"><button data-p="downloads">Downloads</button><button data-p="watch">Watch</button></nav></div>
   <label id="findbox"><span class="vh">Search your list by English or Japanese name</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><input id="find" type="search" placeholder="Search your list" autocomplete="off"></label>
   <div id="prog" hidden>
     <p><span id="ptext"></span><span id="ppct"></span></p>
@@ -333,7 +321,7 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
       <button class="btn main">Search</button>
       <div class="opts"><label>Look for <select id="kind"><option value="anime">Anime</option><option value="show">TV shows</option><option value="movie">Movies</option></select></label>
       <label id="addas">Add as <select id="addst"></select></label>
-      <label class="askf" hidden>Your name <input id="rby" maxlength="40" autocomplete="off"></label><label class="askf" hidden>Note <input id="rnote" maxlength="300" placeholder="Optional" autocomplete="off"></label></div>
+      </div>
     </form>
   </div>
   <p id="smsg" role="status"></p>
@@ -390,18 +378,6 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
   </form>
 </dialog>
 
-<dialog id="rdlg" aria-labelledby="rh">
-  <form id="rform">
-    <h2 id="rh">Requests</h2>
-    <p>Requests go through your relay, which adds them here and messages you on Discord. Enter the same details you set up in Cloudflare.</p>
-    <label>Relay address<input id="rurl" inputmode="url" placeholder="https://title-requests.yourname.workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <label>Friend code<input id="rcode" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <p class="say" id="rerr" role="status"></p>
-    <div><button type="button" class="btn" id="rclose">Close</button><button class="btn main" id="rgo">Save</button></div>
-    <p class="fine">These are kept in your private repository, so your other devices get them too.</p>
-  </form>
-</dialog>
-
 <dialog id="shdlg" aria-labelledby="shh">
   <div id="shtop"></div><div id="shctl"></div><h3 id="shsay"></h3><div id="shbody"></div><div id="shfoot"></div>
 </dialog>
@@ -438,13 +414,6 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
     <div><button type="button" class="btn" id="ncancel">Cancel</button><button class="btn main" id="nok"></button></div>
   </form>
 </dialog>
-
-<section id="requested" hidden>
-  <div id="rtop"><button class="btn main" id="rnew">Request a title</button><button class="btn" id="rset">Set up requests</button><span id="rlinkbox"><button class="btn" id="rcopy">Copy friend link</button></span></div>
-  <p id="rsay" role="status"></p>
-  <ul id="ropen"></ul>
-  <details id="rclosed"><summary></summary><ul id="rdone"></ul></details>
-</section>
 
 <section id="empty">
   <h2>Load your list</h2>
@@ -494,7 +463,7 @@ const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
 const FILTERS = ['dl','img','sc','d0','d1','sn','ep','rt','g','st','dr'];      // plus q, the search box
 const SORTS = {en:'English name', ja:'Japanese name', dl:'Downloaded', st:'Watch status', d0:'Air date', d1:'Last aired', g:'Genre', sn:'Seasons', ep:'Episodes', rt:'Runtime', sc:'Rating', dr:'Digital release', img:'Picture'};
-const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', reqs:'animeTracker.requests', rops:'animeTracker.requestChanges', rname:'animeTracker.requestName', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', links:'animeTracker.plexLinks', nas:'animeTracker.plexNas'};
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', links:'animeTracker.plexLinks', nas:'animeTracker.plexNas'};
 let storageOK = true;
 let looking = 0, dating = false;
 let cloud = null, applying = false, cloudTimer = 0, cloudDue = Infinity;      // cloud = {token, repo} once connected
@@ -519,7 +488,10 @@ let list = read(K.list, []), dl = read(K.dl, {});
 let gone = read(K.gone, {});   // deleted anime, so loading the XML again does not bring them back
 let views = read(K.ui, {});                     // tab, sort and filters, kept separately for each page
 if (!views.downloads) views = {page:'downloads', downloads:views.key ? views : {}, watch:{}};
-for (const p of ['downloads','watch','requested','prio']) views[p] = {key:p === 'prio' ? 'sc' : 'en', dir:p === 'prio' ? -1 : 1, f:{}, tab:'', ...views[p]};
+if (views.page === 'requested') views.page = 'downloads';                 // a page this app used to have
+delete views.requested;
+for (const k of ['requests','requestChanges','requestName']) try { localStorage.removeItem('animeTracker.' + k) } catch {}
+for (const p of ['downloads','watch','prio']) views[p] = {key:p === 'prio' ? 'sc' : 'en', dir:p === 'prio' ? -1 : 1, f:{}, tab:'', ...views[p]};
 for (const p of ['downloads','watch']) if (typeof views[p].f.g === 'string') views[p].f.g = views[p].f.g ? [views[p].f.g] : '';   // genre used to be a single choice
 // Missing: the Downloads page showing only what is not downloaded, best rated first, with its own sorting and filters
 if (views.prioOn) views.show = 'missing';
@@ -530,7 +502,7 @@ const view = () => views[prio() ? 'prio' : views.page];
 let ui = view();
 // Watchlists hold only the ids of entries in `list`, so every title on one is also in Downloads
 let lists = read(K.watch, []);
-const watching = () => views.page === 'watch', requesting = () => views.page === 'requested';
+const watching = () => views.page === 'watch';
 // Profiles group watchlists; Downloads is shared by all of them. Which profile is open is remembered per device.
 let profiles = read(K.profiles, []);
 const DEFAULT = {id:'main', name:'Main'};       // stands in until a real profile is saved
@@ -820,7 +792,7 @@ function setTicks(us, on) {                      // us: seasons, on whichever pa
   dl = read(K.dl, dl);                           // pick up ticks made in another tab
   for (const u of us) if (on) dl[u.id] = 1; else delete dl[u.id];
   write(K.dl, dl);
-  if (!on) extras(); else if (closeFinished()) drawRequests();
+  if (!on) extras();
 }
 
 /* ---------- one title, opened ---------- */
@@ -985,17 +957,9 @@ PHONE.addEventListener('change', () => render());
 let shown = 0;
 const shownFilters = () => FILTERS.filter(f => ui.f[f] && !noFilter(f));
 function render() {
-  settleSeasons(); closeFinished(); drawPlexBar();
+  settleSeasons(); drawPlexBar();
   { const now = new Set(rowsOf(list).map(x => x.id)); for (const i of rowOf.keys()) if (!now.has(i)) rowOf.delete(i) }
   if ($('shdlg').open) drawShow();
-  const r = requesting(); $('requested').hidden = !r; drawRequests();
-  $('tabrow').hidden = r;
-  if (r) {
-    for (const i of ['empty','wrap','wrow','add','findbox']) $(i).hidden = true;
-    $('h1').textContent = 'Requested';
-    for (const b of $('pages').children) b.setAttribute('aria-pressed', b.dataset.p === views.page);
-    return count();
-  }
   const w = watching(), rows = base(), has = rows.length > 0;
   const pr = prio(), any = w || list.length > 0;
   $('empty').hidden = any; $('wrap').hidden = !any; $('backup').hidden = !any;
@@ -1048,7 +1012,7 @@ function progress() {
 }
 function count() {
   progress();
-  if (requesting()) { const n = openRequests().length; return void ($('count').textContent = n ? `${n} open request${n > 1 ? 's' : ''}` : '') }
+
   const all = base();
   if (!all.length) return void ($('count').textContent = '');
   const tab = all.filter(inTab), n = tab.filter(watching() ? anyDl : mark).length;
@@ -1208,7 +1172,6 @@ const online = () => location.protocol.startsWith('http');
 let syncing = null, syncAgain = false, lastTitles = 0, cloudState = '', cloudWhy = '', cloudAt = 0;
 function cloudSay(state = cloudState, why = '') {
   cloudState = state; cloudWhy = why;
-  drawRequests();
   $('cloud').textContent = !cloud ? 'Not set up' : {busy:'Saving…', ok:'Saved to cloud', off:'Offline, will save later', bad:'Cloud save needs attention', old:'Update needed for cloud save'}[state] || 'Cloud save';
   $('cloud').classList.toggle('bad', !!cloud && (state === 'bad' || state === 'old'));
   const bad = $('cloud').classList.contains('bad'); $('more').classList.toggle('bad', bad);
@@ -1270,8 +1233,6 @@ async function runSync() {
         if (err.status === 409 || err.status === 422) { await sleep(400 + Math.random() * 900); continue }     // another device saved first
         throw err;
       }
-      await syncRequests();
-      if (cloud !== c) return;
       await pullPlex();
       if (cloud !== c) return;
       cloudAt = Date.now();
@@ -1297,7 +1258,6 @@ $('cupd').onclick = async () => {                               // fetch the pag
 };
 $('coff').onclick = () => {
   nas = {sha:'', at:0, items:[], old:[]}; plexAsk = {check:[], removed:[]}; plexSeen = ''; try { localStorage.removeItem(K.nas) } catch {}
-  reqs = {items:[], relay:null, old:[]}; rops = []; for (const k of [K.reqs, K.rops]) try { localStorage.removeItem(k) } catch {}
   cloud = null; clearTimeout(cloudTimer); cloudDue = Infinity;
   try { localStorage.removeItem(K.cloud); localStorage.removeItem(K.cbase); localStorage.removeItem(K.drop) } catch {}
   render(); cloudSay(''); $('csay').textContent = 'Disconnected. Everything stays on this device, and the copy on GitHub is untouched.';
@@ -1325,181 +1285,6 @@ $('cform').addEventListener('submit', async ev => {
 addEventListener('online', () => cloudSoon(500));
 document.addEventListener('visibilitychange', () => { if (!document.hidden) cloudSoon(200); else if (cloudDue < Infinity) syncNow() });
 setInterval(() => { if (!document.hidden && cloudState !== 'bad' && cloudState !== 'old') cloudSoon(0) }, 60e3);
-
-/* ---------- requests ----------
-   requests.json in the private repository is shared with the relay, which adds new requests to it. This app only changes their status.
-   Changes made here wait in `rops` until they are saved, and are laid over whatever the cloud holds.
-   library.json is a small list of names the relay uses to tell friends what is already here. */
-let reqs = {items:[], relay:null, old:[], ...read(K.reqs, {})}, rops = read(K.rops, []);
-const relayInfo = () => rops.findLast(o => o.relay)?.relay || reqs.relay;
-function allRequests() {
-  const by = new Map(reqs.items.map(x => [x.id, {...x}]));
-  for (const o of rops) if (o.id && by.has(o.id)) Object.assign(by.get(o.id), o);
-  return [...by.values()].map(x => ({...x, title:x.title || {}, status:x.status || 'open'})).sort((a, b) => b.at - a.at);
-}
-const reqName = x => x.title.english || x.title.romaji || x.title.native || 'Untitled';
-const openRequests = () => allRequests().filter(x => x.status === 'open' || x.status === 'added');
-function entryFor(x) {                          // the entry in Downloads that answers a request
-  const names = [x.title.english, x.title.romaji, x.title.native].filter(Boolean).map(norm);
-  return list.find(e => e.id === x.entry) || list.find(e => !e.k === (x.kind === 'anime') && (x.al && e.al === x.al || x.mal && e.mal === x.mal
-    || (x.kind === 'anime' ? !x.ty || !e.ty || e.ty === x.ty : e.ty === x.kind) && yearOK(e.yr, x.year) && [e.en, e.ro, e.ja, e.title].some(t => t && names.includes(norm(t)))));
-}
-function changeRequest(id, change) {
-  rops.push({id, ...change}); write(K.rops, rops);
-  cloudSoon(2500);
-}
-function closeFinished() {                      // a request is done once its title is ticked as downloaded
-  let n = 0;
-  for (const x of openRequests()) { const e = entryFor(x); if (e && got(e)) { changeRequest(x.id, {status:'done', entry:e.id}); n++ } }
-  return n;
-}
-function drawRequests() {
-  const open = openRequests();
-  $('rnum').hidden = !open.length; $('rnum').textContent = open.length;
-  if (!requesting()) return;
-  const relay = relayInfo(), closed = allRequests().filter(x => !open.some(o => o.id === x.id));
-  $('rnew').hidden = !cloud || !relay; $('rset').hidden = !cloud && !relay; $('rset').textContent = relay ? 'Request settings' : 'Set up requests';
-  $('rlinkbox').hidden = !cloud || !relay;
-  $('rsay').textContent = !cloud ? 'Requests are kept in your cloud save, so set that up first.' : !relay ? 'Let friends ask for titles, and get a Discord message for each one.' : open.length ? '' : 'No open requests.';
-  $('ropen').replaceChildren(...open.map(requestRow));
-  $('rclosed').hidden = !closed.length; $('rclosed').querySelector('summary').textContent = `Done and dismissed (${closed.length})`;
-  $('rdone').replaceChildren(...closed.slice(0, 100).map(requestRow));
-}
-function requestRow(x) {
-  const li = document.createElement('li'), names = document.createElement('div'), b = document.createElement('b'), acts = document.createElement('div');
-  const cover = /^https:\/\/(s4\.anilist\.co|static\.tvmaze\.com|(upload|thumb)\.wikimedia\.org|image\.tmdb\.org)\//.test(x.cover) ? x.cover : '', pic = document.createElement(cover ? 'img' : 'span');
-  pic.className = 'pic'; if (cover) { pic.alt = ''; pic.loading = 'lazy'; pic.referrerPolicy = 'no-referrer'; pic.src = cover }
-  names.className = 'names'; b.textContent = reqName(x); names.append(b);
-  const line = (cls, t) => { if (t) { const s = document.createElement('span'); s.className = cls; s.textContent = t; names.append(s) } };
-  line('sub', [CATS[x.kind === 'anime' ? x.ty : x.kind === 'movie' ? 'film' : 'tv'] || 'Anime', x.year, x.manual && 'typed in by hand'].filter(Boolean).join(', '));
-  line('sub', `${x.by || 'Someone'}, ${new Date(x.at).toLocaleString(undefined, {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'})}`);
-  line('note', x.note);
-  acts.className = 'acts';
-  const say = t => { const s = document.createElement('span'); s.textContent = t; acts.append(s) };
-  const act = (t, f, cls = 'btn') => { const y = document.createElement('button'); y.className = cls; y.textContent = t; y.setAttribute('aria-label', `${t}: ${reqName(x)}`); y.onclick = f; acts.append(y) };
-  if (x.status === 'done' || x.status === 'dismissed') {
-    say(x.status === 'done' ? 'Downloaded' : 'Dismissed');
-    if (x.status === 'dismissed') act('Reopen', () => { changeRequest(x.id, {status:'open'}); render() });
-  } else {
-    if (entryFor(x)) say('In Downloads, not ticked yet'); else act('Add to Downloads', () => acceptRequest(x), 'btn main');
-    act('Dismiss', () => {
-      changeRequest(x.id, {status:'dismissed'}); render();
-      toast(`Dismissed ${reqName(x)}`, () => changeRequest(x.id, {status:x.status}));
-    });
-  }
-  li.append(pic, names, acts);
-  return li;
-}
-function acceptRequest(x) {
-  const t = {english:x.title.english || '', romaji:x.title.romaji || '', native:x.title.native || ''}, name = reqName(x), st = 'Plan to watch';
-  let e;
-  if (x.kind !== 'anime') e = addEntry({other:x.kind, src:x.src || undefined, title:{english:name}, coverImage:{medium:x.cover || ''}, startDate:{year:x.year || 0}}, st);
-  else if (x.al || x.mal) e = addEntry({id:x.al, idMal:x.mal, title:t, coverImage:{medium:x.cover || ''}, format:x.ty === 'movie' ? 'MOVIE' : x.ty ? 'TV' : '', startDate:{year:x.year || 0}}, st);
-  else { e = {id:otherId('anime', name, x.year), mal:0, title:name, en:'', ro:'', ja:'', img:'', st, ty:x.ty || '', yr:x.year || 0, added:1}; delete gone[e.id]; write(K.gone, gone); list.push(e); write(K.list, list) }
-  changeRequest(x.id, {status:'added', entry:e.id});
-  render(); lookup();
-  toast(`Added ${name} to Downloads`, () => {
-    list = list.filter(o => o !== e); gone[e.id] = 1; rowOf.delete(e.id); write(K.gone, gone); write(K.list, list); saveLists();
-    changeRequest(x.id, {status:'open', entry:''});
-  });
-}
-// asking for a title from inside the app: same relay, so it also reaches Discord
-async function relayPost(path, body, info = relayInfo()) {
-  let r;
-  try { r = await fetch(info.url + path, {method:'POST', headers:{'Content-Type':'application/json', 'X-Friend-Code':encodeURIComponent(info.code)}, body:JSON.stringify(body)}) }
-  catch { throw Error('The relay could not be reached. Check the address and your connection.') }
-  const j = await r.json().catch(() => ({}));
-  if (r.ok) return j;
-  throw Error(r.status === 401 ? 'The relay did not accept that friend code.' : r.status === 429 ? 'Too many tries for now. Wait a while and try again.'
-    : j.error === 'setup' ? `The relay is missing these settings in Cloudflare: ${j.missing.join(', ')}.`
-    : j.error === 'github' ? 'The relay could not open your private repository. Check GITHUB_TOKEN and GITHUB_REPO in Cloudflare.' : 'That address does not answer like the relay. Check it.');
-}
-const itemOf = m => {
-  const kind = m.other || 'anime';
-  return {kind, ty:m.other || m.ty || typeOf(m.format), title:{english:m.title.english || '', romaji:m.title.romaji || '', native:m.title.native || ''}, year:m.startDate?.year || 0, cover:m.coverImage?.medium || '',
-    al:kind === 'anime' && !m.tm ? m.id : 0, mal:m.idMal || 0, src:m.src || '', tm:m.tm || 0};
-};
-function requestButton(m, e) {
-  if (e && !(e.auto && !got(e))) return sayHave(got(e) ? 'Already downloaded' : 'Already in Downloads');
-  const item = itemOf(m), names = [item.title.english, item.title.romaji].filter(Boolean).map(norm);
-  if (openRequests().some(x => x.kind === item.kind && (item.al && x.al === item.al || yearOK(x.year, item.year) && (!x.ty || !item.ty || x.ty === item.ty) && [x.title.english, x.title.romaji].some(t => t && names.includes(norm(t)))))) return sayHave('Already requested');
-  const b = document.createElement('button');
-  b.className = 'btn'; b.textContent = 'Request'; b.setAttribute('aria-label', 'Request ' + (item.title.english || item.title.romaji));
-  b.onclick = async () => {
-    const by = $('rby').value.trim();
-    if (!by) { $('smsg').textContent = 'Type your name first.'; return $('rby').focus() }
-    write(K.rname, by); b.disabled = true; b.textContent = 'Sending…'; $('smsg').textContent = '';
-    try {
-      const j = await relayPost('/request', {item, by, note:$('rnote').value.trim()});
-      const s = sayHave(!j.sent ? {have:'Already downloaded', listed:'Already in Downloads'}[j.state] || 'Already requested' : j.discord ? 'Requested' : 'Requested, but Discord did not get the message');
-      $('rnote').value = ''; b.replaceWith(s); s.focus(); cloudSoon(1500);
-    } catch (err) { b.disabled = false; b.textContent = 'Request'; $('smsg').textContent = err.message }
-  };
-  return b;
-}
-$('rnew').onclick = () => {
-  asking = true; matching = null;
-  $('dh').textContent = 'Request a title'; $('lib').hidden = $('libh').hidden = $('foundh').hidden = $('addas').hidden = true;
-  for (const x of document.querySelectorAll('.askf')) x.hidden = false;
-  $('rby').value = read(K.rname, ''); $('rnote').value = $('q').value = ''; $('dlg').showModal(); $('q').focus();
-};
-$('rset').onclick = () => { const i = relayInfo(); $('rurl').value = i?.url || ''; $('rcode').value = i?.code || ''; $('rerr').textContent = ''; $('rdlg').showModal() };
-$('rclose').onclick = () => $('rdlg').close();
-$('rform').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  let url = $('rurl').value.trim(); const code = $('rcode').value.trim(), say = t => void ($('rerr').textContent = t);
-  if (url && !/^https?:/i.test(url)) url = 'https://' + url;
-  try { const u = new URL(url); if (u.protocol !== 'https:') throw 0; url = u.origin + u.pathname.replace(/\/+$/, '') } catch { return say('Paste the full address of your relay, starting with https://.') }
-  if (!code) return say('Type the friend code.');
-  say('Checking…'); $('rgo').disabled = true;
-  try {
-    await relayPost('/check', {items:[]}, {url, code});
-    rops.push({relay:{url, code}}); write(K.rops, rops); $('rdlg').close(); render(); cloudSoon(100);
-    toast('Requests are set up');
-  } catch (err) { say(err.message) }
-  $('rgo').disabled = false;
-});
-$('rcopy').onclick = async () => {
-  if (!online()) return toast('Open this app from your GitHub page to get the friend link.');
-  const link = new URL('request.html', location.href.split('#')[0]).href + '#' + relayInfo().url;
-  try { await navigator.clipboard.writeText(link); toast('Friend link copied. Send it with the friend code.') } catch { toast(link) }
-};
-async function syncRequests() {
-  for (let turn = 0; turn < 5; turn++) {
-    const f = await github(`repos/${cloud.repo}/contents/requests.json`);
-    if (f && f.sha !== reqs.sha && reqs.old.includes(f.sha)) return cloudSoon(8000);             // an older copy than one already seen
-    if (!f && !rops.length) return;
-    const data = f ? JSON.parse(new TextDecoder().decode(unb64(f.content))) : {app:'anime-tracker', format:1, requests:[]};
-    if (!Array.isArray(data.requests)) throw Error('damaged');
-    let sha = f?.sha; const sent = rops.length;
-    if (sent) {
-      const by = new Map(data.requests.map(x => [x.id, x]));
-      for (const o of rops) if (o.relay) data.relay = o.relay; else if (by.has(o.id)) Object.assign(by.get(o.id), o);
-      data.rev = Date.now() + '-' + Math.random().toString(36).slice(2);
-      try {
-        const res = await github(`repos/${cloud.repo}/contents/requests.json`, {method:'PUT', body:JSON.stringify({message:'Update requests', content:b64(new TextEncoder().encode(JSON.stringify(data))), ...(sha ? {sha} : {})})});
-        if (!res) throw Object.assign(Error('HTTP 404'), {status:404});
-        sha = res.content.sha;
-      } catch (err) { if (err.status !== 409 && err.status !== 422) throw err; await sleep(400 + Math.random() * 800); continue }
-      rops = rops.slice(sent); write(K.rops, rops);
-    }
-    const changed = sha !== reqs.sha;
-    reqs = {items:data.requests, relay:data.relay || null, sha, old:[...reqs.old, ...(changed && reqs.sha ? [reqs.sha] : [])].slice(-30)};
-    if (changed) { write(K.reqs, reqs); render() }
-    break;
-  }
-  await shareLibrary();
-}
-async function shareLibrary() {
-  if (!relayInfo()) return;
-  const text = JSON.stringify({app:'anime-tracker', kind:'library', titles:list.filter(e => !e.auto || got(e)).map(e => [cat(e), e.yr || 0, e.mal || 0, e.al || 0, got(e) ? 1 : 0, ...uniq([e.en, e.ro, e.ja, e.title].map(t => t && norm(t)))])});
-  const h = hash(text), base = read(K.cbase, {});
-  if (base.lib === h || base.lib && (looking || Date.now() - base.libAt < 10 * 60e3)) return;     // at most every ten minutes, to keep the repository small
-  const f = await github(`repos/${cloud.repo}/contents/library.json`);
-  try { await github(`repos/${cloud.repo}/contents/library.json`, {method:'PUT', body:JSON.stringify({message:'Update library names', content:b64(new TextEncoder().encode(text)), ...(f ? {sha:f.sha} : {})})}) }
-  catch (err) { if (err.status !== 409 && err.status !== 422) throw err; return }
-  write(K.cbase, {...read(K.cbase, {}), lib:h, libAt:Date.now()});
-}
 
 /* ---------- pages and watchlists ---------- */
 const syncFilters = () => { $('find').value = ui.f.q || ''; genreOptions(); for (const f of FILTERS) $('f-'+f).value = ui.f[f] || '' };
@@ -1692,7 +1477,7 @@ addEventListener('storage', ev => {
   if (ev.key === K.links) links = {on:{}, no:{}, ...read(K.links, {})};
   if (ev.key === K.profiles) { profiles = read(K.profiles, []); render() }
   if (ev.key === K.list && !looking) { list = read(K.list, []); rowOf = new Map(); render() }
-  if (ev.key === K.reqs || ev.key === K.rops) { reqs = {items:[], relay:null, old:[], ...read(K.reqs, {})}; rops = read(K.rops, []); render() }
+
   if (ev.key === K.gone) gone = read(K.gone, {});
   if (ev.key === K.cloud) { cloud = read(K.cloud, null); cloudSay() }
   if (ev.key === K.dl) { dl = read(K.dl, {}); render() } });
@@ -2659,8 +2444,7 @@ $('papply').onclick = () => {
 for (const s of STATUSES) $('addst').add(new Option(s, s));
 $('addst').value = 'Plan to watch';
 let matching = null;                            // the entry being matched by hand, if any
-let asking = false;                             // the dialog is sending a request
-const linking = () => watching() && !matching && !asking;  // the dialog is adding to a watchlist
+const linking = () => watching() && !matching;  // the dialog is adding to a watchlist
 function openMatch(e) {
   matching = e;
   $('dh').textContent = `Find a match for “${enName(e)}”`;
@@ -2714,7 +2498,7 @@ function drawLibrary() {
   }));
   $('libh').textContent = hits.length > 50 ? `In your downloads (first 50 of ${hits.length}, type to narrow)` : hits.length ? 'In your downloads' : 'Not in your downloads. Press Search to look online.';
 }
-$('dlg').addEventListener('close', () => { matching = null; asking = false; for (const x of document.querySelectorAll('.askf')) x.hidden = true; $('found').replaceChildren(); $('smsg').textContent = ''; searchNo++ });
+$('dlg').addEventListener('close', () => { matching = null; $('found').replaceChildren(); $('smsg').textContent = ''; searchNo++ });
 let searchNo = 0;
 const sameTmdb = m => list.find(e => e.ty === m.ty && !e.k === !m.other && (e.tm === m.tm || !m.other && yearOK(e.yr, m.startDate.year) && m.names.some(n => [e.title, e.en, e.ro, e.ja].some(t => t && norm(t) === norm(n)))));
 const inList = m => m.tm && sameTmdb(m) || (m.other ? list.find(e => e.k && e.ty === m.other && [e.title, e.en].some(t => norm(t) === norm(m.title.english)) && yearOK(e.yr, m.startDate.year))
@@ -2769,8 +2553,7 @@ function resultRow(m) {
     end = document.createElement('button'); end.className = 'btn'; end.textContent = 'Use this';
     end.setAttribute('aria-label', 'Use ' + names.firstChild.textContent);
     end.onclick = () => useMatch(target, m);
-  } else if (asking) end = requestButton(m, e);
-  else if (e && linking()) end = linkButton(e);
+  } else if (e && linking()) end = linkButton(e);
   else if (e) end = have('In your list: ' + e.st);
   else {
     end = document.createElement('button'); end.className = 'btn'; end.textContent = 'Add';
