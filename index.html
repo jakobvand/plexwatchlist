@@ -77,12 +77,15 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 #spick span.names{min-width:0;overflow-wrap:anywhere}#spick p{color:var(--dim)}
 @media(max-width:760px){#sbody{display:block;overflow:auto}#sleft{overflow:visible}#wheel{width:min(100%,340px)}#sright{margin:0 16px 16px;max-height:420px}}
 #ndlg{height:fit-content;width:min(420px,calc(100vw - 24px))}
-#cdlg{height:fit-content;max-height:calc(100dvh - 24px);width:min(560px,calc(100vw - 24px))}
-#cform{display:grid;gap:14px;padding:20px;overflow:auto}
-#cform h2,#cform p,#cform ol{margin:0}#cform h2{font-size:20px}#cform ol{padding-left:22px;display:grid;gap:6px}#cform a{color:inherit}
-#cform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
-#cform div.b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
-#csay{font-weight:600}#csay:empty{display:none}#cform .fine{color:var(--dim);font-size:13px}
+:is(#cdlg,#mdlg){height:fit-content;max-height:calc(100dvh - 24px);width:min(560px,calc(100vw - 24px))}
+:is(#cform,#mform){display:grid;gap:14px;padding:20px;overflow:auto}
+:is(#cform,#mform) h2,:is(#cform,#mform) p,:is(#cform,#mform) ol{margin:0}:is(#cform,#mform) h2{font-size:20px}:is(#cform,#mform) ol{padding-left:22px;display:grid;gap:6px}:is(#cform,#mform) a{color:inherit}
+:is(#cform,#mform) input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+:is(#cform,#mform) div.b{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+:is(#csay,#mstate){font-weight:600}:is(#csay,#mstate):empty{display:none}.urlbox{display:flex;gap:8px;margin-top:6px}.urlbox code{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);overflow-wrap:anywhere;font-size:14px}
+.score{flex:none;display:flex;align-items:center;gap:8px;color:var(--dim);font-size:15px}.score select{height:40px;padding:0 6px;border:1px solid var(--edge);border-radius:8px;background:var(--field);color:var(--ink);font-size:16px}#shbody li .score{flex:1 1 auto;padding:0 6px 8px 60px;cursor:default}#shbody li:has(.score)>label:first-child{flex-basis:100%}
+#shctl .own+.own{margin-top:12px}#shctl .wait{display:block;margin-top:10px;color:var(--dim)}
+:is(#cform,#mform) .fine{color:var(--dim);font-size:13px}
 #cloud.bad{border-color:light-dark(#a3231b,#ff9c92);color:light-dark(#a3231b,#ff9c92)}
 
 #rform input{width:100%;height:42px;margin-top:6px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
@@ -283,6 +286,7 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
     <button class="srow" id="cloudrow"><span><b>Cloud save</b><span class="sub" id="cloud"></span></span><span class="r" id="cloudon"></span></button>
     <div class="srow"><span><b>Plex</b><span class="sub" id="plexsay"></span></span><span class="r" id="plexon"></span></div>
     <button class="srow" id="tmdb"><span><b>TMDB</b><span class="sub">Fills gaps and finds digital release dates</span></span><span class="r" id="tmdbon"></span></button>
+    <button class="srow" id="malrow"><span><b>MyAnimeList</b><span class="sub" id="malsay"></span></span><span class="r" id="malon"></span></button>
     <h2>Appearance</h2>
     <label class="srow" id="themerow"><b>Theme</b><select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="auto">Match my device</option></select></label>
     <h2>Your list</h2>
@@ -378,6 +382,24 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
   </form>
 </dialog>
 
+<dialog id="mdlg" aria-labelledby="mh">
+  <form id="mform">
+    <h2 id="mh">MyAnimeList</h2>
+    <div id="msetup" style="display:grid;gap:14px">
+      <p>Your NAS passes scores and watch statuses between this tracker and your MyAnimeList account.</p>
+      <ol>
+        <li>Open <a href="https://myanimelist.net/apiconfig" target="_blank" rel="noopener">MyAnimeList's API page</a> and create an ID.</li>
+        <li>For App Type, choose <b>other</b>. For App Redirect URL, use exactly this address:<span class="urlbox"><code id="mredir"></code><button type="button" class="btn" id="mcopy">Copy</button></span></li>
+        <li>Paste the Client ID it gives you here, then approve the link on the page that opens.</li>
+      </ol>
+      <label>Client ID<input id="mclient" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    </div>
+    <p id="mstate" role="status"></p>
+    <div class="b"><button type="button" class="btn" id="moff">Unlink account</button><button type="button" class="btn" id="mclose">Close</button><button class="btn main" id="mgo">Link account</button></div>
+    <p class="fine">You sign in on MyAnimeList itself. The sign-in is kept on your NAS, not in this page or your repository.</p>
+  </form>
+</dialog>
+
 <dialog id="shdlg" aria-labelledby="shh">
   <div id="shtop"></div><div id="shctl"></div><h3 id="shsay"></h3><div id="shbody"></div><div id="shfoot"></div>
 </dialog>
@@ -434,6 +456,7 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
     <label data-f="ep">Episodes<input id="f-ep" type="search" placeholder="<26" title="Examples: 12, >50, <26, 10-20"></label>
     <label data-f="rt">Runtime in minutes<input id="f-rt" type="search" placeholder="<120" title="Examples: 90, >120, <100, 90-120"></label>
     <label data-f="sc">Rating<input id="f-sc" type="search" placeholder=">7" title="Out of 10. Examples: >7.5, 8-10"></label>
+    <label data-f="my">My score<input id="f-my" type="search" placeholder=">7" title="Out of 10. Examples: 9, >7, 8-10. Use 0 for not scored"></label>
     <label data-f="dr">Digital release<select id="f-dr"><option value="">All</option><option value="out">Out now</option><option value="soon">Coming up</option><option value="none">No date listed</option></select></label>
     <label data-f="img">Picture<select id="f-img"><option value="">All</option><option value="1">Has a picture</option><option value="0">No picture</option></select></label>
   </div><button class="btn" id="clear" hidden>Clear filters</button></section>
@@ -461,14 +484,14 @@ table:not(.posters) td.sc::before{content:"Rating "}table:not(.posters) td.sc .s
 const $ = id => document.getElementById(id);
 const STATUSES = ['Watching','Completed','On hold','Dropped','Plan to watch'];
 const uniq = a => [...new Set(a.filter(Boolean))];
-const FILTERS = ['dl','img','sc','d0','d1','sn','ep','rt','g','st','dr'];      // plus q, the search box
-const SORTS = {en:'English name', ja:'Japanese name', dl:'Downloaded', st:'Watch status', d0:'Air date', d1:'Last aired', g:'Genre', sn:'Seasons', ep:'Episodes', rt:'Runtime', sc:'Rating', dr:'Digital release', img:'Picture'};
-const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', links:'animeTracker.plexLinks', nas:'animeTracker.plexNas'};
+const FILTERS = ['dl','img','sc','d0','d1','sn','ep','rt','g','st','dr','my'];      // plus q, the search box
+const SORTS = {en:'English name', ja:'Japanese name', dl:'Downloaded', st:'Watch status', d0:'Air date', d1:'Last aired', g:'Genre', sn:'Seasons', ep:'Episodes', rt:'Runtime', sc:'Rating', my:'My score', dr:'Digital release', img:'Picture'};
+const K = {list:'animeTracker.list', dl:'animeTracker.downloaded', ui:'animeTracker.view', gone:'animeTracker.deleted', watch:'animeTracker.watchlists', tmdb:'animeTracker.tmdbKey', cloud:'animeTracker.cloud', cbase:'animeTracker.cloudBase', profiles:'animeTracker.profiles', drop:'animeTracker.dropped', links:'animeTracker.plexLinks', mal:'animeTracker.mal', medit:'animeTracker.malEdits', mauth:'animeTracker.malAuth', nas:'animeTracker.plexNas'};
 let storageOK = true;
 let looking = 0, dating = false;
 let cloud = null, applying = false, cloudTimer = 0, cloudDue = Infinity;      // cloud = {token, repo} once connected
 function cloudChanged(k) {
-  if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch, K.profiles, K.links].includes(k)) return;
+  if (!cloud || applying || ![K.list, K.dl, K.gone, K.watch, K.profiles, K.links, K.medit].includes(k)) return;
   cloudSoon(k === K.list && (looking || dating) ? 60e3 : 4e3);                           // details still loading can wait
 }
 function cloudSoon(ms) {
@@ -705,6 +728,7 @@ function fill(tr, e) {
   }
   if (e.air && !nextAt(e) && !lastDate(e)) put('m-air', e.air === 2 ? 'Not out yet' : 'Next episode not scheduled');
   put('m-g', (e.g || []).join(', '));
+  put('m-my', myScore(e) ? `My score ${showScore(myScore(e))}` : '');
   if (meta.firstChild) n.append(meta);
   if (nextText(e)) n.append(el('em', 'm-nx', nextText(e)));
   open.append(tr.pic, n); tw.append(open);
@@ -726,7 +750,7 @@ function fill(tr, e) {
   cSt.textContent = e.st;
 }
 // Entries added by hand or from Plex are not in the XML, so their status and type are edited here
-function ownControls(e, justStatus) {
+function ownControls(e, justStatus, labelled) {
   const d = document.createElement('div');
   d.className = 'own';
   const pick = (label, opts, val, set) => {
@@ -734,9 +758,9 @@ function ownControls(e, justStatus) {
     for (const [v, t] of opts) s.add(new Option(t, v));
     s.value = val; s.setAttribute('aria-label', `${label}: ${enName(e)}`);
     s.onchange = () => { set(s.value); write(K.list, list); redraw(entries(e)[0]); count(); if (label === 'Type') render() };
-    if (justStatus) d.append(s); else { const l = el('label', '', label); l.append(s); d.append(l) }
+    if (justStatus && !labelled) d.append(s); else { const l = el('label', '', label); l.append(s); d.append(l) }
   };
-  pick('Watch status', STATUSES.map(s => [s, s]), e.st, v => { e.st = v; for (const x of entries(e)) { x.st = v; delete x.auto } });
+  pick('Watch status', STATUSES.map(s => [s, s]), e.st, v => { e.st = v; for (const x of entries(e)) { x.st = v; delete x.auto; malStatus(x) } });
   if (e.members || justStatus) return d;
   pick('Type', [...(cat(e) ? [] : [['', 'Unknown type']]), ...Object.entries(CATS)], cat(e), v => {
     const had = got(e);
@@ -811,7 +835,10 @@ function drawShow() {
   if (nextText(x)) { const p = el('p'); p.append(el('em', '', nextText(x))); facts.append(p) }
   $('shtop').replaceChildren(cover(x, true), facts, shut);
   // status and type can be changed for titles that did not come from the anime file, which would put them back
-  $('shctl').replaceChildren(...(w ? [] : entries(x).every(e => e.added) ? [ownControls(x)] : [el('span', '', `Watch status: ${x.st}`)]));
+  // with MyAnimeList linked, a status changed here is changed there too
+  const all = entries(x), one = !x.members, waits = all.filter(malWaiting).length;
+  $('shctl').replaceChildren(...(w ? [] : one && !x.added && onMal(x) ? [ownControls(x, true, true)] : all.every(e => e.added) && (one || !all.some(onMal)) ? [ownControls(x)] : [el('span', '', `Watch status: ${x.st}`)]),
+    ...(one && canScore(x) ? [scorePick(x, true)] : []), ...(waits ? [el('span', 'wait', `${waits > 1 ? waits + ' changes' : 'A change'} will reach MyAnimeList in a few minutes.`)] : []));
   say();
   const row = (u, soon) => {
     const e = u.of || u, li = el('li'), lab = el(soon ? 'div' : 'label', soon ? 'lab' : ''), box = el('input'), text = el('div', 'names');
@@ -828,11 +855,12 @@ function drawShow() {
       line([x.members && u.sc && !dl[u.id] && `Rated ${u.sc.toFixed(1)} on ${u.sf}`, w && !soon && !dl[u.id] && 'Not downloaded'].filter(Boolean).join(', '));
     } else if (w && !dl[u.id]) line('Not downloaded');
     lab.append(...(soon ? [] : [box]), ...(x.members ? [cover(u)] : []), text); li.append(lab); if (!soon) look();
+    if (x.members && !soon && canScore(u)) li.append(scorePick(u));
     if (!w && u === e && !e.k && (x.members || e.sep)) {
       const opt = el('details', 'opt'), sum = el('summary', '', 'Options'), acts = el('div', 'acts'); sum.setAttribute('aria-label', 'Options: ' + name);
       const act = (t, cls, f) => { const y = el('button', cls, t); y.setAttribute('aria-label', `${t}: ${name}`); y.onclick = f; acts.append(y) };
       if (x.members) {
-        acts.append(e.added ? ownControls(e, true) : el('span', 'sub', e.st));
+        acts.append(e.added || onMal(e) ? ownControls(e, true) : el('span', 'sub', e.st));
         act('Show separately', 'btn', () => split(e, true)); act('Delete', 'del', () => { if (opened === e.id) opened = entries(x).find(o => o !== e).id; deleteEntry(e) });
       } else act('Put back with its show', 'btn', () => split(e, false));
       opt.append(sum, acts); li.append(opt);
@@ -874,25 +902,37 @@ function makeRow(e) {
   fill(tr, e);
   return tr;
 }
+// MyAnimeList: what the account holds, and changes on their way to it. See the part on MyAnimeList further down.
+let mal = {}, malBy = new Map(), medit = read(K.medit, {}), mauth = read(K.mauth, null);
+function setMal(x) { mal = {sha:'', at:0, items:[], old:[], user:'', state:'', ...x}; malBy = new Map(mal.items.map(([id, s, st, at, title, type]) => [id, {s, st, at, title, type}])) }
+setMal(read(K.mal, {}));
+const malOn = () => !!cloud && mal.items.length > 0;
+const onMal = e => malOn() && !e.k && malBy.has(e.mal), canScore = e => malOn() && !e.k && !e.of && !!e.mal && isOut(e);
+const scoreOf = e => !malOn() || e.k || !e.mal ? 0 : +(medit['s|' + e.mal]?.split('|')[0] ?? malBy.get(e.mal)?.s ?? 0);
+const malWaiting = e => malOn() && !e.k && !!e.mal && (malBy.has(e.mal) ? !!(medit['s|' + e.mal] || medit['t|' + e.mal]) : !!medit['a|' + e.mal]);
+function myScore(x) { const all = entries(x).map(scoreOf).filter(Boolean); return all.length ? all.reduce((a, b) => a + b, 0) / all.length : 0 }      // a show: the average of its scored seasons
+const showScore = n => String(Math.round(n * 10) / 10);
 const sortVal = {
   dl:e => mark(e) ? 0 : seasons(e).some(ticked) ? 1 : 2, img:e => e.img ? 0 : 1, en:enName, ja:jaName,
   d0:e => e.d0 || (e.yr ? String(e.yr) : ''), d1:e => nextAt(e) ? new Date(e.nx).toISOString() : lastDate(e),
   sn:e => e.ty !== 'show' ? 0 : isTV(e) && !e.ss?.length ? e.sn : e.members || !e.sp ? seasons(e).length : 0, ep:e => e.ep || e.ea, rt:e => e.rt, g:e => (e.g || []).join(', '),
   st:e => { const i = STATUSES.indexOf(e.st); return i < 0 ? 9 : i },
-  sc:e => e.sc,
+  sc:e => e.sc, my:myScore,
   dr:e => dl[e.id] ? '' : e.dr || ''
 };
 // what each tab has no use for; such filters and sorting are ignored there
 const HIDE = {'':[], show:['dr'], movie:['d1','sn','ep'], tv:['ja','dr'], film:['ja','d1','sn','ep']};
 const hiddenOn = (page, tab) => page === 'watch' ? [...HIDE[tab], 'st'] : HIDE[tab];
 const hasDigital = () => !!tmdbKey || list.some(e => e.da);          // the digital release date needs TMDB
-const hid = k => hiddenOn(views.page, ui.tab).includes(k) || k === 'dr' && !hasDigital() || k === 'sc' && !prio();
+const hid = k => hiddenOn(views.page, ui.tab).includes(k) || k === 'dr' && !hasDigital() || k === 'sc' && !prio() || k === 'my' && (!malOn() || ui.tab === 'tv' || ui.tab === 'film');
 const noFilter = k => hid(k) || k === 'dl' && !watching();           // Downloads has All, Downloaded and Missing for that
 const inTab = e => !ui.tab || cat(e) === ui.tab;
 const NOGENRE = 'No genre listed';
+const inRange = (v, t) => { const g = numFilter(t); return !g || !!v && g(v) };
 function matches(e) {
   const f = k => noFilter(k) ? '' : (ui.f[k] || '').trim(), picked = ui.f.g, q = fold((ui.f.q || '').trim());
   if (!inTab(e)) return false;
+  if (f('my') === '0' ? myScore(e) : !inRange(myScore(e), f('my'))) return false;
   for (const k of ['sn','ep','rt','sc']) { const t = numFilter(f(k)); if (t && !(sortVal[k](e) && t(sortVal[k](e)))) return false }
   return (!f('dl') || (f('dl') === '1') === mark(e))
     && (!f('img') || (f('img') === '1') === !!e.img)
@@ -978,7 +1018,7 @@ function render() {
   for (const x of $('fields').querySelectorAll('[data-f]')) x.hidden = noFilter(x.dataset.f);
   document.querySelector('table').dataset.tab = ui.tab;
   genreOptions();
-  const key = hid(ui.key) ? 'en' : ui.key, blank = x => x === '' || x === undefined || x === 0 && ['sn','ep','rt','sc'].includes(key);
+  const key = hid(ui.key) ? 'en' : ui.key, blank = x => x === '' || x === undefined || x === 0 && ['sn','ep','rt','sc','my'].includes(key);
   const v = sortVal[key], cmp = (a, b) => typeof a === 'number' ? a - b : coll.compare(a, b);
   $('sortby').replaceChildren(...Object.entries(SORTS).filter(([k]) => !hid(k)).map(([k, t]) => new Option(k === 'dl' && w ? 'Watched' : t, k))); $('sortby').value = key;
   $('sortdir').textContent = ui.dir > 0 ? '↑' : '↓'; $('sortdir').setAttribute('aria-label', ui.dir > 0 ? 'Ascending. Switch to descending' : 'Descending. Switch to ascending'); $('sortdir').title = ui.dir > 0 ? 'Ascending' : 'Descending';
@@ -1058,7 +1098,7 @@ $('tform').addEventListener('submit', async ev => {
 // FORMAT goes up whenever the cloud copy starts holding something older versions of this app would drop. A device that finds a
 // higher number than its own stops and asks to be updated. Versions from before this check look for `data`, which format 2 on
 // calls `body`, so they stop too ("could not be read, so nothing was changed").
-const FORMAT = 5;                                // 3: links between entries and Plex titles; 4: ticks per season; 5: keeps versions out that took anime movies for their show
+const FORMAT = 6;                                // 3: links between entries and Plex titles; 4: ticks per season; 5: keeps versions out that took anime movies for their show; 6: scores and statuses for MyAnimeList
 const FILES = {list:'titles.json.gz', marks:'marks.json.gz'};
 const b64 = buf => { let t = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 32768) t += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(t) };
 const unb64 = t => Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0));
@@ -1097,13 +1137,14 @@ function hash(t) {
 }
 const EDITED = ['st','ty','k','sep'];                               // the parts of an entry a person can change by hand
 const digest = e => [hash(canon(e)), ...EDITED.map(k => e[k] ?? '')];
-// ticks and watchlists as one flat table:  d ticked, g deleted, p profile name, q which profile a list is in, l Plex title an entry goes with, n Plex title turned down for an entry, w list name, i on list, s watched, h on wheel
+// ticks and watchlists as one flat table:  d ticked, g deleted, p profile name, q which profile a list is in, l Plex title an entry goes with, n Plex title turned down for an entry, m change for MyAnimeList, w list name, i on list, s watched, h on wheel
 function flatMarks() {
   const o = {};
   for (const i in dl) o['d|' + i] = '1';
   for (const i in gone) o['g|' + i] = '1';
   for (const i in links.on) o['l|' + i] = links.on[i];
   for (const i in links.no) o['n|' + i] = links.no[i];
+  for (const i in medit) o['m|' + i] = medit[i];
   for (const p of profiles) o['p|' + p.id] = p.name;
   for (const l of lists) {
     o['w|' + l.id] = l.name; o['q|' + l.id] = profileOf(l);
@@ -1114,7 +1155,7 @@ function flatMarks() {
   return o;
 }
 function unflatMarks(o) {
-  const out = {dl:{}, gone:{}, lists:new Map(), profiles:[], links:{on:{}, no:{}}};
+  const out = {dl:{}, gone:{}, lists:new Map(), profiles:[], links:{on:{}, no:{}}, medit:{}};
   for (const k in o) if (k.startsWith('p|')) out.profiles.push({id:k.slice(2), name:o[k]});
   out.profiles.sort((a, b) => (b.id === 'main') - (a.id === 'main') || (a.id < b.id ? -1 : 1));
   for (const k in o) if (k.startsWith('w|')) out.lists.set(k.slice(2), {id:k.slice(2), name:o[k], p:o['q|' + k.slice(2)], items:[], seen:{}, wheel:[]});
@@ -1122,6 +1163,7 @@ function unflatMarks(o) {
     const t = k[0], rest = k.slice(2);
     if (t === 'd') out.dl[rest] = 1; else if (t === 'g') out.gone[rest] = 1;
     else if (t === 'l') out.links.on[rest] = o[k]; else if (t === 'n') out.links.no[rest] = o[k];
+    else if (t === 'm') out.medit[rest] = o[k];
     else if (!'wpq'.includes(t)) {
       const at = rest.indexOf('|'), l = out.lists.get(rest.slice(0, at)), id = rest.slice(at + 1);
       if (l) t === 'i' ? l.items.push(id) : t === 's' ? l.seen[id] = 1 : l.wheel.push(id);
@@ -1132,7 +1174,7 @@ function unflatMarks(o) {
 function mergeMarks(base, mine, theirs) {
   const o = {};
   for (const k of new Set([...Object.keys(mine), ...Object.keys(theirs)])) {
-    const b = base[k], m = mine[k], t = theirs[k], v = m === t || t === b ? m : m === b ? t : k[0] === 'p' && b === undefined ? t ?? m : m ?? t;    // joining a device: the cloud's profile names win
+    const b = base[k], m = mine[k], t = theirs[k], v = k[0] === 'm' && m && t ? (+t.split('|').pop() > +m.split('|').pop() ? t : m) : m === t || t === b ? m : m === b ? t : k[0] === 'p' && b === undefined ? t ?? m : m ?? t;    // joining a device: the cloud's profile names win
     if (v !== undefined) o[k] = v;
   }
   return o;
@@ -1163,8 +1205,8 @@ function applyMerged(titles, marks) {
   }
   list = [...list.filter(e => titles.has(e.id)), ...[...titles].filter(([i]) => !known.has(i)).map(([, e]) => ({...e}))];
   for (const i of rowOf.keys()) if (!titles.has(i)) rowOf.delete(i);
-  const m = unflatMarks(marks); dl = m.dl; gone = m.gone; lists = m.lists; profiles = m.profiles; links = m.links;
-  applying = true; write(K.list, list); write(K.dl, dl); write(K.gone, gone); write(K.watch, lists); write(K.profiles, profiles); write(K.links, links); applying = false;
+  const m = unflatMarks(marks); dl = m.dl; gone = m.gone; lists = m.lists; profiles = m.profiles; links = m.links; medit = m.medit;
+  applying = true; write(K.list, list); write(K.dl, dl); write(K.gone, gone); write(K.watch, lists); write(K.profiles, profiles); write(K.links, links); write(K.medit, medit); applying = false;
   render();
   if (!looking && list.some(needsLookup)) lookup();
 }
@@ -1177,6 +1219,7 @@ function cloudSay(state = cloudState, why = '') {
   const bad = $('cloud').classList.contains('bad'); $('more').classList.toggle('bad', bad);
   $('cwarn').hidden = !bad; $('cwarn').textContent = state === 'old' ? 'Update needed' : 'Not saving'; $('cwarn').setAttribute('aria-label', $('cloud').textContent);
   $('cloudon').textContent = !cloud ? 'Set up' : bad ? 'Fix' : 'On'; $('cloudon').className = 'r' + (cloud && !bad ? ' ok' : bad ? ' bad' : '');
+  malSay();
   const ago = Math.max(0, Math.round((Date.now() - nas.at) / 60e3));
   $('plexsay').textContent = !nas.at || !cloud ? 'Your NAS has not sent a list' : `Your NAS sent ${nas.items.length} titles ${ago < 2 ? 'a moment ago' : ago < 90 ? `${ago} minutes ago` : ago < 2880 ? `${Math.round(ago / 60)} hours ago` : `${Math.round(ago / 1440)} days ago`}`;
   $('plexon').textContent = nas.at && cloud ? 'On' : 'Off'; $('plexon').className = 'r' + (nas.at && cloud ? ' ok' : '');
@@ -1235,6 +1278,8 @@ async function runSync() {
       }
       await pullPlex();
       if (cloud !== c) return;
+      await pullMal();
+      if (cloud !== c) return;
       cloudAt = Date.now();
       return cloudSay('ok');
     }
@@ -1257,6 +1302,7 @@ $('cupd').onclick = async () => {                               // fetch the pag
   location.reload();
 };
 $('coff').onclick = () => {
+  setMal({}); mauth = null; for (const k of [K.mal, K.mauth]) try { localStorage.removeItem(k) } catch {}
   nas = {sha:'', at:0, items:[], old:[]}; plexAsk = {check:[], removed:[]}; plexSeen = ''; try { localStorage.removeItem(K.nas) } catch {}
   cloud = null; clearTimeout(cloudTimer); cloudDue = Infinity;
   try { localStorage.removeItem(K.cloud); localStorage.removeItem(K.cbase); localStorage.removeItem(K.drop) } catch {}
@@ -1462,7 +1508,7 @@ for (const f of FILTERS) $('f-'+f).addEventListener('input', () => {
   ui.f[f] = $('f-'+f).value; write(K.ui, views); render(); toTop();
 });
 $('find').addEventListener('input', () => { ui.f.q = $('find').value; write(K.ui, views); render(); toTop() });
-$('sortby').onchange = () => { ui.key = $('sortby').value; ui.dir = ui.key === 'sc' ? -1 : 1; write(K.ui, views); render() };
+$('sortby').onchange = () => { ui.key = $('sortby').value; ui.dir = ui.key === 'sc' || ui.key === 'my' ? -1 : 1; write(K.ui, views); render() };
 $('sortdir').onclick = () => { if (hid(ui.key)) ui.key = 'en'; ui.dir *= -1; write(K.ui, views); render() };
 $('lay').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; views.posters = !!b.dataset.v; write(K.ui, views); render(); toTop() };
 $('theme').value = views.theme || 'dark';
@@ -1474,6 +1520,8 @@ $('clear').addEventListener('click', () => {
 });
 addEventListener('storage', ev => {
   if (ev.key === K.watch) { lists = read(K.watch, []); render() }
+  if (ev.key === K.medit) medit = read(K.medit, {});
+  if (ev.key === K.mal) setMal(read(K.mal, {}));
   if (ev.key === K.links) links = {on:{}, no:{}, ...read(K.links, {})};
   if (ev.key === K.profiles) { profiles = read(K.profiles, []); render() }
   if (ev.key === K.list && !looking) { list = read(K.list, []); rowOf = new Map(); render() }
@@ -1552,7 +1600,7 @@ async function openFile(file) {
       const b = JSON.parse(text);
       if (b.app !== 'anime-tracker' || !Array.isArray(b.list)) throw Error('That is not a backup from this app, so nothing was loaded.');
       if (list.length && !confirm('Replace your current downloads, ticks and watchlists with this backup?')) return;
-      list = b.list; dl = b.downloaded || {}; gone = b.deleted || {}; links = {on:{}, no:{}, ...b.plexLinks}; write(K.links, links); lists = Array.isArray(b.watchlists) ? b.watchlists : lists;
+      list = b.list; dl = b.downloaded || {}; gone = b.deleted || {}; links = {on:{}, no:{}, ...b.plexLinks}; write(K.links, links); medit = b.malChanges || {}; write(K.medit, medit); lists = Array.isArray(b.watchlists) ? b.watchlists : lists;
       if (Array.isArray(b.profiles) && b.profiles.length) { profiles = b.profiles; saveProfiles() }
       write(K.gone, gone);
       write(K.dl, dl);
@@ -1595,7 +1643,7 @@ addEventListener('drop', ev => { ev.preventDefault(); document.body.classList.re
   const fs = [...ev.dataTransfer.files]; fs.length > 1 ? openPlex(fs) : openFile(fs[0]) });
 $('backup').onclick = () => {
   const a = document.createElement('a'), d = new Date();
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists, profiles, plexLinks:links})], {type:'application/json'}));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'anime-tracker', list, downloaded:dl, deleted:gone, watchlists:lists, profiles, plexLinks:links, malChanges:medit})], {type:'application/json'}));
   a.download = `anime-tracker-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
@@ -1923,7 +1971,7 @@ function stale(e) {                                         // things that chang
   return e.air ? age > 72 * HOUR : !e.k && e.ty === 'show' && age > 720 * HOUR;
 }
 const needsLookup = e => !e.done || e.yr === undefined || !e.at || e.ty !== 'movie' && e.v !== 3 || stale(e);
-const lookup = () => { looking++; return runLookup().finally(() => { looking--; lookedOnce = true; followPlex(); extras() }) };
+const lookup = () => { looking++; return runLookup().finally(() => { looking--; lookedOnce = true; followPlex(); followMal(); extras() }) };
 async function runLookup() {
   repairMatches();
   const mine = ++run, todo = list.filter(needsLookup);
@@ -2439,6 +2487,122 @@ $('papply').onclick = () => {
   note([marked ? `Marked ${marked} as downloaded.` : '', added ? `Added ${added}.` : ''].join(' ').trim());
   if (added) lookup();
 };
+
+/* ---------- MyAnimeList, through the NAS ----------
+   MyAnimeList does not let web pages connect, so the program on the NAS does it. It saves the account's list to mal.json.gz, and carries out
+   the changes kept in `medit`, which travel with the other marks:
+     s|<id>  new score|score it had|time      t|<id>  the same for the status      a|<id>  status|time: add it to the account's list
+   A change is over once the account shows it, or once the account was changed later to something else. The NAS decides by the same rule. */
+const MALST = {Watching:'watching', Completed:'completed', 'On hold':'on_hold', Dropped:'dropped', 'Plan to watch':'plan_to_watch'}, fromMal = Object.fromEntries(Object.entries(MALST).map(([a, b]) => [b, a]));
+const WORDS = ['','Appalling','Horrible','Very bad','Bad','Average','Fine','Good','Very good','Great','Masterpiece'];
+let malSeen = '';
+async function pullMal() {
+  if (mauth?.code) {                                                       // just approved: hand the one-time code to the NAS
+    const path = `repos/${cloud.repo}/contents/mal-link.json`, f = await github(path), {client, verifier, redirect, code} = mauth, at = Date.now();
+    await putLink(path, f, {at, client, verifier, redirect, code});
+    mauth = {client, waiting:at}; write(K.mauth, mauth);
+  }
+  const f = await github(`repos/${cloud.repo}/contents/mal.json.gz`);
+  if (f && f.sha !== mal.sha && !mal.old.includes(f.sha)) {
+    const {data} = await pullFile('mal.json.gz') || {};
+    if (data) { setMal({...data, sha:f.sha, old:[...mal.old, ...(mal.sha ? [mal.sha] : [])].slice(-20)}); write(K.mal, mal); if (mauth?.waiting && mal.link >= mauth.waiting) { mauth = {client:mauth.client}; write(K.mauth, mauth); toast(mal.state === 'ok' ? `Linked to MyAnimeList as ${mal.user}` : mal.state === 'off' ? 'MyAnimeList is unlinked' : 'MyAnimeList could not be linked. See Settings.') } }
+  }
+  followMal(); malSay();
+}
+const putLink = (path, f, body) => github(path, {method:'PUT', body:JSON.stringify({message:'Link MyAnimeList', content:b64(new TextEncoder().encode(JSON.stringify(body))), ...(f ? {sha:f.sha} : {})})});
+function followMal() {
+  if (!malOn() || looking || !lookedOnce && list.some(e => !e.k && !e.done)) return;
+  const stampOf = () => mal.sha + hash(list.map(e => e.id + (e.mal || '') + e.st).join()) + hash(JSON.stringify(medit));
+  if (stampOf() === malSeen) return;
+  let edits = false, added = 0, moved = 0;
+  for (const k of Object.keys(medit)) {
+    const [t, id] = k.split('|'), on = malBy.get(+id); if (!on) continue;
+    const [now, was, at] = medit[k].split('|'), cur = String(t === 's' ? on.s : on.st);
+    if (t === 'a' || cur === now || cur !== was && on.at >= +at) { delete medit[k]; edits = true }
+  }
+  const by = new Map(); for (const e of list) if (!e.k && e.mal) by.set(e.mal, [...(by.get(e.mal) || []), e]);
+  for (const [id, on] of malBy) {
+    const st = fromMal[on.st], es = by.get(id);
+    if (es) { for (const e of es) { if (st && e.st !== st && !medit['t|' + id]) { e.st = st; moved++ } delete e.auto } continue }
+    if (gone['m' + id] || !on.title) continue;
+    list.push({id:'m' + id, mal:id, title:on.title, en:'', ro:'', ja:'', img:'', st:st || 'Plan to watch', ty:typeOf(on.type)}); added++;
+  }
+  if (edits) write(K.medit, medit);
+  if (added || moved) {
+    write(K.list, list); render();
+    toast(`From MyAnimeList: ${[added && `${added} added`, moved && `${moved} status${moved > 1 ? 'es' : ''} updated`].filter(Boolean).join(', ')}`);
+  } else render();                                                         // scores may have changed
+  malSeen = stampOf();
+  if (added) lookup();
+}
+function setScore(e, v) {
+  const id = e.mal, on = malBy.get(id);
+  let was = medit['s|' + id]?.split('|')[1] ?? String(on?.s || 0);
+  medit['s|' + id] = `${v}|${was}|${Date.now()}`;
+  if (!on && v && !medit['a|' + id]) {
+    const st = ['Watching','On hold','Dropped'].includes(e.st) ? e.st : 'Completed';
+    if (confirm(`“${enName(e)}” is not on your MyAnimeList yet. Add it there as ${st} with a score of ${v}?\n\nIf you cancel, the score stays in this tracker only.`)) {
+      medit['a|' + id] = `${MALST[st]}|${Date.now()}`; e.st = st; delete e.auto; write(K.list, list);
+    }
+  }
+  if (!on && !v) { delete medit['s|' + id]; delete medit['a|' + id] }
+  write(K.medit, medit); redraw(e); drawShow(); malSay();
+}
+function malStatus(e) {
+  const on = e.k ? null : malBy.get(e.mal); if (!malOn()) return;
+  if (on) medit['t|' + e.mal] = `${MALST[e.st]}|${medit['t|' + e.mal]?.split('|')[1] ?? on.st}|${Date.now()}`;
+  else if (medit['a|' + e.mal]) medit['a|' + e.mal] = `${MALST[e.st]}|${Date.now()}`;
+  else return;
+  write(K.medit, medit); setTimeout(() => { if ($('shdlg').open) drawShow() });
+}
+function scorePick(e, labelled) {
+  const l = el('label', labelled ? '' : 'score', 'My score'), s = el('select'), box = el('div', 'own');
+  s.add(new Option('Not scored', 0)); for (let n = 10; n; n--) s.add(new Option(`${n}, ${WORDS[n]}`, n));
+  s.value = scoreOf(e); s.setAttribute('aria-label', `My score: ${enName(e)}`); s.onchange = () => setScore(e, +s.value);
+  l.append(s); if (!labelled) return l;
+  box.append(l); return box;
+}
+function malSay() {
+  const late = mauth?.waiting && Date.now() - mauth.waiting > 10 * 60e3, n = new Set(Object.keys(medit).filter(k => malBy.has(+k.split('|')[1]) || medit['a|' + k.split('|')[1]]).map(k => k.split('|')[1])).size;
+  const ago = Math.max(0, Math.round((Date.now() - mal.at) / 60e3)), old = mal.state === 'ok' && ago > 3 * 1440, bad = late || mal.state === 'signin' || old;
+  const text = mauth?.code ? 'Approved. Saving…' : late ? 'Your NAS has not answered. Check that plex-sync.py is the newest version and is running.' : mauth?.waiting ? 'Waiting for your NAS, usually a minute or two'
+    : mal.state === 'signin' ? `Link it again. ${mal.why || ''}`.trim() : mal.state !== 'ok' ? 'Scores and watch status, both ways'
+    : `Linked as ${mal.user}. ${n ? `${n} title${n > 1 ? 's' : ''} waiting to be sent` : old ? 'Your NAS has not sent an update for days' : `Last change ${ago < 2 ? 'just now' : ago < 90 ? `${ago} minutes ago` : ago < 2880 ? `${Math.round(ago / 60)} hours ago` : `${Math.round(ago / 1440)} days ago`}`}`;
+  $('malsay').textContent = text; $('malon').textContent = mauth?.waiting || mauth?.code ? 'Waiting' : mal.state === 'ok' ? 'On' : mal.state === 'signin' ? 'Fix' : 'Link'; $('malon').className = 'r' + (bad ? ' bad' : mal.state === 'ok' ? ' ok' : '');
+  const linked = mal.state === 'ok', ready = !!cloud && online();
+  $('msetup').hidden = linked || !ready; $('mgo').hidden = linked || !ready; $('moff').hidden = !linked && mal.state !== 'signin';
+  $('mstate').textContent = !online() ? 'Open the tracker from its web address to link an account.' : !cloud ? 'Set up cloud save first. Your NAS and this tracker meet there.' : linked || mal.state === 'signin' || mauth?.waiting || mauth?.code ? text : '';
+}
+const here = () => location.origin + location.pathname;
+$('malrow').onclick = () => { $('mredir').textContent = here(); $('mclient').value ||= mauth?.client || ''; malSay(); $('mdlg').showModal() };
+$('mclose').onclick = () => $('mdlg').close();
+$('mcopy').onclick = async () => { try { await navigator.clipboard.writeText(here()); $('mcopy').textContent = 'Copied' } catch { getSelection().selectAllChildren($('mredir')) } };
+$('mform').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const client = $('mclient').value.trim();
+  if (!/^[\w-]{16,128}$/.test(client)) return void ($('mstate').textContent = 'Paste the Client ID from MyAnimeList. It is a long row of letters and numbers.');
+  const word = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[b & 63]).join('');
+  mauth = {client, verifier:word(128), state:word(32), redirect:here(), since:Date.now()}; write(K.mauth, mauth);
+  location.href = 'https://myanimelist.net/v1/oauth2/authorize?' + new URLSearchParams({response_type:'code', client_id:client, code_challenge:mauth.verifier, code_challenge_method:'plain', state:mauth.state, redirect_uri:mauth.redirect});
+});
+$('moff').onclick = async () => {
+  if (!confirm('Unlink MyAnimeList? Your scores stay there, and statuses stay in this tracker.')) return;
+  try {
+    const path = `repos/${cloud.repo}/contents/mal-link.json`, at = Date.now();
+    await putLink(path, await github(path), {at, off:true});
+    setMal({sha:mal.sha, old:mal.old}); write(K.mal, mal); medit = {}; write(K.medit, medit); mauth = {client:mauth?.client, waiting:at}; write(K.mauth, mauth); $('mdlg').close(); render(); malSay();
+  } catch { $('mstate').textContent = 'That could not be saved. Check your connection and try again.' }
+};
+{ // back from MyAnimeList's approval page
+  const q = new URLSearchParams(location.search);
+  if (mauth?.state && (q.has('code') || q.has('error'))) {
+    history.replaceState(null, '', location.pathname + location.hash);
+    if (q.get('code') && q.get('state') === mauth.state) { mauth = {...mauth, state:'', code:q.get('code')}; toast('Approved. Your NAS will finish linking in a minute or two.') }
+    else { mauth = {client:mauth.client}; toast('MyAnimeList was not linked, because it was not approved.') }
+    write(K.mauth, mauth);
+  }
+}
+malSay();
 
 /* ---------- search and add ---------- */
 for (const s of STATUSES) $('addst').add(new Option(s, s));
